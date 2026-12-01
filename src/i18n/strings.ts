@@ -37,6 +37,33 @@ const ar = {
     sub: 'سباكة، كهرباء، وكاميرات مراقبة — من محلنا في غرناطة إلى بيتك، منذ 1999.',
   },
 
+  /* Hero story captions, one per scene (brief §8.2). */
+  story: {
+    steps: [
+      'إنارة تومض وخلاط ينقّط؟', // review-ar
+      'فنيّنا يصل ومعه القطع من محلنا',
+      'الكهرباء: نصلح الإنارة فيعود الضوء ثابتًا', // review-ar
+      'السباكة: نوقف التنقيط ونجرّب الخلاط', // review-ar
+      'الكاميرات: نركّبها ونضبطها لتراقب بيتك', // review-ar
+      'انتهى العمل، وجرّبنا كل شيء أمامك', // review-ar
+    ],
+    replay: 'إعادة عرض القصة', // review-ar
+    scrollHint: 'مرّر للأسفل لمتابعة القصة', // review-ar
+  },
+
+  /* Small labels above section titles. */
+  eyebrows: {
+    services: 'ماذا نقدّم', // review-ar
+    why: 'ما يميّزنا', // review-ar
+    how: 'أربع خطوات', // review-ar
+    work: 'معرض الأعمال', // review-ar
+    reviews: 'ثقة عملائنا', // review-ar
+    areas: 'نطاق الخدمة', // review-ar
+    faq: 'قبل أن تسأل', // review-ar
+    cta: 'نرد خلال دقائق', // review-ar
+  },
+  faqLead: 'لم تجد إجابتك؟ راسلنا على واتساب ونرد عليك.', // review-ar
+
   trust: {
     since: (year: number) => `منذ ${year}`,
     technicians: (n: number) => `+${n} فنيين`,
@@ -321,6 +348,31 @@ const en: Strings = {
     title: 'Home maintenance you can trust — parts in stock, technician ready',
     sub: 'Plumbing, electrical and CCTV — from our shop in Ghirnatah to your home, since 1999.',
   },
+
+  story: {
+    steps: [
+      'A flickering light and a dripping tap?',
+      'Our technician arrives with the parts from our shop',
+      'Electrical: the faulty light is fixed and steady',
+      'Plumbing: the drip stops and the tap is tested',
+      'CCTV: the camera is set up and watching your home',
+      'Job done, and tested in front of you',
+    ],
+    replay: 'Replay the story',
+    scrollHint: 'Scroll to follow the story',
+  },
+
+  eyebrows: {
+    services: 'What we do',
+    why: 'What sets us apart',
+    how: 'Four steps',
+    work: 'Gallery',
+    reviews: 'Customer trust',
+    areas: 'Service area',
+    faq: 'Before you ask',
+    cta: 'We reply within minutes',
+  },
+  faqLead: 'Didn’t find your answer? Message us on WhatsApp and we’ll reply.',
 
   trust: {
     since: (year: number) => `Since ${year}`,

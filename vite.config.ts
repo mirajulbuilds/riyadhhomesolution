@@ -8,7 +8,7 @@ import type {} from 'vite-react-ssg/node' // adds `ssgOptions` to Vite's config 
  * Chunks only ever loaded on demand (after a user action). vite-react-ssg preloads every
  * dynamic import of a page, so their <link rel="modulepreload"> tags are removed below.
  */
-const ON_DEMAND_CHUNKS = ['supabase']
+const ON_DEMAND_CHUNKS = ['supabase', 'gsap', 'lenis']
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -19,7 +19,15 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // supabase-js (~55 KB gzipped) is only needed when a visitor submits a review.
-        manualChunks: (id) => (id.includes('/node_modules/@supabase/') ? 'supabase' : undefined),
+        // GSAP (home page story) and Lenis (desktop smooth scroll) load after the page is idle.
+        manualChunks: (id) =>
+          id.includes('/node_modules/@supabase/')
+            ? 'supabase'
+            : id.includes('/node_modules/gsap/')
+              ? 'gsap'
+              : id.includes('/node_modules/lenis/')
+                ? 'lenis'
+                : undefined,
       },
     },
   },

@@ -42,7 +42,7 @@ out of the box. To use the real database, copy `.env.example` to `.env.local` an
 | `src/lib/contact.ts` | WhatsApp / tel / directions / map links and the WhatsApp message texts (per page type). |
 | `src/lib/lead-source.ts` | Keeps `gclid` / `gbraid` / `wbraid` / UTM tags for the session → `(WEB)` or `(WEB-AD)` in messages. |
 | `src/components/layout/` | Header, footer, sticky mobile WhatsApp/Call bar. |
-| `src/styles/index.css` | Brand colour tokens and the Tailwind theme. |
+| `src/styles/index.css` | Brand colour tokens, the Tailwind theme and shared component classes. |
 | `design/illustrations/` | Original category illustrations (SVG sources). `npm run illustrations` exports them to `public/illustrations/` (PNG 800/400 + WebP 800/400/200, transparent). |
 | `admin/` | The admin panel: a separate app, built into `dist/<ADMIN_PATH>/` by `admin/build.ts`. Nothing in `src/` imports it. |
 | `supabase/migrations/` | Database schema with Row Level Security. |
@@ -304,6 +304,43 @@ refuses no token, the public key, a garbage token, a password-only token, a non-
 logged-out token, and accepts a real admin (503 "not configured" until the hook secret exists);
 with a mock hook: success, cooldown, refused, network error, edit during publish, two clicks at the
 same moment (one publish).
+
+## Phase 4: animations and visual redesign
+
+Done 2026-12-01, together with a design pass over every public page (same brand: navy, orange,
+light pages, colour logo). Only `transform` and `opacity` are animated, and nothing is hidden
+unless JavaScript is running: without it (or with "reduce motion" on) every page is the finished,
+fully visible design.
+
+| Path | What it does |
+|---|---|
+| `index.html` (inline script) | Runs before first paint: puts `js` on `<html>` (motion CSS may show its "before" states) and `intro` when the logo intro should play. |
+| `src/styles/motion.css` | All motion CSS: reveals, page transition, ripple, tilt, icon micro-animations, marquee, the 4-step line and van, map pins and radar, logo intro, hero story states. |
+| `src/motion/site-motion.ts` | `useSiteMotion()` (mounted in `SiteLayout`): scroll reveals, count-up numbers, card tilt, button ripple, header state, Lenis. Driven by data attributes: `data-reveal="up / stagger / pop / steps / map"`, `data-count`, `data-tilt`. |
+| `src/components/home/LogoIntro.tsx` | Logo intro overlay (CSS only, 1.2 s). |
+| `src/components/home/HeroStory.tsx` | The hero story timeline (GSAP), captions, progress dots, replay button. |
+| `src/components/home/HeroScene.tsx` | The room illustration; every animated part is a group with a `data-part` name. |
+
+- **Logo intro:** home page only, and only when home is the first page of the visit. Skipped for ad
+  clicks (`gclid` / `gbraid` / `wbraid` / `utm_medium=cpc`), on later pages of the same visit and
+  with reduced motion. It is an overlay above the already-rendered page.
+- **Hero story:** the HTML holds the finished room. With motion, CSS first shows the problem (one
+  light flickers, the tap drips), then the technician walks in with the toolbox, fixes the light,
+  the tap and the camera, and gives a thumbs-up. Desktop (≥ 1024px wide and ≥ 680px tall, page at
+  the top): the hero stays in place (CSS `position: sticky`, no pin spacer) while ~300vh of scroll
+  scrubs the story both ways. Everything else: it plays once by itself when the scene is on
+  screen, with a replay button. The scene is never mirrored and the technician always walks in
+  from the same side, in Arabic and English.
+- **Libraries:** GSAP + ScrollTrigger (home page story only) and Lenis (smooth scroll, desktop
+  pointer devices only) are separate chunks loaded when the browser is idle, never preloaded
+  (`ON_DEMAND_CHUNKS` in `vite.config.ts`). Home page JavaScript before they load is about
+  120 KB gzipped.
+- **Category pages (the ad landing pages):** no intro, no pinned scroll, nothing above the fold
+  waits for an animation.
+- **Layout:** the header is a floating pill (`--header-h` in `styles/index.css` is its height);
+  `main` is padded by that much, and the first block of a page pulls itself up under it
+  (`.under-header`, or the home hero's own negative margin). Title bands and the home hero use the
+  navy `.blueprint` surface.
 
 ## Publishing setup (Cloudflare deploy hook)
 

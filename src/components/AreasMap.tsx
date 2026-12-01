@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import type { Site } from '@/content/types'
 import { useSite, useStrings } from './site-context'
 
@@ -30,7 +31,7 @@ export function AreasMap() {
   const shop = project(site.geo)
 
   return (
-    <figure className="overflow-hidden rounded-card border border-line bg-white">
+    <figure data-reveal="map" className="overflow-hidden rounded-card border border-line bg-white">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${t.home.areasTitle}: ${points.map((a) => a.name).join(site.lang === 'ar' ? '، ' : ', ')}`} className="block h-auto w-full">
         <defs>
           <pattern id="areas-grid" width="30" height="30" patternUnits="userSpaceOnUse">
@@ -44,17 +45,22 @@ export function AreasMap() {
         <rect width={W} height={H} fill="#F4F7FA" />
         <rect width={W} height={H} fill="url(#areas-grid)" opacity="0.7" />
 
-        {/* coverage glow + radar rings around the shop (animated in Phase 4) */}
+        {/* coverage glow, a radar pulse from the shop, and the fixed range rings */}
         <circle cx={shop.x} cy={shop.y} r="150" fill="url(#areas-glow)" />
+        <g aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <circle key={i} className="radar-ping" cx={shop.x} cy={shop.y} r="150" fill="none" stroke="var(--orange)" strokeWidth="2" opacity="0" />
+          ))}
+        </g>
         {[48, 92, 136].map((r) => (
           <circle key={r} cx={shop.x} cy={shop.y} r={r} fill="none" stroke="var(--orange)" strokeOpacity="0.25" strokeDasharray="3 6" />
         ))}
 
-        {points.map((a) => {
+        {points.map((a, i) => {
           const p = project({ lat: a.lat!, lng: a.lng! })
           const side = LABEL_SIDE[a.key] ?? 'above'
           return (
-            <g key={a.key} data-area={a.key}>
+            <g key={a.key} data-area={a.key} style={{ '--i': i } as CSSProperties}>
               <circle cx={p.x} cy={p.y} r="7" fill="var(--navy)" stroke="#fff" strokeWidth="2.5" />
               <text
                 className="map-label"
@@ -75,9 +81,11 @@ export function AreasMap() {
         })}
 
         {/* the shop */}
-        <g data-shop transform={`translate(${shop.x} ${shop.y})`}>
-          <path d="M0 0c-9-11-15-18-15-25a15 15 0 0 1 30 0c0 7-6 14-15 25z" fill="var(--orange)" stroke="#fff" strokeWidth="2.5" />
-          <path d="M-6.5-24.5 0-30l6.5 5.5V-19h-13z" fill="var(--navy)" />
+        <g transform={`translate(${shop.x} ${shop.y})`}>
+          <g data-shop style={{ '--i': points.length } as CSSProperties}>
+            <path d="M0 0c-9-11-15-18-15-25a15 15 0 0 1 30 0c0 7-6 14-15 25z" fill="var(--orange)" stroke="#fff" strokeWidth="2.5" />
+            <path d="M-6.5-24.5 0-30l6.5 5.5V-19h-13z" fill="var(--navy)" />
+          </g>
         </g>
         <text
           className="map-label"
@@ -129,7 +137,7 @@ function makeProjection(all: { lat: number; lng: number }[]) {
 export function AreasBlock({ showMap = true }: { showMap?: boolean }) {
   const site = useSite()
   return (
-    <div className={showMap ? 'grid items-start gap-8 lg:grid-cols-[1fr_1.3fr]' : ''}>
+    <div className={showMap ? 'grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14' : ''}>
       <AreaChips site={site} />
       {showMap && <AreasMap />}
     </div>
@@ -139,7 +147,7 @@ export function AreasBlock({ showMap = true }: { showMap?: boolean }) {
 export function AreaChips({ site }: { site: Site }) {
   return (
     <div>
-      <ul className="flex flex-wrap gap-2">
+      <ul data-reveal="pop" className="flex flex-wrap gap-2">
         {site.areas.map((a) => (
           <li key={a.key} className="chip">
             <MapPin aria-hidden="true" className="size-3.5 text-orange-text" />

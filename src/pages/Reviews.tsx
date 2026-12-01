@@ -25,7 +25,7 @@ export function Component() {
             <h2 id="google-reviews" className="text-2xl font-bold">
               {t.reviews.fromGoogle}
             </h2>
-            <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <ul data-reveal="stagger" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {googleReviews.map((r, i) => (
                 <li key={`${r.authorName}-${i}`}>
                   <GoogleReviewCard review={r} />
@@ -40,7 +40,7 @@ export function Component() {
             <h2 id="site-reviews" className="text-2xl font-bold">
               {t.reviews.siteReviews}
             </h2>
-            <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <ul data-reveal="stagger" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {data.reviews.map((r) => (
                 <li key={r.id}>
                   <ReviewCard review={r} />
@@ -50,9 +50,10 @@ export function Component() {
           </section>
         )}
 
-        <section aria-labelledby="review-form" className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-start">
-          <div>
-            <h2 id="review-form" className="text-2xl font-bold sm:text-3xl">
+        <section aria-labelledby="review-form" className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-start lg:gap-14">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow">{t.eyebrows.reviews}</p>
+            <h2 id="review-form" className="lh-head mt-3 text-[1.75rem] font-bold sm:text-4xl">
               {t.reviewForm.title}
             </h2>
             <p className="mt-3 text-lg/relaxed text-muted">{t.reviewForm.lead}</p>

@@ -7,6 +7,24 @@
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brand/RHS-social-avatar.png" />
+    <!--
+      Runs before first paint. `js`: motion CSS may show its "before" states (styles/motion.css).
+      `intro`: play the logo intro, only when the home page is the first page of the visit, the
+      visit is not from an ad (gclid / gbraid / wbraid / utm_medium=cpc) and motion is allowed.
+    -->
+    <script>
+      ;(function () {
+        var d = document.documentElement
+        d.classList.add('js')
+        try {
+          var p = location.pathname.replace(/\/+$/, '')
+          var ad = /[?&](gclid|gbraid|wbraid)=|[?&]utm_medium=cpc(&|$)/i.test(location.search)
+          var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+          if ((p === '' || p === '/en') && !ad && !calm && !sessionStorage.getItem('rhs_intro')) d.classList.add('intro')
+          sessionStorage.setItem('rhs_intro', '1')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

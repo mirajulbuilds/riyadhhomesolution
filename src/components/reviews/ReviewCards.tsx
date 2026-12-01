@@ -19,15 +19,17 @@ export function ReviewCard({ review }: { review: Review }) {
   const { lang } = useSite()
   const t = useStrings()
   return (
-    <article className="card flex h-full flex-col p-6">
-      <div className="flex items-center justify-between gap-3">
-        <Stars rating={review.rating} label={t.reviews.stars(review.rating)} />
-        <Quote aria-hidden="true" className="size-6 text-orange/50" />
-      </div>
-      <p className="mt-4 flex-1 leading-relaxed whitespace-pre-line text-ink">{review.body}</p>
-      <footer className="mt-5 border-t border-line pt-4 text-sm">
+    <article className="card relative flex h-full flex-col overflow-hidden p-6 sm:p-7">
+      <Quote aria-hidden="true" className="absolute -top-2 end-4 size-20 text-navy/[0.05]" />
+      <Stars rating={review.rating} label={t.reviews.stars(review.rating)} />
+      <p className="mt-4 flex-1 text-[17px]/relaxed whitespace-pre-line text-ink">{review.body}</p>
+      <footer className="mt-6 flex items-center gap-3 border-t border-line pt-4 text-sm">
+        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-navy font-bold text-orange">
+          {review.name.trim().slice(0, 1)}
+        </span>
+        <div className="min-w-0">
         <p className="font-bold text-navy">{review.name}</p>
-        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
           {review.district && (
             <span className="inline-flex items-center gap-1">
               <MapPin aria-hidden="true" className="size-3.5" />
@@ -39,6 +41,7 @@ export function ReviewCard({ review }: { review: Review }) {
             {formatMonth(review.createdAt, lang)}
           </time>
         </p>
+        </div>
       </footer>
     </article>
   )
@@ -92,29 +95,29 @@ export function GoogleSummary({ google }: { google: GoogleSummaryData | null }) 
   const t = useStrings()
   const rating = google?.rating ?? null
   return (
-    <div className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div className="blueprint flex flex-col gap-6 rounded-[26px] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
       <div>
-        <p className="text-sm font-semibold text-muted">{t.reviews.googleRating}</p>
+        <p className="text-sm font-semibold text-white/70">{t.reviews.googleRating}</p>
         {rating !== null ? (
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <span className="text-4xl font-bold text-navy" dir="ltr">
+            <span className="text-6xl font-extrabold text-white tabular-nums" dir="ltr">
               {rating.toFixed(1)}
             </span>
             <div>
               <Stars rating={rating} label={t.reviews.stars(Number(rating.toFixed(1)))} size={20} />
-              {google?.count != null && <p className="mt-1 text-sm text-muted">{t.reviews.basedOn(google.count)}</p>}
+              {google?.count != null && <p className="mt-1 text-sm text-white/70">{t.reviews.basedOn(google.count)}</p>}
             </div>
           </div>
         ) : (
-          <p className="mt-2 text-sm text-muted">{t.reviews.none}</p>
+          <p className="mt-2 max-w-md text-lg/relaxed font-semibold text-white">{t.reviews.none}</p>
         )}
       </div>
       <div className="flex flex-wrap gap-2">
-        <a href={googleWriteReviewUrl(site)} target="_blank" rel="noopener" className="btn btn-sm bg-navy text-white hover:bg-navy-deep">
+        <a href={googleWriteReviewUrl(site)} target="_blank" rel="noopener" className="btn btn-call">
           {t.reviews.writeOnGoogle}
         </a>
         {rating !== null && (
-          <a href={googleReviewsUrl(site)} target="_blank" rel="noopener" className="btn btn-outline btn-sm">
+          <a href={googleReviewsUrl(site)} target="_blank" rel="noopener" className="btn btn-glass">
             {t.reviews.seeOnGoogle}
             <ExternalLink aria-hidden="true" className="size-4" />
           </a>

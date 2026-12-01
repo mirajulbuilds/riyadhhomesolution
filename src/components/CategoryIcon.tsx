@@ -21,6 +21,28 @@ const TONES: Record<string, { bg: string; fg: string }> = {
 
 export const categoryTone = (icon: string | null) => TONES[icon ?? ''] ?? { bg: 'bg-navy/8', fg: 'text-navy' }
 
+/** Corner wash for the home page tiles (CSS colour for --glow). */
+const GLOWS: Record<string, string> = {
+  droplet: 'rgb(59 163 217 / 0.2)',
+  zap: 'rgb(242 140 40 / 0.2)',
+  cctv: 'rgb(11 37 69 / 0.12)',
+  'paint-roller': 'rgb(242 140 40 / 0.16)',
+  grid: 'rgb(59 163 217 / 0.16)',
+  sparkles: 'rgb(15 122 75 / 0.14)',
+}
+export const categoryGlow = (icon: string | null) => GLOWS[icon ?? ''] ?? 'rgb(11 37 69 / 0.1)'
+
+/** Icon micro-animation per category (brief §8.3): the drop bobs, the bolt flashes, the camera pans. */
+const FX: Record<string, string> = {
+  droplet: 'fx-drop',
+  zap: 'fx-bolt',
+  cctv: 'fx-pan',
+  'paint-roller': 'fx-roll',
+  grid: 'fx-twinkle',
+  sparkles: 'fx-twinkle',
+}
+export const categoryFx = (icon: string | null) => FX[icon ?? ''] ?? ''
+
 export function CategoryIcon({ icon, className }: { icon: string | null; className?: string }) {
   const Icon = ICONS[icon ?? ''] ?? Wrench
   return <Icon aria-hidden="true" className={className} />

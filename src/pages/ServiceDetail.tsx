@@ -59,7 +59,7 @@ export function Component() {
         <div className="mt-4 grid items-start gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
           <div className="space-y-6">
             <section className="card p-5 sm:p-8">
-              <h1 className="text-[1.75rem]/tight font-bold sm:text-4xl/tight">{service.name}</h1>
+              <h1 className="lh-head text-[1.75rem] font-bold sm:text-[2.5rem]">{service.name}</h1>
               <div className="mt-4 flex flex-wrap gap-2">
                 {service.partsInStock && (
                   <Badge tone="green">
@@ -182,7 +182,7 @@ export function Component() {
           </div>
 
           {/* One booking card: beside the content on desktop (sticky), after it on phones. */}
-          <aside className="lg:sticky lg:top-24">{bookingCard}</aside>
+          <aside className="lg:sticky lg:top-28">{bookingCard}</aside>
         </div>
 
 
@@ -191,7 +191,7 @@ export function Component() {
             <h2 id="related-title" className="text-2xl font-bold">
               {t.service.related}
             </h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-reveal="stagger" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.slice(0, 3).map((s) => (
                 <li key={s.slug}>
                   <ServiceCard service={s} category={category} />

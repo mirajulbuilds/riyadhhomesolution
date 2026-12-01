@@ -15,9 +15,9 @@ export function TrustStrip({ className = '' }: { className?: string }) {
       {items.map(({ icon: Icon, label }) => (
         <li
           key={label}
-          className="flex flex-col items-center gap-1.5 rounded-2xl bg-bg px-2 py-3 text-center text-xs font-semibold text-navy sm:flex-row sm:gap-3 sm:px-4 sm:text-start sm:text-sm"
+          className="flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-white px-2 py-3 text-center text-xs font-semibold text-navy sm:flex-row sm:gap-3 sm:px-4 sm:text-start sm:text-sm"
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-orange/12">
             <Icon aria-hidden="true" className="size-5 text-orange-text" />
           </span>
           {label}

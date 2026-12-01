@@ -24,19 +24,19 @@ export function Component() {
       <PageHeader title={t.pages.contactTitle} lead={t.pages.contactDescription} />
 
       <div className="container-x py-10 lg:py-14">
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul data-reveal="stagger" className="grid gap-4 md:grid-cols-[1.25fr_1fr_1fr]">
           <li>
             <WhatsAppLink
               message={{ kind: 'general' }}
               location="contact_card"
-              className="card group flex h-full flex-col p-6 transition-shadow hover:shadow-[0_18px_40px_-20px_rgb(11_37_69/0.4)]"
+              className="group flex h-full flex-col rounded-card bg-wa p-6 text-white transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_50px_-28px_rgb(15_122_75/0.8)] sm:p-7"
             >
-              <span className="grid size-14 place-items-center rounded-2xl bg-wa text-white">
+              <span className="grid size-14 place-items-center rounded-2xl bg-white/15 text-white ring-1 ring-white/20">
                 <BrandIcon name="whatsapp" size={28} />
               </span>
-              <span className="mt-5 text-xl font-bold text-navy">{t.cta.whatsapp}</span>
-              <span className="mt-2 flex-1 text-sm/relaxed text-muted">{c.whatsappBody}</span>
-              <span className="mt-4 font-semibold text-wa" dir="ltr">
+              <span className="mt-5 text-2xl font-bold text-white">{t.cta.whatsapp}</span>
+              <span className="mt-2 flex-1 text-[15px]/relaxed text-white/85">{c.whatsappBody}</span>
+              <span className="mt-4 text-lg font-bold text-white" dir="ltr">
                 {site.phoneDisplay}
               </span>
             </WhatsAppLink>
@@ -44,7 +44,7 @@ export function Component() {
           <li>
             <CallLink
               location="contact_card"
-              className="card flex h-full flex-col p-6 transition-shadow hover:shadow-[0_18px_40px_-20px_rgb(11_37_69/0.4)]"
+              className="card flex h-full flex-col p-6 transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgb(11_37_69/0.5)] sm:p-7"
             >
               <span className="grid size-14 place-items-center rounded-2xl bg-orange text-navy">
                 <Phone aria-hidden="true" className="size-7" />
@@ -59,7 +59,7 @@ export function Component() {
           <li>
             <DirectionsLink
               location="contact_card"
-              className="card flex h-full flex-col p-6 transition-shadow hover:shadow-[0_18px_40px_-20px_rgb(11_37_69/0.4)]"
+              className="card flex h-full flex-col p-6 transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgb(11_37_69/0.5)] sm:p-7"
             >
               <span className="grid size-14 place-items-center rounded-2xl bg-navy text-white">
                 <MapPin aria-hidden="true" className="size-7" />

@@ -86,11 +86,14 @@ export function Gallery({
   categories,
   limit,
   showFilter = true,
+  feature = false,
 }: {
   items: GalleryItem[]
   categories: { slug: string; name: string }[]
   limit?: number
   showFilter?: boolean
+  /** Home page: the first photo is shown large, the rest around it. */
+  feature?: boolean
 }) {
   const { lang } = useSite()
   const t = useStrings()
@@ -135,21 +138,21 @@ export function Gallery({
       {visible.length === 0 ? (
         <p className="card p-6 text-muted">{items.length === 0 ? t.work.empty : t.work.emptyFilter}</p>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <ul data-reveal="stagger" className={`grid grid-cols-2 gap-3 sm:gap-4 ${feature ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
           {visible.map((item, i) => (
-            <li key={item.id}>
+            <li key={item.id} className={feature && i === 0 ? 'col-span-2 row-span-2' : undefined}>
               <a
                 href={item.imageUrl}
                 onClick={(e: MouseEvent) => {
                   e.preventDefault()
                   setOpen(i)
                 }}
-                className="group relative block overflow-hidden rounded-2xl bg-bg"
+                className="group relative block h-full overflow-hidden rounded-2xl bg-bg"
               >
                 <FadeImage
                   src={item.thumbUrl ?? item.imageUrl}
                   alt={item.caption || categoryName(item.categorySlug) || t.work.open}
-                  className="aspect-square w-full object-cover group-hover:scale-[1.03]"
+                  className="aspect-square h-full w-full object-cover group-hover:scale-[1.04]"
                 />
                 {item.beforeImageUrl && (
                   <span className="absolute start-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-navy">
@@ -223,6 +226,7 @@ function Lightbox({
       ref={dialog}
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && dialog.current?.close()}
+      data-lenis-prevent
       className="m-auto w-[min(96vw,980px)] max-w-none rounded-[22px] bg-white p-0 backdrop:bg-navy-deep/80 backdrop:backdrop-blur-sm"
     >
       <div className="p-3 sm:p-4">
@@ -234,7 +238,7 @@ function Lightbox({
             <X aria-hidden="true" className="size-5" />
           </button>
         </div>
-        <div className="animate-[lb-zoom_220ms_ease-out] motion-reduce:animate-none">
+        <div className="animate-[lb-zoom_260ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
           {item.beforeImageUrl ? (
             <BeforeAfter before={item.beforeImageUrl} after={item.imageUrl} alt={alt} />
           ) : (

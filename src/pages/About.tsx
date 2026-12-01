@@ -27,31 +27,35 @@ export function Component() {
       <Seo title={t.pages.aboutTitle} description={t.pages.aboutDescription} />
       <PageHeader title={t.pages.aboutTitle} lead={t.about.lead} />
 
-      <div className="container-x grid gap-6 py-10 lg:grid-cols-[1.3fr_1fr] lg:py-14">
-        <section aria-labelledby="story-title" className="card p-6 sm:p-8">
-          <h2 id="story-title" className="text-2xl font-bold">
+      <div className="container-x grid gap-10 py-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-20">
+        <section aria-labelledby="story-title" data-reveal="up">
+          <p className="eyebrow">{t.trust.since(site.sinceYear)}</p>
+          <h2 id="story-title" className="lh-head mt-3 text-[1.75rem] font-bold sm:text-4xl">
             {t.about.storyTitle}
           </h2>
-          <div className="mt-4 space-y-4 text-lg/relaxed text-ink">
+          <div className="mt-5 max-w-[60ch] space-y-4 text-lg/relaxed text-ink [&>p:first-child]:text-xl/relaxed [&>p:first-child]:font-semibold [&>p:first-child]:text-navy">
             {data.story.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
         </section>
-        <ul className="grid grid-cols-2 gap-4">
+        {/* One navy panel, four numbers split by hairlines. They count up when scrolled into view;
+            the final value is always in the HTML. */}
+        <ul data-reveal="up" className="blueprint grid grid-cols-2 self-start rounded-[26px] [&>li:nth-child(n+3)]:border-t [&>li:nth-child(even)]:border-s">
           {stats.map((s) => (
-            <li key={s.label} className="card flex flex-col justify-center p-5 sm:p-6">
-              {/* Phase 4 counts these up on scroll; the final value is always in the HTML. */}
-              <span className="text-3xl font-bold text-navy sm:text-4xl" data-count={s.value}>
-                {s.value}
+            <li key={s.label} className="flex flex-col justify-center border-white/10 p-6 sm:p-8">
+              <span className="text-4xl font-extrabold text-white tabular-nums sm:text-5xl">
+                <span dir="ltr" className="inline-block" data-count>
+                  {s.value}
+                </span>
               </span>
-              <span className="mt-1 text-sm text-muted">{s.label}</span>
+              <span className="mt-2 text-sm text-white/70">{s.label}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="container-x grid gap-6 pb-4 md:grid-cols-2">
+      <div data-reveal="stagger" className="container-x grid gap-6 pb-4 md:grid-cols-[1.15fr_1fr]">
         <PhotoCard image={site.images.aboutShop} icon={<Store className="size-12 text-navy/30" />} title={t.about.shopTitle} body={t.about.shopBody} />
         <PhotoCard image={site.images.aboutTeam} icon={<Users className="size-12 text-navy/30" />} title={t.about.teamTitle} body={t.about.teamBody} />
       </div>
@@ -70,7 +74,7 @@ export function Component() {
               </div>
             </div>
             <HoursList />
-            <DirectionsLink location="about_where" className="btn bg-navy text-white hover:bg-navy-deep">
+            <DirectionsLink location="about_where" className="btn btn-navy">
               <Navigation aria-hidden="true" className="size-5" />
               {t.cta.directions}
             </DirectionsLink>
@@ -93,7 +97,7 @@ const plus = (n: number, lang: 'ar' | 'en') => (lang === 'ar' ? `+${n}` : `${n}+
 
 function PhotoCard({ image, icon, title, body }: { image: string | null; icon: ReactNode; title: string; body: string }) {
   return (
-    <article className="card overflow-hidden">
+    <article className="card h-full overflow-hidden">
       {image ? (
         <img src={image} alt={title} width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-bg object-cover" />
       ) : (

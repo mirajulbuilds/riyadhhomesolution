@@ -1,0 +1,705 @@
+/*
+ * Phase 4 motion (PROJECT_BRIEF.md §8). Only transform and opacity are animated.
+ *
+ * Nothing here hides content by default: every "before" state needs either a data-rs attribute
+ * set by motion/site-motion.ts, or the `js` class the inline script in index.html puts on <html>.
+ * Without JavaScript the page is the finished, fully visible design.
+ */
+
+/* ---------- Scroll reveals (data-reveal + data-rs = pending | in) ---------- */
+
+[data-reveal='up'][data-rs='pending'],
+[data-reveal='stagger'][data-rs='pending'] > *,
+[data-reveal='pop'][data-rs='pending'] > * {
+  opacity: 0;
+}
+[data-reveal='up'][data-rs='pending'],
+[data-reveal='stagger'][data-rs='pending'] > * {
+  transform: translate3d(0, 26px, 0);
+}
+[data-reveal='pop'][data-rs='pending'] > * {
+  transform: translate3d(0, -12px, 0) scale(0.7);
+}
+[data-reveal='up'][data-rs='in'],
+[data-reveal='stagger'][data-rs='in'] > * {
+  transition:
+    opacity 820ms var(--ease-out),
+    transform 820ms var(--ease-out);
+}
+[data-reveal='pop'][data-rs='in'] > * {
+  transition:
+    opacity 380ms ease-out,
+    transform 620ms var(--ease-spring);
+}
+[data-reveal='up'][data-rs='in'] {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal='stagger'][data-rs='in'] > * {
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+[data-reveal='pop'][data-rs='in'] > * {
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(2) {
+  --i: 1;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(3) {
+  --i: 2;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(4) {
+  --i: 3;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(5) {
+  --i: 4;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(6) {
+  --i: 5;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(7) {
+  --i: 6;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(8) {
+  --i: 7;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(9) {
+  --i: 8;
+}
+:is([data-reveal='stagger'], [data-reveal='pop']) > :nth-child(n + 10) {
+  --i: 9;
+}
+
+/* ---------- Page transition (after the first in-site navigation only) ---------- */
+
+.page-enter {
+  animation: page-in 240ms ease-out backwards;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+@keyframes ripple {
+  to {
+    transform: scale(var(--ripple-scale, 28));
+    opacity: 0;
+  }
+}
+
+/* ---------- Cards: 3D tilt towards the pointer (desktop, set by site-motion.ts) ---------- */
+
+[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 600ms var(--ease-out);
+  transform-style: preserve-3d;
+}
+[data-tilt][data-tilting] {
+  transition-duration: 140ms;
+}
+
+/* ---------- Category icon micro-animations (always on, tiny) ---------- */
+
+.fx-drop {
+  animation: fx-drop 2.6s ease-in-out infinite;
+}
+.fx-bolt {
+  animation: fx-bolt 3.2s steps(1, end) infinite;
+}
+.fx-pan {
+  transform-origin: 70% 30%;
+  animation: fx-pan 4.2s ease-in-out infinite;
+}
+.fx-roll {
+  animation: fx-roll 3s ease-in-out infinite;
+}
+.fx-twinkle {
+  animation: fx-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes fx-drop {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+@keyframes fx-bolt {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0.25;
+  }
+  48% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.4;
+  }
+  56% {
+    opacity: 1;
+  }
+}
+@keyframes fx-pan {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes fx-roll {
+  0%,
+  100% {
+    transform: translateY(-2px) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(2px) rotate(5deg);
+  }
+}
+@keyframes fx-twinkle {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* A live "open now" dot. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #34d399;
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: live-ping 2s ease-out infinite;
+}
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Marquee (services rail under the hero) ---------- */
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 44s linear infinite;
+}
+[dir='rtl'] .marquee-track {
+  animation-name: marquee-rtl;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes marquee-rtl {
+  to {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+/* ---------- How we work: the line draws, a van drives along it, each step lights up ---------- */
+
+.steps-line {
+  position: absolute;
+  pointer-events: none;
+}
+.steps-line-track,
+.steps-line-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+}
+.steps-line-track {
+  background: var(--line);
+}
+.steps-line-fill {
+  background: var(--orange);
+  transform-origin: top;
+}
+.steps-runner {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.steps-van {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: -1.125rem;
+  margin-inline-end: -1.125rem;
+  border-radius: 9999px;
+  background: var(--navy);
+  color: var(--orange);
+  box-shadow: 0 6px 16px -8px rgb(11 37 69 / 0.7);
+}
+/* Each step's icon disc: the lit (navy) face sits on top of the plain one. */
+.step-lit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--navy);
+  color: var(--orange);
+}
+.steps[data-rs='pending'] .steps-line-fill {
+  transform: scale(1, 0);
+}
+.steps[data-rs='pending'] .step-lit {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.steps[data-rs='pending'] .step-text {
+  opacity: 0.45;
+}
+.steps[data-rs='in'] .steps-line-fill {
+  animation: steps-draw-y 2200ms linear both;
+}
+.steps[data-rs='in'] .step-lit {
+  animation: step-light 520ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 600ms + 150ms);
+}
+.steps[data-rs='in'] .step-text {
+  animation: step-text 520ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 600ms + 150ms);
+}
+@keyframes steps-draw-y {
+  from {
+    transform: scale(1, 0);
+  }
+}
+@keyframes steps-draw-x {
+  from {
+    transform: scale(0, 1);
+  }
+}
+@keyframes step-light {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes step-text {
+  from {
+    opacity: 0.45;
+  }
+}
+@media (min-width: 1024px) {
+  .steps-wide .steps-line-fill {
+    transform-origin: left;
+  }
+  [dir='rtl'] .steps-wide .steps-line-fill {
+    transform-origin: right;
+  }
+  .steps-wide .steps-runner {
+    display: block;
+  }
+  .steps-wide[data-rs='pending'] .steps-line-fill {
+    transform: scale(0, 1);
+  }
+  .steps-wide[data-rs='pending'] .steps-runner {
+    transform: translate3d(-100%, 0, 0);
+  }
+  [dir='rtl'] .steps-wide[data-rs='pending'] .steps-runner {
+    transform: translate3d(100%, 0, 0);
+  }
+  .steps-wide[data-rs='in'] .steps-line-fill {
+    animation-name: steps-draw-x;
+  }
+  .steps-wide[data-rs='in'] .steps-runner {
+    animation: steps-drive 2200ms linear both;
+  }
+  [dir='rtl'] .steps-wide[data-rs='in'] .steps-runner {
+    animation-name: steps-drive-rtl;
+  }
+}
+@keyframes steps-drive {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes steps-drive-rtl {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* ---------- Areas map: pins drop in, radar pulses from the shop ---------- */
+
+.radar-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar-ping 3.6s ease-out infinite;
+}
+.radar-ping:nth-of-type(2) {
+  animation-delay: 1.2s;
+}
+.radar-ping:nth-of-type(3) {
+  animation-delay: 2.4s;
+}
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.08);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+[data-reveal='map'][data-rs='pending'] :is([data-area], [data-shop]) {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+}
+[data-reveal='map'][data-rs='in'] :is([data-area], [data-shop]) {
+  transition:
+    opacity 300ms ease-out,
+    transform 640ms var(--ease-spring);
+  transition-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+
+/* ---------- Gallery / photos ---------- */
+
+@keyframes lb-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* ---------- FAQ: the answer eases open where the browser can animate <details> ---------- */
+
+@supports (interpolate-size: allow-keywords) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 380ms var(--ease-out),
+      opacity 300ms ease,
+      content-visibility 380ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* ---------- Logo intro (home, first page of a visit; see index.html) ---------- */
+
+.logo-intro {
+  display: none;
+}
+html.intro .logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  pointer-events: none;
+  animation: li-curtain 1200ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.logo-intro svg {
+  width: min(52vw, 260px);
+  height: auto;
+  overflow: visible;
+}
+.logo-intro path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+html.intro .li-walls {
+  transform-origin: center bottom;
+  animation: li-walls 300ms var(--ease-out) both;
+}
+html.intro .li-roof {
+  animation: li-roof 320ms var(--ease-spring) 220ms both;
+}
+html.intro .li-wrench {
+  animation: li-wrench 340ms var(--ease-out) 420ms both;
+}
+html.intro .li-r {
+  animation: li-r 300ms var(--ease-out) 560ms both;
+}
+html.intro .li-s {
+  animation: li-s 300ms var(--ease-out) 560ms both;
+}
+@keyframes li-curtain {
+  0%,
+  80% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -101%, 0);
+  }
+}
+@keyframes li-walls {
+  from {
+    transform: scale(1, 0);
+  }
+}
+@keyframes li-roof {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -70px, 0);
+  }
+}
+@keyframes li-wrench {
+  from {
+    opacity: 0;
+    transform: rotate(-220deg) scale(0.3);
+  }
+}
+@keyframes li-r {
+  from {
+    opacity: 0;
+    transform: translate3d(-70px, 0, 0);
+  }
+}
+@keyframes li-s {
+  from {
+    opacity: 0;
+    transform: translate3d(70px, 0, 0);
+  }
+}
+
+/* ---------- Hero story (brief §8.2) ----------
+ * The SVG in the HTML is the finished room ("done"). With JavaScript and motion allowed, CSS
+ * shows the "problem" first (one light flickers, the tap drips, no technician yet); GSAP then
+ * plays the story (components/home/HeroStory.tsx) and flips the data-light / data-tap /
+ * data-cam switches on the way. */
+
+.story-cap {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 380ms ease,
+    transform 380ms var(--ease-out);
+}
+.hero-story[data-step='0'] [data-cap='0'],
+.hero-story[data-step='1'] [data-cap='1'],
+.hero-story[data-step='2'] [data-cap='2'],
+.hero-story[data-step='3'] [data-cap='3'],
+.hero-story[data-step='4'] [data-cap='4'],
+.hero-story[data-step='5'] [data-cap='5'] {
+  opacity: 1;
+  transform: none;
+}
+.story-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0.28;
+  transition:
+    opacity 300ms ease,
+    transform 300ms var(--ease-out);
+}
+.hero-story[data-step='0'] [data-dot='0'],
+.hero-story[data-step='1'] [data-dot='1'],
+.hero-story[data-step='2'] [data-dot='2'],
+.hero-story[data-step='3'] [data-dot='3'],
+.hero-story[data-step='4'] [data-dot='4'],
+.hero-story[data-step='5'] [data-dot='5'] {
+  opacity: 1;
+  transform: scale(1.5);
+  background: var(--orange);
+}
+.story-replay,
+.story-hint {
+  display: none;
+}
+.hero-story[data-story='auto'][data-ended] .story-replay {
+  display: inline-flex;
+}
+.hero-story[data-story='scrub'] .story-hint {
+  display: inline-flex;
+}
+.story-hint-wheel {
+  animation: story-wheel 1.6s ease-in-out infinite;
+}
+@keyframes story-wheel {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(4px);
+    opacity: 0.2;
+  }
+}
+
+/* Desktop: the hero stays put while the page scrolls through the story. */
+@media (min-width: 1024px) {
+  .hero-pin[data-pin] {
+    height: 400vh;
+  }
+  .hero-pin[data-pin] .hero-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Before the story starts: the problem. */
+  html.js .hero-story:not([data-story]) :is([data-part='technician'], [data-part='toolbox'], [data-part='cones'], [data-part='check'], [data-part='scan']) {
+    opacity: 0;
+  }
+  html.js .hero-story:not([data-story])[data-step] .story-cap {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  html.js .hero-story:not([data-story])[data-step] [data-cap='0'] {
+    opacity: 1;
+    transform: none;
+  }
+  html.js .hero-story:not([data-story])[data-step] .story-dot {
+    opacity: 0.28;
+    transform: none;
+    background: #fff;
+  }
+  html.js .hero-story:not([data-story])[data-step] [data-dot='0'] {
+    opacity: 1;
+    transform: scale(1.5);
+    background: var(--orange);
+  }
+
+  html.js .hero-story[data-light='broken'] [data-part='light-2'] [data-part='glow'] {
+    animation: hs-flicker 2.3s steps(1, end) infinite;
+  }
+  html.js .hero-story[data-tap='drip'] [data-part='drip'] {
+    animation: hs-drip 1.5s ease-in infinite;
+  }
+  html.js .hero-story[data-cam='off'] [data-part='camera-led'] {
+    fill: #9aa5b1;
+  }
+  .hero-story[data-cam='on'] [data-part='camera-led'] {
+    animation: hs-led 1.1s steps(1, end) infinite;
+  }
+}
+@keyframes hs-flicker {
+  0% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0.1;
+  }
+  11% {
+    opacity: 0.9;
+  }
+  16% {
+    opacity: 0.05;
+  }
+  31% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.15;
+  }
+  55% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0.1;
+  }
+  78% {
+    opacity: 0.85;
+  }
+  83% {
+    opacity: 0.08;
+  }
+  92% {
+    opacity: 1;
+  }
+}
+@keyframes hs-drip {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 12px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.6);
+  }
+}
+@keyframes hs-led {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Lenis smooth scroll (desktop pointers only) ---------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

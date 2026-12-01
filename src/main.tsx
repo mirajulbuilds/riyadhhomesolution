@@ -3,6 +3,7 @@
 // English pages — to keep the font download small on mobile.
 import '@fontsource-variable/manrope/wght.css'
 import './styles/index.css'
+import './styles/motion.css'
 
 import { ViteReactSSG } from 'vite-react-ssg'
 import { captureLeadParams } from './lib/lead-source'

@@ -25,12 +25,12 @@ export function Component() {
   return (
     <>
       <Seo title={t.pages.servicesTitle} description={t.pages.servicesDescription} />
-      <PageHeader title={t.pages.servicesTitle} lead={t.category.allCategoriesLead} tone="navy" />
+      <PageHeader title={t.pages.servicesTitle} lead={t.category.allCategoriesLead} overlap />
 
       {/* Category grid, overlapping the title band */}
       <div className="container-x relative -mt-12 sm:-mt-16">
         <nav aria-label={t.servicesHub.gridLabel} className="rounded-[28px] bg-white p-2.5 shadow-[0_24px_60px_-28px_rgb(11_37_69/0.35)] ring-1 ring-line sm:p-5">
-          <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-3">
+          <ul data-reveal="stagger" className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-3">
             {data.categories.map((c) => (
               <li key={c.slug}>
                 <Link
@@ -69,9 +69,9 @@ export function Component() {
               key={c.slug}
               id={c.slug}
               aria-labelledby={`cat-${c.slug}`}
-              className={`scroll-mt-20 border-t border-line ${flip ? 'bg-[#F3F8FC]' : 'bg-white'}`}
+              className={`scroll-mt-24 border-t border-line ${flip ? 'bg-tint' : 'bg-white'}`}
             >
-              <div className="container-x grid items-center gap-6 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-16 lg:py-16">
+              <div data-reveal="up" className="container-x grid items-center gap-6 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-16 lg:py-20">
                 <Link
                   to={path}
                   tabIndex={-1}
@@ -84,8 +84,8 @@ export function Component() {
                 </Link>
 
                 <div>
-                  <p className="text-sm font-semibold text-orange-text">{t.common.servicesCount(c.services.length)}</p>
-                  <h2 id={`cat-${c.slug}`} className="mt-1 text-2xl/tight font-bold sm:text-3xl/tight">
+                  <p className="eyebrow">{t.common.servicesCount(c.services.length)}</p>
+                  <h2 id={`cat-${c.slug}`} className="lh-head mt-3 text-[1.75rem] font-bold sm:text-4xl">
                     <Link to={path} className="hover:text-orange-text">
                       {c.name}
                     </Link>
@@ -123,7 +123,7 @@ export function Component() {
                   </ul>
 
                   <div className="mt-7 grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
-                    <Link to={path} className="btn bg-navy text-white hover:bg-navy-deep">
+                    <Link to={path} className="btn btn-navy">
                       {t.servicesHub.viewAll(c.services.length)}
                     </Link>
                     <WhatsAppLink

@@ -18,15 +18,15 @@ export function Component() {
     <>
       <Seo title={t.pages.productsTitle} description={t.pages.productsDescription} />
       <PageHeader title={t.pages.productsTitle} lead={t.products.lead}>
-          <p className="mt-4 flex max-w-2xl items-start gap-2 rounded-xl bg-bg p-3 text-sm text-navy">
-            <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange-text" />
+          <p className="mt-5 flex max-w-2xl items-start gap-2.5 rounded-xl border border-white/12 bg-white/[0.07] p-3.5 text-sm text-white/90">
+            <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange" />
             {t.products.noPrices}
           </p>
           <nav aria-label={t.products.sections} className="mt-6">
             <ul className="flex flex-wrap gap-2">
               {data.categories.map((c) => (
                 <li key={c.slug}>
-                  <a href={`#${c.slug}`} className="chip hover:border-navy">
+                  <a href={`#${c.slug}`} className="chip chip-dark">
                     {c.name}
                   </a>
                 </li>
@@ -39,7 +39,7 @@ export function Component() {
         {data.categories.map((c) => (
           <section key={c.slug} id={c.slug} aria-labelledby={`${c.slug}-title`} className="scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id={`${c.slug}-title`} className="text-2xl font-bold">
+              <h2 id={`${c.slug}-title`} className="lh-head text-2xl font-bold sm:text-3xl">
                 {c.name}
               </h2>
               <WhatsAppLink
@@ -64,9 +64,9 @@ export function Component() {
                 </WhatsAppLink>
               </div>
             ) : (
-              <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              <ul data-reveal="stagger" className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {c.products.map((p) => (
-                  <li key={p.id} className="card flex flex-col p-3">
+                  <li key={p.id} className="card flex flex-col p-3 transition-shadow duration-500 hover:shadow-[0_22px_44px_-28px_rgb(11_37_69/0.45)]">
                     {p.imageUrl ? (
                       <img
                         src={p.imageUrl}

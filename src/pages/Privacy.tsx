@@ -12,13 +12,13 @@ export function Component() {
     <>
       <Seo title={t.pages.privacyTitle} description={t.pages.privacyDescription} />
       <PageHeader title={t.pages.privacyTitle} lead={t.pages.privacyDescription}>
-        <p className="mt-4 text-sm text-muted">{privacyUpdated[lang]}</p>
+        <p className="mt-4 text-sm text-white/60">{privacyUpdated[lang]}</p>
       </PageHeader>
       <div className="container-x py-10 lg:py-14">
         <div className="card mx-auto max-w-3xl space-y-8 p-6 sm:p-10">
           {privacyContent[lang].map((section) => (
             <section key={section.title}>
-              <h2 className="text-xl font-bold">{section.title}</h2>
+              <h2 className="lh-head text-xl font-bold">{section.title}</h2>
               <div className="mt-3 space-y-3 leading-relaxed text-ink">
                 {section.paragraphs.map((p) => (
                   <p key={p}>{p}</p>

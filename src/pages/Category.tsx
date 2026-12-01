@@ -41,20 +41,25 @@ export function Component() {
         />
 
         {/* Hero card: H1 + first paragraph carry the service + Riyadh/area words. */}
-        <section className="card mt-4 grid items-center gap-6 p-5 sm:p-8 md:grid-cols-[1fr_220px] lg:grid-cols-[1fr_280px] lg:gap-10">
+        <section className="blueprint mt-4 grid items-center gap-6 rounded-[26px] p-5 sm:p-9 md:grid-cols-[1fr_220px] lg:grid-cols-[1fr_290px] lg:gap-12 lg:p-11">
           <div>
-            <h1 className="text-[1.75rem]/tight font-bold sm:text-4xl/tight">{category.headline}</h1>
-            <p className="mt-3 max-w-2xl text-base/relaxed text-muted sm:text-lg/relaxed">{category.metaDescription}</p>
-            <CtaButtons message={{ kind: 'category', message: category.waMessage }} location="category_hero" category={category.slug} className="mt-6" />
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.07] py-1 ps-3 pe-3.5 text-xs font-semibold text-white/90 sm:text-sm">
+              <span aria-hidden="true" className="live-dot" />
+              {t.trust.emergency}
+            </p>
+            <h1 className="lh-head mt-4 text-[1.75rem] font-bold text-white sm:text-[2.75rem]">{category.headline}</h1>
+            <p className="mt-3 max-w-2xl text-base/relaxed text-white/75 sm:text-lg/relaxed">{category.metaDescription}</p>
+            <CtaButtons message={{ kind: 'category', message: category.waMessage }} location="category_hero" category={category.slug} className="mt-6" large />
           </div>
           {/* Hidden on phones so WhatsApp + Call stay in the first screen. */}
           <div aria-hidden="true" className="relative hidden aspect-square place-items-center md:grid">
-            <span className={`absolute inset-[6%] rounded-full ${tone.bg}`} />
+            <span className="absolute inset-[4%] rounded-full bg-white/95 shadow-[inset_0_0_0_10px_rgb(255_255_255/0.35)]" />
+            <span className={`absolute inset-[4%] rounded-full ${tone.bg}`} />
             {/* lazy: a hidden (phone) image is then never downloaded; on desktop it loads right after layout. */}
-            <CategoryIllustration src={category.imageUrl} icon={category.icon} size={280} className="relative size-full" />
+            <CategoryIllustration src={category.imageUrl} icon={category.icon} size={290} className="relative size-full" />
           </div>
-          <TrustStrip className="md:col-span-2" />
         </section>
+        <TrustStrip className="mt-3" />
 
         <section aria-labelledby="areas-title" className="mt-6 card p-5 sm:p-8">
           <h2 id="areas-title" className="text-lg font-bold">
@@ -89,9 +94,9 @@ export function Component() {
           </section>
         </div>
 
-        <section aria-labelledby="services-title" className="mt-12">
+        <section aria-labelledby="services-title" className="mt-14">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="services-title" className="text-2xl font-bold sm:text-3xl">
+            <h2 id="services-title" className="lh-head text-2xl font-bold sm:text-4xl">
               {t.category.servicesIn(category.name)}
             </h2>
             <p className="text-sm text-muted">{t.common.servicesCount(services.length)}</p>
@@ -110,7 +115,7 @@ export function Component() {
 
         {category.faq.length > 0 && (
           <section aria-labelledby="faq-title" className="mt-12">
-            <h2 id="faq-title" className="text-2xl font-bold sm:text-3xl">
+            <h2 id="faq-title" className="lh-head text-2xl font-bold sm:text-4xl">
               {t.common.faqTitle}
             </h2>
             <div className="mt-6">

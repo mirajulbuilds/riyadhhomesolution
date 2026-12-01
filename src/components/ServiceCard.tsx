@@ -80,7 +80,7 @@ export function ServiceCard({
   return (
     // Phones: compact row (small square thumbnail beside the text) so long service lists stay
     // scannable; from sm up: classic card with a 4:3 image on top.
-    <article className="card flex h-full flex-col p-3 transition-shadow hover:shadow-[0_14px_34px_-18px_rgb(11_37_69/0.35)]">
+    <article className="card flex h-full flex-col p-3 transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-[0_26px_50px_-30px_rgb(11_37_69/0.5)]">
       <div className="flex gap-3 sm:flex-col sm:gap-0">
         <ServiceImage
           src={service.imageUrl}
