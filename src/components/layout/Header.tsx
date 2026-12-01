@@ -24,7 +24,7 @@ export function Header() {
             <Logo className="h-10 w-auto lg:h-11" />
           </Link>
 
-          <nav aria-label={t.mainNav} className="ms-4 hidden lg:block xl:ms-7">
+          <nav aria-label={t.mainNav} className="ms-3 hidden lg:block xl:ms-7">
             <ul className="flex items-center gap-0.5">
               {HEADER_NAV.map((item) => (
                 <li key={item.key}>
@@ -32,7 +32,7 @@ export function Header() {
                     to={localizePath(item.path, lang)}
                     end={item.path === '/'}
                     className={({ isActive }) =>
-                      `rounded-xl px-3 py-2 text-[15px] font-semibold transition-colors duration-200 hover:bg-navy/5 hover:text-navy ${
+                      `rounded-xl px-2.5 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-navy/5 hover:text-navy ${
                         isActive ? 'bg-navy/6 text-navy' : 'text-muted'
                       }`
                     }
@@ -56,7 +56,8 @@ export function Header() {
               {t.switchLang.label}
             </Link>
 
-            <CallLink location="header" className="btn btn-outline btn-sm hidden md:inline-flex">
+            {/* Between 1024 and 1280px the full menu needs the room; WhatsApp stays. */}
+            <CallLink location="header" className="btn btn-outline btn-sm hidden md:inline-flex lg:hidden xl:inline-flex">
               <Phone aria-hidden="true" className="size-4" />
               <span dir="ltr">{phoneDisplay}</span>
             </CallLink>
