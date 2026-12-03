@@ -10,6 +10,27 @@ import { scheduleGtm } from './lib/gtm'
 import { captureLeadParams } from './lib/lead-source'
 import { routes } from './routes'
 
+/**
+ * After a publish, a page that was opened before it still points at the previous build's script
+ * files, which no longer exist: moving to another page would then fail. Vite reports that as
+ * `vite:preloadError`; reloading once fetches the new page. (At most once every 30 seconds, so a
+ * real outage can never cause a reload loop.)
+ */
+function recoverFromStaleBuild() {
+  window.addEventListener('vite:preloadError', (event) => {
+    const KEY = 'rhs_reloaded_at'
+    try {
+      const last = Number(window.sessionStorage.getItem(KEY) ?? 0)
+      if (Date.now() - last < 30_000) return
+      window.sessionStorage.setItem(KEY, String(Date.now()))
+    } catch {
+      return // storage blocked: do not risk a loop
+    }
+    event.preventDefault()
+    window.location.reload()
+  })
+}
+
 export const createRoot = ViteReactSSG(
   {
     routes,
@@ -26,6 +47,7 @@ export const createRoot = ViteReactSSG(
     if (isClient) {
       captureLeadParams()
       scheduleGtm()
+      recoverFromStaleBuild()
     }
   },
 )
