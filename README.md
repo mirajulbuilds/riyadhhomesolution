@@ -4,9 +4,10 @@ Website for **رياض هوم سوليوشن / Riyadh Home Solution**, the hardw
 Ghirnatah, Riyadh. Information + lead site: every call to action goes to WhatsApp or a phone call.
 The full brief is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
-> **Owner:** start with [How to use the admin](#how-to-use-the-admin) (no developer knowledge
-> needed). The full owner guide is finished in Phase 5. The rest of this file is the developer
-> quick start.
+> **Owner:** start with [How to use the admin](#how-to-use-the-admin) and
+> [What the owner still has to do](#what-the-owner-still-has-to-do) (no developer knowledge
+> needed). Tracking (Google Tag Manager, Analytics, Ads) has its own guide:
+> [TRACKING_SETUP.md](TRACKING_SETUP.md). The rest of this file is the developer quick start.
 
 ## Stack
 
@@ -400,6 +401,46 @@ The panel is in English or Arabic (button at the top). On a phone, add it to the
   `private.is_admin()`.
 - **New admin pages** must be one URL segment (`<ADMIN_PATH>/reviews`; use `?id=` for details),
   because the deep-link rule matches one segment so it never catches the panel's own files.
+
+## Phase 5: tracking, search engines, Google reviews, keep-alive
+
+Done 2026-12-03.
+
+| Path | What it does |
+|---|---|
+| `src/lib/gtm.ts` | Loads Google Tag Manager from `VITE_GTM_ID` when the page is idle (or at the first tap). No ID = no tracking code at all. |
+| `src/lib/track.ts` | Pushes the five events to `dataLayer`: `whatsapp_click`, `call_click`, `directions_click`, `contact_form_submit`, `review_submit`, each with `language`, `page_type`, `category`, `service`, `link_location`. |
+| `src/components/Seo.tsx` | Title, description, canonical, hreflang, Open Graph and Twitter tags for every page. |
+| `src/components/JsonLd.tsx` | Structured data blocks: `BreadcrumbList` (ui/Breadcrumbs), `FAQPage` (ui/Faq), `Service` (pages/ServiceDetail); the business itself is in `BusinessJsonLd.tsx`. No `aggregateRating` on purpose. |
+| `vite.config.ts` | After the pages are rendered: writes `sitemap.xml` (both languages with hreflang alternates) and `robots.txt`. The admin address is never written to either. |
+| `scripts/export-og.tsx` | `npm run og` draws the share image `public/brand/og-default.png` (1200×630) from the logo and the hero scene. Run it again if either changes. |
+| `supabase/functions/refresh-google-reviews/` | Copies the Google rating and reviews into `google_reviews_cache`. Needs the secrets `GOOGLE_PLACES_API_KEY` and a Place ID (admin Settings, or the `GOOGLE_PLACE_ID` secret); until then it answers "not_configured". It throttles itself, so it is safe that anyone can call it. |
+| `supabase/migrations/…_refresh_google_reviews_schedule.sql` | The database calls that function every day at 03:10 Riyadh time. |
+| `.github/workflows/keep-alive.yml` | Twice a week GitHub calls the same function, so the free database is never paused for being idle. |
+
+- **Google reviews reach the website at the next publish** (the site is static): the daily job
+  only refreshes the copy in the database. A copy older than 30 days is not shown (Google's
+  terms).
+- **Tests of the reviews function:** `npx tsx scripts/.tmp/phase5/reviews-test.ts` (local helper,
+  not committed) runs its logic with mocks: 37 checks, no real Google or database calls.
+- **Layout check:** every page was scanned in both languages at 320, 360, 412, 640, 768, 1024 and
+  1280px for content wider than its container. When adding a long button label, remember that
+  two buttons side by side on a phone are about 140px each.
+
+## What the owner still has to do
+
+Nothing here needs code. Each item makes one feature start working.
+
+| What | Where | What starts working |
+|---|---|---|
+| Google Tag Manager ID (`GTM-…`) | Cloudflare → Workers & Pages → riyadhhomesolution → Settings → Builds → Variables: `VITE_GTM_ID`. Full steps in [TRACKING_SETUP.md](TRACKING_SETUP.md). | Visitor and click statistics, Google Ads conversions. |
+| Google Place ID of the shop | Admin panel → More → Settings → Google Place ID. | "Write a review on Google" opens the right page; needed for the Google rating. |
+| Google Places API key | Supabase → Edge Functions → Secrets: `GOOGLE_PLACES_API_KEY` (create the key in Google Cloud Console, restricted to "Places API (New)"). | The Google rating and reviews appear on the site after the next publish. |
+| Deploy hook address | Cloudflare → the Worker's Settings → Builds → Deploy Hooks → copy `admin-publish`; paste it in Supabase → Edge Functions → Secrets as `CF_DEPLOY_HOOK_URL`. | The admin panel's "Publish changes" button. |
+| Real photos | Admin panel: work photos (Our work), shop and team photos (Settings), service photos. | The gallery section appears on the home page; About shows real photos. |
+| Social media addresses | Admin panel → More → Settings. | The icons appear in the footer and on the Contact page. |
+| Arabic review | The lines marked `// review-ar` in `src/i18n/strings.ts` and `src/content/seed/` (a native speaker should read them once). | Natural Arabic wording. |
+| Google Search Console | <https://search.google.com/search-console>: add the site (a Google verification record is already in the domain's DNS; if it still asks, choose the DNS method) and submit `https://riyadhhomesolution.com/sitemap.xml`. | Google finds every page faster. |
 
 ## Cloudflare hosting
 

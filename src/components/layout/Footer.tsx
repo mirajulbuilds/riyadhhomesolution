@@ -1,4 +1,4 @@
-import { Clock, MapPin, Phone, Siren } from 'lucide-react'
+import { ArrowUpRight, Clock, MapPin, Phone, Siren } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { localizePath } from '@/i18n/lang'
@@ -8,6 +8,9 @@ import { BrandIcon } from '../icons/BrandIcon'
 import { useSite, useStrings } from '../site-context'
 import { Logo } from './Logo'
 import { FOOTER_NAV } from './nav'
+
+/** Who built the site (the owner's own studio). */
+const DEVELOPER = { name: 'Mirajul Builds', url: 'https://mirajulbuilds.com' } as const
 
 const SOCIAL_LABELS = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', snapchat: 'Snapchat' } as const
 
@@ -109,13 +112,30 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {site.buildYear} {site.brand}. {t.footer.rights}
+        <div className="container-x flex flex-col gap-x-6 gap-y-3 py-5 text-xs text-white/60 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              © {site.buildYear} {site.brand}. {t.footer.rights}
+            </span>
+            <Link to={localizePath('/privacy', lang)} className="underline-offset-4 hover:text-white hover:underline">
+              {t.nav.privacy}
+            </Link>
           </p>
-          <Link to={localizePath('/privacy', lang)} className="hover:text-white">
-            {t.nav.privacy}
-          </Link>
+          {/* Developer credit: a small pill that lights up on hover. */}
+          <a
+            href={DEVELOPER.url}
+            target="_blank"
+            rel="noopener"
+            className="group inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] py-1.5 ps-3.5 pe-1.5 transition-colors duration-300 hover:border-orange/60 hover:bg-white/[0.08] sm:self-auto"
+          >
+            <span>{t.footer.builtBy}</span>
+            <span dir="ltr" className="font-bold text-white transition-colors duration-300 group-hover:text-orange">
+              {DEVELOPER.name}
+            </span>
+            <span className="grid size-5 place-items-center rounded-full bg-white/10 text-white transition-[background-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:bg-orange group-hover:text-navy">
+              <ArrowUpRight aria-hidden="true" className="size-3" />
+            </span>
+          </a>
         </div>
       </div>
     </footer>

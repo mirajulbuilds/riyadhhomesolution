@@ -80,6 +80,7 @@ const ar = {
     hours: 'ساعات العمل', // review-ar
     follow: 'تابعنا', // review-ar
     rights: 'جميع الحقوق محفوظة.',
+    builtBy: 'تصميم وتطوير', // review-ar
   },
 
   days: {
@@ -390,6 +391,7 @@ const en: Strings = {
     hours: 'Opening hours',
     follow: 'Follow us',
     rights: 'All rights reserved.',
+    builtBy: 'Designed & built by',
   },
 
   days: { sat: 'Sat', sun: 'Sun', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri' },
