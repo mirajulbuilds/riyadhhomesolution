@@ -401,9 +401,16 @@ The panel is in English or Arabic (button at the top). On a phone, add it to the
 - **New admin pages** must be one URL segment (`<ADMIN_PATH>/reviews`; use `?id=` for details),
   because the deep-link rule matches one segment so it never catches the panel's own files.
 
-## Cloudflare Pages
+## Cloudflare hosting
 
-Build command `npm run build`, output directory `dist`, Node 20+. Add the `VITE_*` variables
-from `.env.example` in the Pages project settings, plus `ADMIN_PATH` (the same value as in your
-`.env.local`; without it the site deploys with no admin panel). `www` → apex needs a Redirect
-Rule in the Cloudflare dashboard (see the note in `public/_redirects`).
+The site runs as a Cloudflare **Worker that only serves static files** (project `riyadhhomesolution`
+under Workers & Pages), connected to this GitHub repository: every push to `main` runs
+`npm run build`, then `npx wrangler deploy`. [wrangler.jsonc](wrangler.jsonc) tells it to serve
+`dist/` and to answer unknown URLs with the nearest `404.html` and a real 404 status.
+`public/_redirects` and `public/_headers` work the same way as on Cloudflare Pages.
+
+Build variables (Worker → Settings → Builds → Variables and secrets): the `VITE_*` variables from
+`.env.example`, plus `ADMIN_PATH` (the same value as in your `.env.local`; without it the site
+deploys with no admin panel). `www` → apex needs a Redirect Rule in the Cloudflare dashboard (see
+the note in `public/_redirects`). If the Builds settings say the project is disconnected from
+Git, pushes stop deploying: reconnect the repository there.
