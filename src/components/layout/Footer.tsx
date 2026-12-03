@@ -10,7 +10,11 @@ import { Logo } from './Logo'
 import { FOOTER_NAV } from './nav'
 
 /** Who built the site (the owner's own studio). */
-const DEVELOPER = { name: 'Mirajul Builds', url: 'https://mirajulbuilds.com' } as const
+const DEVELOPER = {
+  name: 'Mirajul Builds',
+  url: 'https://mirajulbuilds.com',
+  logo: '/brand/mirajulbuilds-icon.png',
+} as const
 
 const SOCIAL_LABELS = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', snapchat: 'Snapchat' } as const
 
@@ -129,8 +133,19 @@ export function Footer() {
             className="group inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] py-1.5 ps-3.5 pe-1.5 transition-colors duration-300 hover:border-orange/60 hover:bg-white/[0.08] sm:self-auto"
           >
             <span>{t.footer.builtBy}</span>
-            <span dir="ltr" className="font-bold text-white transition-colors duration-300 group-hover:text-orange">
-              {DEVELOPER.name}
+            <span dir="ltr" className="inline-flex items-center gap-1.5">
+              <img
+                src={DEVELOPER.logo}
+                alt=""
+                width={20}
+                height={20}
+                loading="lazy"
+                decoding="async"
+                className="size-5 rounded-[5px]"
+              />
+              <span className="font-bold text-white transition-colors duration-300 group-hover:text-orange">
+                {DEVELOPER.name}
+              </span>
             </span>
             <span className="grid size-5 place-items-center rounded-full bg-white/10 text-white transition-[background-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:bg-orange group-hover:text-navy">
               <ArrowUpRight aria-hidden="true" className="size-3" />
