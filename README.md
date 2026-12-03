@@ -433,7 +433,7 @@ Nothing here needs code. Each item makes one feature start working.
 
 | What | Where | What starts working |
 |---|---|---|
-| Google Tag Manager ID (`GTM-…`) | Cloudflare → Workers & Pages → riyadhhomesolution → Settings → Builds → Variables: `VITE_GTM_ID`. Full steps in [TRACKING_SETUP.md](TRACKING_SETUP.md). | Visitor and click statistics, Google Ads conversions. |
+| ✅ Done 2026-12-03: Google Tag Manager `GTM-WVPP3ZQN` + Analytics `G-EGS026RXTD` | `VITE_GTM_ID` is set in Cloudflare (Settings → Builds → Variables); container version "First setup" is published; `whatsapp_click` and `call_click` are key events. Still open: Google Ads conversions (TRACKING_SETUP.md Part 3, steps 2–4) once an Ads account exists. | Visitor and click statistics (GA4 → Reports → Realtime, later Events). |
 | Google Place ID of the shop | Admin panel → More → Settings → Google Place ID. | "Write a review on Google" opens the right page; needed for the Google rating. |
 | Google Places API key | Supabase → Edge Functions → Secrets: `GOOGLE_PLACES_API_KEY` (create the key in Google Cloud Console, restricted to "Places API (New)"). | The Google rating and reviews appear on the site after the next publish. |
 | Deploy hook address | Cloudflare → the Worker's Settings → Builds → Deploy Hooks → copy `admin-publish`; paste it in Supabase → Edge Functions → Secrets as `CF_DEPLOY_HOOK_URL`. | The admin panel's "Publish changes" button. |
