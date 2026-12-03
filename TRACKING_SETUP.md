@@ -66,9 +66,11 @@ Then one trigger and one tag per event. For `whatsapp_click`:
 2. **Tags** → **New** → type **Google Analytics: GA4 Event**.
    - Measurement ID: your G-XXXXXXXXXX.
    - Event Name: `whatsapp_click`.
-   - Event Parameters: add five rows: `language` → `{{dlv – language}}`, `page_type` →
+   - Event Parameters: add five rows: `site_language` → `{{dlv – language}}`, `page_type` →
      `{{dlv – page_type}}`, `category` → `{{dlv – category}}`, `service` → `{{dlv – service}}`,
-     `link_location` → `{{dlv – link_location}}`.
+     `link_location` → `{{dlv – link_location}}`. (The first row is named `site_language`, not
+     `language`: Google keeps `language` for the visitor's browser language and would overwrite
+     it instead of storing the site language as its own detail.)
    - Trigger: `event – whatsapp_click`. Name the tag `GA4 – whatsapp_click`. Save.
 3. Repeat steps 1–2 for `call_click`, `directions_click`, `contact_form_submit` and
    `review_submit` (same five parameters each time).
