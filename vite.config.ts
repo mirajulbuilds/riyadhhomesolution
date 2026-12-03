@@ -101,6 +101,14 @@ export default defineConfig(({ mode }) => {
         for (const name of ON_DEMAND_CHUNKS) {
           out = out.replace(new RegExp(`<link[^>]*rel="modulepreload"[^>]*/assets/${name}-[^"]*\\.js"[^>]*>`, 'g'), '')
         }
+        // Paint first. The stylesheet moves to the top of <head> (ahead of the font preloads), and
+        // the scripts are fetched at low priority: every page is complete HTML that works before
+        // they arrive, so on a slow phone the text shows sooner.
+        const stylesheet = /<link rel="stylesheet"[^>]*>/.exec(out)?.[0]
+        if (stylesheet) out = out.replace(stylesheet, '').replace('<head><meta charset="UTF-8">', `<head><meta charset="UTF-8">${stylesheet}`)
+        out = out
+          .replace(/<link rel="modulepreload"/g, '<link rel="modulepreload" fetchpriority="low"')
+          .replace(/<script type="module"/g, '<script type="module" fetchpriority="low"')
         return out
       },
       // Once every page exists: the sitemap (from the pages actually rendered) and robots.txt.

@@ -289,18 +289,11 @@
   opacity: 0;
   transform: scale(0.6);
 }
-.steps[data-rs='pending'] .step-text {
-  opacity: 0.45;
-}
 .steps[data-rs='in'] .steps-line-fill {
   animation: steps-draw-y 2200ms linear both;
 }
 .steps[data-rs='in'] .step-lit {
   animation: step-light 520ms var(--ease-spring) both;
-  animation-delay: calc(var(--i, 0) * 600ms + 150ms);
-}
-.steps[data-rs='in'] .step-text {
-  animation: step-text 520ms ease-out both;
   animation-delay: calc(var(--i, 0) * 600ms + 150ms);
 }
 @keyframes steps-draw-y {
@@ -317,11 +310,6 @@
   from {
     opacity: 0;
     transform: scale(0.6);
-  }
-}
-@keyframes step-text {
-  from {
-    opacity: 0.45;
   }
 }
 @media (min-width: 1024px) {
@@ -410,10 +398,10 @@
 /* ---------- FAQ: the answer eases open where the browser can animate <details> ---------- */
 
 @supports (interpolate-size: allow-keywords) {
-  .faq-item {
+  :is(.faq-item, .details-anim) {
     interpolate-size: allow-keywords;
   }
-  .faq-item::details-content {
+  :is(.faq-item, .details-anim)::details-content {
     block-size: 0;
     overflow: hidden;
     opacity: 0;
@@ -422,9 +410,48 @@
       opacity 300ms ease,
       content-visibility 380ms allow-discrete;
   }
-  .faq-item[open]::details-content {
+  :is(.faq-item, .details-anim)[open]::details-content {
     block-size: auto;
     opacity: 1;
+  }
+}
+
+/* ---------- Header: the Services dropdown (desktop) ---------- */
+
+.services-menu {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: -0.75rem;
+  /* Invisible bridge between the link and the panel, so the pointer never "leaves" on the way down. */
+  padding-top: 0.875rem;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -10px, 0) scale(0.97);
+  transform-origin: top center;
+  transition:
+    opacity 180ms ease,
+    transform 300ms var(--ease-out),
+    visibility 0s linear 300ms;
+}
+.services-menu[data-open],
+.services-item:not([data-js]):hover > .services-menu,
+.services-item:not([data-js]):focus-within > .services-menu {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+/* Its rows arrive one after another. */
+.services-menu[data-open] .sm-item {
+  animation: sm-item 460ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 40ms);
+}
+@keyframes sm-item {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
   }
 }
 
