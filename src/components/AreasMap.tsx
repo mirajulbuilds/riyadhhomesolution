@@ -137,7 +137,7 @@ function makeProjection(all: { lat: number; lng: number }[]) {
 export function AreasBlock({ showMap = true }: { showMap?: boolean }) {
   const site = useSite()
   return (
-    <div className={showMap ? 'grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14' : ''}>
+    <div className={showMap ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14' : ''}>
       <AreaChips site={site} />
       {showMap && <AreasMap />}
     </div>

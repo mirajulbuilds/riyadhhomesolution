@@ -20,8 +20,9 @@ export function Header() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
       <div className="container-x pt-2.5 lg:pt-3.5">
         <div className="header-pill pointer-events-auto flex h-14 items-center gap-2 rounded-2xl ps-3 pe-1.5 lg:h-16 lg:gap-3 lg:rounded-[20px] lg:ps-5 lg:pe-2.5">
-          <Link to={localizePath('/', lang)} className="shrink-0 rounded-md" aria-label={t.nav.home}>
-            <Logo className="h-10 w-auto lg:h-11" />
+          <Link to={localizePath('/', lang)} className="min-w-0 shrink rounded-md" aria-label={t.nav.home}>
+            {/* Smaller under 360px so logo + language + menu fit a 320px phone. */}
+            <Logo className="h-8 w-auto min-[360px]:h-10 lg:h-11" />
           </Link>
 
           <nav aria-label={t.mainNav} className="ms-3 hidden lg:block xl:ms-7">
@@ -50,7 +51,7 @@ export function Header() {
               lang={otherLang(lang)}
               hrefLang={otherLang(lang) === 'ar' ? 'ar-SA' : 'en'}
               aria-label={t.switchLang.aria}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-navy/5"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-2 text-sm font-semibold whitespace-nowrap text-navy transition-colors duration-200 hover:bg-navy/5 min-[360px]:px-2.5"
             >
               <Globe aria-hidden="true" className="size-4 text-orange-text" />
               {t.switchLang.label}

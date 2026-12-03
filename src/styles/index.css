@@ -202,6 +202,15 @@
       border-color 200ms ease;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Phones: a label such as "Message us on WhatsApp" must fit a full-width button inside a
+     padded card on a 320px screen, so the side padding is tighter and a button can never be
+     wider than the box it sits in. */
+  @media (max-width: 639px) {
+    .btn {
+      max-width: 100%;
+      padding-inline: 0.875rem;
+    }
+  }
   .btn:hover {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.16),

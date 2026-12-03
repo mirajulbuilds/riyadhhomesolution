@@ -41,7 +41,7 @@ export function Component() {
         />
 
         {/* Hero card: H1 + first paragraph carry the service + Riyadh/area words. */}
-        <section className="blueprint mt-4 grid items-center gap-6 rounded-[26px] p-5 sm:p-9 md:grid-cols-[1fr_220px] lg:grid-cols-[1fr_290px] lg:gap-12 lg:p-11">
+        <section className="blueprint mt-4 grid grid-cols-1 items-center gap-6 rounded-[26px] p-5 sm:p-9 md:grid-cols-[1fr_220px] lg:grid-cols-[1fr_290px] lg:gap-12 lg:p-11">
           <div>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.07] py-1 ps-3 pe-3.5 text-xs font-semibold text-white/90 sm:text-sm">
               <span aria-hidden="true" className="live-dot" />
@@ -70,7 +70,7 @@ export function Component() {
           </div>
         </section>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <section aria-labelledby="about-title" className="card p-5 sm:p-8">
             <h2 id="about-title" className="text-lg font-bold">
               {t.category.about}
@@ -101,7 +101,7 @@ export function Component() {
             </h2>
             <p className="text-sm text-muted">{t.common.servicesCount(services.length)}</p>
           </div>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <li key={s.slug}>
                 <ServiceCard service={s} category={category} />

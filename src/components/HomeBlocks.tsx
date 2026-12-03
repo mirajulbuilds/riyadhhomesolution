@@ -25,7 +25,7 @@ export function WhyUs() {
     { value: plus(site.areasCount, site.lang), label: t.about.stats.areas },
   ]
   return (
-    <section aria-labelledby="home-why" className="container-x grid gap-10 py-14 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-24">
+    <section aria-labelledby="home-why" className="container-x grid grid-cols-1 gap-10 py-14 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-24">
       <div data-reveal="up" className="lg:sticky lg:top-28 lg:self-start">
         <p className="eyebrow">{t.eyebrows.why}</p>
         <h2 id="home-why" className="lh-head mt-3 text-[1.75rem] font-bold sm:text-4xl lg:text-[2.625rem]">
@@ -84,7 +84,7 @@ export function HowWeWork({ compact = false }: { compact?: boolean }) {
   return (
     <ol
       data-reveal="steps"
-      className={`steps relative grid gap-x-6 gap-y-8 ${compact ? 'sm:grid-cols-2' : 'steps-wide lg:grid-cols-4 lg:gap-x-8'}`}
+      className={`steps relative grid grid-cols-1 gap-x-6 gap-y-8 ${compact ? 'sm:grid-cols-2' : 'steps-wide lg:grid-cols-4 lg:gap-x-8'}`}
     >
       {!compact && (
         <li aria-hidden="true" className="steps-line inset-y-7 start-[27px] w-0.5 lg:inset-x-[12.5%] lg:inset-y-auto lg:top-[27px] lg:h-0.5 lg:w-auto">
@@ -151,7 +151,7 @@ export function CtaBand() {
           </h2>
           <p className="mt-4 max-w-xl text-lg/relaxed text-navy/80">{t.home.ctaBody}</p>
         </div>
-        <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap lg:mt-0 lg:shrink-0">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap lg:mt-0 lg:shrink-0">
           <WhatsAppLink message={cta.message} category={cta.category} service={cta.service} location="cta_band" className="btn btn-wa btn-lg">
             <BrandIcon name="whatsapp" size={20} />
             {t.cta.whatsappUs}

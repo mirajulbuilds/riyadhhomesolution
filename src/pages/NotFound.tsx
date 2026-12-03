@@ -15,13 +15,13 @@ export function NotFoundView() {
     <>
       <Seo title={t.notFound.title} description={t.notFound.body} noindex />
       <div className="container-x py-12 lg:py-20">
-        <div className="card mx-auto max-w-2xl p-8 text-center sm:p-12">
+        <div className="card mx-auto max-w-2xl p-5 text-center sm:p-12">
           <p className="text-7xl font-extrabold text-orange tabular-nums sm:text-8xl" dir="ltr">
             404
           </p>
           <h1 className="lh-head mt-4 text-3xl font-bold">{t.notFound.title}</h1>
           <p className="mt-3 text-lg text-muted">{t.notFound.body}</p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {primary.map((c) => {
               const tone = categoryTone(c.icon)
               return (

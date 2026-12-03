@@ -58,7 +58,7 @@ export function VisitForm({ serviceOptions }: { serviceOptions: { category: stri
         {(p) => <input {...p} name="name" type="text" autoComplete="name" maxLength={80} className={inputClass} />}
       </Field>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field id={`${uid}-district`} label={c.district} error={errors.district} required>
           {(p) => (
             <select {...p} name="district" defaultValue="" className={inputClass}>

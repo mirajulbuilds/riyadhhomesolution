@@ -52,7 +52,7 @@ export function Component() {
       <section className="hero-pin -mt-(--header-h) bg-navy">
         {/* The blueprint surface clips its own overflow, so it sits on the sticky box, not around it. */}
         <div className="hero-sticky blueprint flex items-center pt-(--header-h)">
-          <div className="container-x grid w-full items-center gap-9 pt-7 pb-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:gap-16 lg:py-12">
+          <div className="container-x grid grid-cols-1 w-full items-center gap-9 pt-7 pb-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:gap-16 lg:py-12">
             <div>
               <p className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.07] py-1.5 ps-3.5 pe-4 text-sm font-semibold text-white/90 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)]">
                 <span aria-hidden="true" className="live-dot" />
@@ -109,7 +109,7 @@ export function Component() {
           action={{ to: localizePath('/services', lang), label: t.home.allServices }}
         />
         {/* The three main services: one large tile and two beside it. */}
-        <ul data-reveal="stagger" className="mt-9 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:grid-rows-2">
+        <ul data-reveal="stagger" className="mt-9 grid grid-cols-1 gap-4 lg:mt-12 lg:grid-cols-12 lg:grid-rows-2">
           {primary.map((c, i) => (
             <li key={c.slug} className={i === 0 ? 'lg:col-span-7 lg:row-span-2' : 'lg:col-span-5'}>
               <ServiceTile category={c} large={i === 0} />
@@ -120,7 +120,7 @@ export function Component() {
         {secondary.length > 0 && (
           <ul
             data-reveal="up"
-            className="mt-4 grid divide-y divide-line overflow-hidden rounded-card border border-line bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse"
+            className="mt-4 grid grid-cols-1 divide-y divide-line overflow-hidden rounded-card border border-line bg-white md:grid-cols-3 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse"
           >
             {secondary.map((c) => (
               <li key={c.slug}>
@@ -132,7 +132,7 @@ export function Component() {
                     <CategoryIllustration src={c.imageUrl} icon={c.icon} size={64} className="art-bob size-16" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-lg font-bold text-navy">{c.name}</span>
+                    <span className="block text-lg/snug font-bold text-navy">{c.name}</span>
                     <span className="text-sm text-muted">{t.common.servicesCount(c.serviceCount)}</span>
                   </span>
                   <ChevronLeft
@@ -201,7 +201,7 @@ export function Component() {
       </div>
 
       {/* FAQ: heading and a WhatsApp nudge on one side, the questions on the other. */}
-      <section aria-labelledby="home-faq" className="container-x grid gap-9 py-14 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
+      <section aria-labelledby="home-faq" className="container-x grid grid-cols-1 gap-9 py-14 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
         <div data-reveal="up" className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">{t.eyebrows.faq}</p>
           <h2 id="home-faq" className="lh-head mt-3 text-[1.75rem] font-bold sm:text-4xl lg:text-[2.625rem]">

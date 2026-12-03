@@ -71,7 +71,7 @@ export function Component() {
               aria-labelledby={`cat-${c.slug}`}
               className={`scroll-mt-24 border-t border-line ${flip ? 'bg-tint' : 'bg-white'}`}
             >
-              <div data-reveal="up" className="container-x grid items-center gap-6 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-16 lg:py-20">
+              <div data-reveal="up" className="container-x grid grid-cols-1 items-center gap-6 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-16 lg:py-20">
                 <Link
                   to={path}
                   tabIndex={-1}
@@ -122,7 +122,7 @@ export function Component() {
                     )}
                   </ul>
 
-                  <div className="mt-7 grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+                  <div className="mt-7 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
                     <Link to={path} className="btn btn-navy">
                       {t.servicesHub.viewAll(c.services.length)}
                     </Link>

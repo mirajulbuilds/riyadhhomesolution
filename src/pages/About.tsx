@@ -27,7 +27,7 @@ export function Component() {
       <Seo title={t.pages.aboutTitle} description={t.pages.aboutDescription} />
       <PageHeader title={t.pages.aboutTitle} lead={t.about.lead} />
 
-      <div className="container-x grid gap-10 py-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-20">
+      <div className="container-x grid grid-cols-1 gap-10 py-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-20">
         <section aria-labelledby="story-title" data-reveal="up">
           <p className="eyebrow">{t.trust.since(site.sinceYear)}</p>
           <h2 id="story-title" className="lh-head mt-3 text-[1.75rem] font-bold sm:text-4xl">
@@ -55,13 +55,13 @@ export function Component() {
         </ul>
       </div>
 
-      <div data-reveal="stagger" className="container-x grid gap-6 pb-4 md:grid-cols-[1.15fr_1fr]">
+      <div data-reveal="stagger" className="container-x grid grid-cols-1 gap-6 pb-4 md:grid-cols-[1.15fr_1fr]">
         <PhotoCard image={site.images.aboutShop} icon={<Store className="size-12 text-navy/30" />} title={t.about.shopTitle} body={t.about.shopBody} />
         <PhotoCard image={site.images.aboutTeam} icon={<Users className="size-12 text-navy/30" />} title={t.about.teamTitle} body={t.about.teamBody} />
       </div>
 
       <Section id="where-title" title={t.about.whereTitle}>
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
           <MapEmbed />
           <div className="card space-y-5 p-6 sm:p-8">
             <div className="flex items-start gap-2">

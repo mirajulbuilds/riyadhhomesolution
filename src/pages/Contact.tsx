@@ -24,7 +24,7 @@ export function Component() {
       <PageHeader title={t.pages.contactTitle} lead={t.pages.contactDescription} />
 
       <div className="container-x py-10 lg:py-14">
-        <ul data-reveal="stagger" className="grid gap-4 md:grid-cols-[1.25fr_1fr_1fr]">
+        <ul data-reveal="stagger" className="grid grid-cols-1 gap-4 md:grid-cols-[1.25fr_1fr_1fr]">
           <li>
             <WhatsAppLink
               message={{ kind: 'general' }}
@@ -74,7 +74,7 @@ export function Component() {
           </li>
         </ul>
 
-        <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
           <VisitForm serviceOptions={data.serviceOptions} />
           <div className="space-y-6">
             <MapEmbed />
