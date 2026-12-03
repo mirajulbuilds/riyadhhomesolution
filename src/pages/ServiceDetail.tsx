@@ -47,7 +47,7 @@ export function Component() {
 
   return (
     <>
-      <Seo title={service.name} description={service.short} />
+      <Seo title={t.service.seoTitle(service.name)} description={t.service.seoDescription(service.short)} />
       <JsonLd
         data={{
           '@type': 'Service',

@@ -216,6 +216,46 @@ const ar = {
     related: 'خدمات ذات صلة', // review-ar
     previewNote: 'عند الضغط على زر واتساب تُفتح هذه الرسالة جاهزة، ويمكنك تعديلها أو إضافة التفاصيل قبل الإرسال.', // review-ar
     readyTitle: 'اطلب الخدمة الآن', // review-ar
+    // Page title / description: Riyadh is what people type ("سباك في الرياض").
+    seoTitle: (name: string) => `${name} في الرياض`, // review-ar
+    seoDescription: (short: string) => `${short} نخدمك في الرياض، والسعر على واتساب.`, // review-ar
+  },
+
+  area: {
+    nav: 'الأحياء', // review-ar
+    seoTitle: (n: string) => `سباك وكهربائي في حي ${n} بالرياض`, // review-ar
+    seoDescription: (n: string) =>
+      `فني سباكة وكهربائي منازل في حي ${n} بالرياض: تسليك مجاري، كشف تسربات، تركيب سخانات وكاميرات مراقبة. اطلب على واتساب.`, // review-ar
+    h1: (n: string) => `سباك وكهربائي في حي ${n}`, // review-ar
+    lead: (n: string) =>
+      `نخدم حي ${n} في الرياض: سباك وفني سباكة لتسليك المجاري وكشف التسربات وتركيب السخانات والخلاطات، وكهربائي منازل للأفياش والإنارة والطبلونات، وفني كاميرات مراقبة وإنتركم.`, // review-ar
+    distance: (km: number) => (km < 1 ? 'محلنا في نفس الحي تقريبًا.' : `محلنا في حي غرناطة على بعد ${km} كم تقريبًا.`), // review-ar
+    servicesIn: (cat: string, n: string) => `${cat} في حي ${n}`, // review-ar
+    more: 'كل الخدمات', // review-ar
+    reviews: (n: string) => `آراء عملائنا في حي ${n}`, // review-ar
+    nearby: 'أحياء قريبة نخدمها أيضًا', // review-ar
+    faq: (n: string, km: number | null) => [
+      {
+        q: `هل تخدمون حي ${n}؟`,
+        a: `نعم، حي ${n} من الأحياء التي نخدمها في الرياض. راسلنا على واتساب بالخدمة التي تحتاجها ونرتب موعد الزيارة.`,
+      },
+      ...(km === null
+        ? []
+        : [
+            {
+              q: `كم يبعد محلكم عن حي ${n}؟`,
+              a: km < 1 ? 'محلنا في نفس الحي تقريبًا، في حي غرناطة.' : `محلنا في حي غرناطة، على بعد ${km} كم تقريبًا من حي ${n}.`,
+            },
+          ]),
+      {
+        q: 'هل عندكم خدمة طوارئ؟',
+        a: 'نعم، للحالات الطارئة مثل تسرب المياه أو انقطاع الكهرباء راسلنا أو اتصل بنا في أي وقت.',
+      },
+      {
+        q: 'كيف أعرف السعر؟',
+        a: 'أرسل لنا صورة أو وصفًا للمشكلة على واتساب ونرد عليك بالسعر قبل الزيارة.',
+      },
+    ], // review-ar
   },
 
   products: {
@@ -507,6 +547,45 @@ const en: Strings = {
     related: 'Related services',
     previewNote: 'Tapping WhatsApp opens this message ready to send — you can edit it or add details first.',
     readyTitle: 'Book this service',
+    seoTitle: (name: string) => `${name} in Riyadh`,
+    seoDescription: (short: string) => `${short} Serving Riyadh; price on WhatsApp.`,
+  },
+
+  area: {
+    nav: 'Areas',
+    seoTitle: (n: string) => `Plumber & electrician in ${n}, Riyadh`,
+    seoDescription: (n: string) =>
+      `Plumber and home electrician in ${n}, Riyadh: drain unblocking, leak detection, water heaters and CCTV cameras. Book on WhatsApp.`,
+    h1: (n: string) => `Plumber & electrician in ${n}`,
+    lead: (n: string) =>
+      `We serve ${n} in Riyadh: a plumber for blocked drains, leaks, water heaters and mixer taps, a home electrician for sockets, lighting and breaker panels, and a technician for CCTV cameras and intercoms.`,
+    distance: (km: number) => (km < 1 ? 'Our shop is right in this district.' : `Our shop in Ghirnatah is about ${km} km away.`),
+    servicesIn: (cat: string, n: string) => `${cat} in ${n}`,
+    more: 'All services',
+    reviews: (n: string) => `What customers in ${n} say`,
+    nearby: 'Nearby areas we also cover',
+    faq: (n: string, km: number | null) => [
+      {
+        q: `Do you serve ${n}?`,
+        a: `Yes, ${n} is one of the Riyadh districts we cover. Message us on WhatsApp with the job you need and we'll arrange a visit.`,
+      },
+      ...(km === null
+        ? []
+        : [
+            {
+              q: `How far is your shop from ${n}?`,
+              a: km < 1 ? 'Our shop is right in this district, in Ghirnatah.' : `Our shop is in Ghirnatah, about ${km} km from ${n}.`,
+            },
+          ]),
+      {
+        q: 'Do you handle emergencies?',
+        a: 'Yes. For urgent jobs like a water leak or a power cut, message or call us any time.',
+      },
+      {
+        q: 'How do I get a price?',
+        a: 'Send us a photo or a short description on WhatsApp and we reply with the price before the visit.',
+      },
+    ],
   },
 
   products: {

@@ -25,7 +25,7 @@ function load(lang: Lang, pick: (view: typeof import('@/content/view')) => Build
   }
 }
 
-function staticPaths(kind: 'category' | 'service') {
+function staticPaths(kind: 'category' | 'service' | 'area') {
   return async () => {
     if (!import.meta.env.SSR) return []
     const { staticPaths } = await import('@/content/server')
@@ -75,6 +75,13 @@ function pageRoutes(lang: Lang): RouteRecord[] {
       loader: load(lang, (v) => (c, l, p) => v.serviceData(c, l, p.category, p.service)),
       getStaticPaths: staticPaths('service'),
       handle: handle('service', serviceCta as RouteHandle['cta']),
+    },
+    {
+      path: 'areas/:district',
+      lazy: () => import('@/pages/Area'),
+      loader: load(lang, (v) => (c, l, p) => v.areaData(c, l, p.district)),
+      getStaticPaths: staticPaths('area'),
+      handle: handle('area'),
     },
     {
       path: 'products',

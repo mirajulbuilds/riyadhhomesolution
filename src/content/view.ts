@@ -256,6 +256,49 @@ export function serviceData(c: SiteContent, lang: Lang, categorySlug: string | u
   }
 }
 
+/* ---------------------------- areas ----------------------------- */
+
+type Point = { lat?: number | null; lng?: number | null }
+
+/** Straight-line distance in km, or null when a point has no coordinates. */
+function distanceKm(a: Point, b: Point): number | null {
+  if (typeof a.lat !== 'number' || typeof a.lng !== 'number' || typeof b.lat !== 'number' || typeof b.lng !== 'number') return null
+  const rad = (d: number) => (d * Math.PI) / 180
+  const dLat = rad(b.lat - a.lat)
+  const dLng = rad(b.lng - a.lng)
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2
+  return 6371 * 2 * Math.asin(Math.sqrt(h))
+}
+
+/** District landing page: "plumber and electrician in <district>". */
+export function areaData(c: SiteContent, lang: Lang, key: string | undefined) {
+  const s = c.settings
+  const area = s.service_areas.find((a) => a.key === key)
+  if (!area) return null
+  const shop = { lat: s.shop_lat, lng: s.shop_lng }
+  const km = distanceKm(shop, area)
+  const nearby = s.service_areas
+    .filter((a) => a.key !== area.key)
+    .map((a) => ({ key: a.key, name: a[lang], km: distanceKm(area, a) ?? Number.POSITIVE_INFINITY }))
+    .sort((x, y) => x.km - y.km)
+    .slice(0, 5)
+    .map(({ key: k, name }) => ({ key: k, name }))
+  return {
+    area: { key: area.key, name: area[lang] },
+    // Rounded to 0.5 km: honest about "roughly", and stable between builds.
+    km: km === null ? null : Math.round(km * 2) / 2,
+    nearby,
+    categories: c.categories.map((row) => ({
+      ...toCategory(row, lang),
+      services: servicesOf(c, row)
+        .filter((sv) => sv.has_detail_page)
+        .slice(0, 4)
+        .map((sv) => toServiceCard(sv, row.slug, lang)),
+    })),
+    reviews: toReviews({ ...c, reviews: c.reviews.filter((r) => r.district === area.key) }, lang).slice(0, 6),
+  }
+}
+
 export const productsData = (c: SiteContent, lang: Lang) => ({
   categories: c.productCategories.map((pc) => ({
     slug: pc.slug,
@@ -297,6 +340,7 @@ export type HomeData = ReturnType<typeof homeData>
 export type ServicesHubData = ReturnType<typeof servicesHubData>
 export type CategoryData = NonNullable<ReturnType<typeof categoryData>>
 export type ServiceData = NonNullable<ReturnType<typeof serviceData>>
+export type AreaData = NonNullable<ReturnType<typeof areaData>>
 export type ProductsData = ReturnType<typeof productsData>
 export type OurWorkData = ReturnType<typeof ourWorkData>
 export type ReviewsData = ReturnType<typeof reviewsData>

@@ -1,5 +1,7 @@
 import { MapPin } from 'lucide-react'
 import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
+import { localizePath } from '@/i18n/lang'
 import type { Site } from '@/content/types'
 import { useSite, useStrings } from './site-context'
 
@@ -149,9 +151,11 @@ export function AreaChips({ site }: { site: Site }) {
     <div>
       <ul data-reveal="pop" className="flex flex-wrap gap-2">
         {site.areas.map((a) => (
-          <li key={a.key} className="chip">
-            <MapPin aria-hidden="true" className="size-3.5 text-orange-text" />
-            {a.name}
+          <li key={a.key}>
+            <Link to={localizePath(`/areas/${a.key}`, site.lang)} className="chip hover:border-navy">
+              <MapPin aria-hidden="true" className="size-3.5 text-orange-text" />
+              {a.name}
+            </Link>
           </li>
         ))}
       </ul>
