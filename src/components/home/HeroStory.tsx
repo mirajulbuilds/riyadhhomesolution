@@ -280,7 +280,8 @@ export function HeroStory({ label }: { label: string }) {
             <li key={i} data-dot={i} className="story-dot" />
           ))}
         </ol>
-        <div className="grid min-h-10 flex-1 items-center text-sm/snug font-semibold text-white sm:text-[15px]/snug">
+        {/* Screen readers get the scene's own description (the SVG label), not six stacked captions. */}
+        <div aria-hidden="true" className="grid min-h-10 flex-1 items-center text-sm/snug font-semibold text-white sm:text-[15px]/snug">
           {t.story.steps.map((caption, i) => (
             <p key={caption} data-cap={i} className="story-cap">
               {caption}

@@ -391,6 +391,11 @@ deno_version = 2
 [functions.publish-site]
 verify_jwt = false
 
+# refresh-google-reviews takes no input and throttles itself (see its handler.ts); the daily
+# database job and the weekly keep-alive call it without a key.
+[functions.refresh-google-reviews]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

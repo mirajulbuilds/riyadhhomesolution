@@ -1,6 +1,8 @@
 import { ChevronLeft } from 'lucide-react'
 import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { absoluteUrl } from '@/lib/site-url'
+import { JsonLd } from '../JsonLd'
 import { useStrings } from '../site-context'
 
 export interface Crumb {
@@ -12,6 +14,17 @@ export interface Crumb {
 /** `inverted`: light text, for a navy band. */
 export function Breadcrumbs({ items, inverted = false }: { items: Crumb[]; inverted?: boolean }) {
   const t = useStrings()
+  const { pathname } = useLocation()
+  // BreadcrumbList for search results; the last item is the page itself.
+  const list = {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.label,
+      item: absoluteUrl(item.to ?? pathname),
+    })),
+  }
   return (
     <nav aria-label={t.breadcrumb} className={`text-sm ${inverted ? 'text-white/70' : 'text-muted'}`}>
       <ol className="flex flex-wrap items-center gap-1.5">
@@ -36,6 +49,7 @@ export function Breadcrumbs({ items, inverted = false }: { items: Crumb[]; inver
           </Fragment>
         ))}
       </ol>
+      <JsonLd data={list} />
     </nav>
   )
 }

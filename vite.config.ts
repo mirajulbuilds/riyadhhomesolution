@@ -1,7 +1,9 @@
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import type {} from 'vite-react-ssg/node' // adds `ssgOptions` to Vite's config type
 
 /**
@@ -10,43 +12,103 @@ import type {} from 'vite-react-ssg/node' // adds `ssgOptions` to Vite's config 
  */
 const ON_DEMAND_CHUNKS = ['supabase', 'gsap', 'lenis']
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
-  build: {
-    rollupOptions: {
-      output: {
-        // supabase-js (~55 KB gzipped) is only needed when a visitor submits a review.
-        // GSAP (home page story) and Lenis (desktop smooth scroll) load after the page is idle.
-        manualChunks: (id) =>
-          id.includes('/node_modules/@supabase/')
-            ? 'supabase'
-            : id.includes('/node_modules/gsap/')
-              ? 'gsap'
-              : id.includes('/node_modules/lenis/')
-                ? 'lenis'
-                : undefined,
+const OUT_DIR = fileURLToPath(new URL('./dist', import.meta.url))
+
+/** '/en/services/plumbing' → { lang: 'en', path: '/services/plumbing' } (same rule as src/i18n/lang.ts). */
+function splitLang(route: string): { lang: 'ar' | 'en'; path: string } {
+  const clean = route === '/' ? '/' : route.replace(/\/+$/, '')
+  if (clean === '/en' || clean.startsWith('/en/')) return { lang: 'en', path: clean.slice(3) || '/' }
+  return { lang: 'ar', path: clean || '/' }
+}
+const localize = (path: string, lang: 'ar' | 'en') => (lang === 'ar' ? path : path === '/' ? '/en' : `/en${path}`)
+
+/**
+ * sitemap.xml: every prerendered page in both languages, each with its hreflang alternates
+ * (ar-SA, en, x-default → Arabic). 404 pages are left out; the admin panel is never prerendered
+ * here, so it cannot appear.
+ */
+function sitemapXml(routes: string[], siteUrl: string): string {
+  const paths = [...new Set(routes.map((r) => splitLang(r).path).filter((p) => p !== '/404'))].sort()
+  const today = new Date().toISOString().slice(0, 10)
+  const abs = (path: string, lang: 'ar' | 'en') => `${siteUrl}${localize(path, lang)}`
+  const entries = paths.flatMap((path) =>
+    (['ar', 'en'] as const).map(
+      (lang) => `  <url>
+    <loc>${abs(path, lang)}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="${abs(path, 'ar')}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${abs(path, 'en')}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(path, 'ar')}"/>
+  </url>`,
+    ),
+  )
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`
+}
+
+/**
+ * robots.txt. The admin panel is deliberately NOT listed: its address is secret, and a Disallow
+ * line would publish it. It is kept out of search results by its noindex header instead.
+ */
+const robotsTxt = (siteUrl: string) => `User-agent: *
+Allow: /
+
+Sitemap: ${siteUrl}/sitemap.xml
+`
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  const siteUrl = (env.VITE_SITE_URL || 'https://riyadhhomesolution.com').replace(/\/+$/, '')
+  const rendered: string[] = []
+
+  return {
+    plugins: [react(), tailwindcss()],
+    resolve: {
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          // supabase-js (~55 KB gzipped) is only needed when a visitor submits a review.
+          // GSAP (home page story) and Lenis (desktop smooth scroll) load after the page is idle.
+          manualChunks: (id) =>
+            id.includes('/node_modules/@supabase/')
+              ? 'supabase'
+              : id.includes('/node_modules/gsap/')
+                ? 'gsap'
+                : id.includes('/node_modules/lenis/')
+                  ? 'lenis'
+                  : undefined,
+        },
       },
     },
-  },
-  ssgOptions: {
-    // `/services/plumbing` → dist/services/plumbing.html. Cloudflare Pages serves it at the
-    // extension-less URL, which keeps every URL without a trailing slash.
-    dirStyle: 'flat',
-    // 404 pages are not real routes; render them explicitly. Cloudflare serves the nearest
-    // 404.html up the directory tree, so /en/... misses get the English one.
-    includedRoutes: (paths) => [...paths, '/404', '/en/404'],
-    onPageRendered: (_route, html) => {
-      // The head manager inserts <title>/<meta> right after <head>; <meta charset> must come
-      // first (within the first 1024 bytes), so move it back to the top.
-      const charset = /<meta charset="UTF-8">\s*/i
-      let out = html.replace(charset, '').replace('<head>', '<head><meta charset="UTF-8">')
-      for (const name of ON_DEMAND_CHUNKS) {
-        out = out.replace(new RegExp(`<link[^>]*rel="modulepreload"[^>]*/assets/${name}-[^"]*\\.js"[^>]*>`, 'g'), '')
-      }
-      return out
+    ssgOptions: {
+      // `/services/plumbing` → dist/services/plumbing.html. Cloudflare serves it at the
+      // extension-less URL, which keeps every URL without a trailing slash.
+      dirStyle: 'flat',
+      // 404 pages are not real routes; render them explicitly. Cloudflare serves the nearest
+      // 404.html up the directory tree, so /en/... misses get the English one.
+      includedRoutes: (paths) => [...paths, '/404', '/en/404'],
+      onPageRendered: (route, html) => {
+        rendered.push(route)
+        // The head manager inserts <title>/<meta> right after <head>; <meta charset> must come
+        // first (within the first 1024 bytes), so move it back to the top.
+        const charset = /<meta charset="UTF-8">\s*/i
+        let out = html.replace(charset, '').replace('<head>', '<head><meta charset="UTF-8">')
+        for (const name of ON_DEMAND_CHUNKS) {
+          out = out.replace(new RegExp(`<link[^>]*rel="modulepreload"[^>]*/assets/${name}-[^"]*\\.js"[^>]*>`, 'g'), '')
+        }
+        return out
+      },
+      // Once every page exists: the sitemap (from the pages actually rendered) and robots.txt.
+      onFinished: () => {
+        writeFileSync(join(OUT_DIR, 'sitemap.xml'), sitemapXml(rendered, siteUrl))
+        writeFileSync(join(OUT_DIR, 'robots.txt'), robotsTxt(siteUrl))
+        console.info(`[seo] sitemap.xml (${new Set(rendered.map((r) => splitLang(r).path)).size - 1} pages x 2 languages) and robots.txt written.`)
+      },
     },
-  },
+  }
 })

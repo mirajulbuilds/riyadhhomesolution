@@ -1,13 +1,14 @@
 import { Head } from 'vite-react-ssg'
 import { localizePath } from '@/i18n/lang'
 import { SCHEMA_DAYS } from '@/lib/hours'
-import { absoluteUrl, SITE_URL } from '@/lib/site-url'
+import { absoluteUrl, BUSINESS_ID, OG_IMAGE } from '@/lib/site-url'
 import { useSite } from './site-context'
 
 /**
  * HomeAndConstructionBusiness structured data on every page (brief §13), from the settings.
  * Deliberately no aggregateRating: self-collected site reviews must not be marked up.
- * Page-level types (Service, BreadcrumbList, FAQPage) come in Phase 5.
+ * Page-level types are emitted where they are used: BreadcrumbList (ui/Breadcrumbs), FAQPage
+ * (ui/Faq) and Service (pages/ServiceDetail).
  */
 export function BusinessJsonLd() {
   const site = useSite()
@@ -15,12 +16,12 @@ export function BusinessJsonLd() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
-    '@id': `${SITE_URL}/#business`,
+    '@id': BUSINESS_ID,
     name: site.brand,
     alternateName: site.alternateBrand,
     url: absoluteUrl(localizePath('/', site.lang)),
     logo: absoluteUrl('/brand/RHS-social-avatar.png'),
-    image: absoluteUrl('/brand/RHS-social-avatar.png'),
+    image: absoluteUrl(OG_IMAGE.path),
     telephone: site.phoneE164,
     address: {
       '@type': 'PostalAddress',

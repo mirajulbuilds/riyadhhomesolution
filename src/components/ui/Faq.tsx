@@ -1,7 +1,11 @@
 import { Plus } from 'lucide-react'
 import type { Faq as FaqItem } from '@/content/types'
+import { JsonLd } from '../JsonLd'
 
-/** FAQ accordion on <details>: works without JavaScript and is keyboard accessible. */
+/**
+ * FAQ accordion on <details>: works without JavaScript and is keyboard accessible. Also emits
+ * the FAQPage structured data for the same questions (one FAQ block per page).
+ */
 export function Faq({ items }: { items: FaqItem[] }) {
   if (items.length === 0) return null
   return (
@@ -17,6 +21,16 @@ export function Faq({ items }: { items: FaqItem[] }) {
           <p className="max-w-[68ch] px-5 pb-6 leading-relaxed text-muted sm:px-7">{item.a}</p>
         </details>
       ))}
+      <JsonLd
+        data={{
+          '@type': 'FAQPage',
+          mainEntity: items.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        }}
+      />
     </div>
   )
 }

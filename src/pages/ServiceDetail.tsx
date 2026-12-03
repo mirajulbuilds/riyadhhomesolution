@@ -2,6 +2,7 @@ import { Check, MessageCircle, PackageCheck, Users, X } from 'lucide-react'
 import { useLoaderData } from 'react-router-dom'
 import { CtaButtons } from '@/components/CtaButtons'
 import { CtaBand, HowWeWork } from '@/components/HomeBlocks'
+import { JsonLd } from '@/components/JsonLd'
 import { ServiceCard, ServiceImage } from '@/components/ServiceCard'
 import { Seo } from '@/components/Seo'
 import { useLeadTag, useSite, useStrings } from '@/components/site-context'
@@ -11,12 +12,14 @@ import { Faq } from '@/components/ui/Faq'
 import type { ServiceData } from '@/content/view'
 import { localizePath } from '@/i18n/lang'
 import { buildWhatsAppMessage, type WhatsAppMessage } from '@/lib/contact'
+import { absoluteUrl, BUSINESS_ID } from '@/lib/site-url'
 import { NotFoundView } from './NotFound'
 
 /** Service detail page (brief §6.4). */
 export function Component() {
   const data = useLoaderData() as ServiceData | null
-  const { lang } = useSite()
+  const site = useSite()
+  const { lang } = site
   const tag = useLeadTag()
   const t = useStrings()
   if (!data) return <NotFoundView />
@@ -45,6 +48,18 @@ export function Component() {
   return (
     <>
       <Seo title={service.name} description={service.short} />
+      <JsonLd
+        data={{
+          '@type': 'Service',
+          name: service.name,
+          description: service.short,
+          serviceType: category.name,
+          url: absoluteUrl(localizePath(`/services/${category.slug}/${service.slug}`, lang)),
+          provider: { '@id': BUSINESS_ID },
+          areaServed: site.areas.map((a) => ({ '@type': 'Place', name: a.name })),
+          ...(service.imageUrl ? { image: service.imageUrl } : {}),
+        }}
+      />
 
       <div className="container-x pt-5 pb-10 lg:pt-8">
         <Breadcrumbs
@@ -56,7 +71,7 @@ export function Component() {
           ]}
         />
 
-        <div className="mt-4 grid items-start gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
+        <div className="mt-4 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
           <div className="space-y-6">
             <section className="card p-5 sm:p-8">
               <h1 className="lh-head text-[1.75rem] font-bold sm:text-[2.5rem]">{service.name}</h1>
@@ -108,7 +123,7 @@ export function Component() {
             )}
 
             {(service.includes.length > 0 || service.excludes.length > 0) && (
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {service.includes.length > 0 && (
                   <section aria-labelledby="includes-title" className="card p-5 sm:p-7">
                     <h2 id="includes-title" className="text-lg font-bold">
@@ -152,7 +167,7 @@ export function Component() {
                   <PackageCheck aria-hidden="true" className="size-5 text-wa" />
                   {t.service.parts}
                 </h2>
-                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {service.parts.map((p) => (
                     <li key={p} className="rounded-xl bg-bg px-4 py-2.5 text-sm font-semibold text-navy">
                       {p}
@@ -191,7 +206,7 @@ export function Component() {
             <h2 id="related-title" className="text-2xl font-bold">
               {t.service.related}
             </h2>
-            <ul data-reveal="stagger" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-reveal="stagger" className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.slice(0, 3).map((s) => (
                 <li key={s.slug}>
                   <ServiceCard service={s} category={category} />

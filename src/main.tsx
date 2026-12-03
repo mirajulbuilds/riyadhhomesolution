@@ -6,6 +6,7 @@ import './styles/index.css'
 import './styles/motion.css'
 
 import { ViteReactSSG } from 'vite-react-ssg'
+import { scheduleGtm } from './lib/gtm'
 import { captureLeadParams } from './lib/lead-source'
 import { routes } from './routes'
 
@@ -22,6 +23,9 @@ export const createRoot = ViteReactSSG(
   },
   ({ isClient }) => {
     // Runs before hydration, so the first WhatsApp link a visitor taps already carries the ad tag.
-    if (isClient) captureLeadParams()
+    if (isClient) {
+      captureLeadParams()
+      scheduleGtm()
+    }
   },
 )

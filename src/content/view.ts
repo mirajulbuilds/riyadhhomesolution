@@ -191,9 +191,14 @@ function toReviews(content: SiteContent, lang: Lang): Review[] {
   }))
 }
 
+const GOOGLE_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
+
 function toGoogleSummary(content: SiteContent): GoogleSummary | null {
   const cache = content.googleReviews
   if (!cache) return null
+  // Google's terms allow keeping Places content for 30 days at most: an older copy is not shown.
+  const ageMs = Date.now() - new Date(cache.fetched_at).getTime()
+  if (!(ageMs < GOOGLE_CACHE_MAX_AGE_MS)) return null
   return {
     rating: cache.payload.rating ?? null,
     count: cache.payload.userRatingCount ?? null,
