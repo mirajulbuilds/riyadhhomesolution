@@ -16,7 +16,10 @@ const OUT_DIR = fileURLToPath(new URL('./dist', import.meta.url))
 
 /** '/en/services/plumbing' → { lang: 'en', path: '/services/plumbing' } (same rule as src/i18n/lang.ts). */
 function splitLang(route: string): { lang: 'ar' | 'en'; path: string } {
-  const clean = route === '/' ? '/' : route.replace(/\/+$/, '')
+  // Child routes of the Arabic root arrive without a leading slash ('about'); add it, or the
+  // sitemap would print 'https://riyadhhomesolution.comabout'.
+  const withSlash = route.startsWith('/') ? route : `/${route}`
+  const clean = withSlash === '/' ? '/' : withSlash.replace(/\/+$/, '')
   if (clean === '/en' || clean.startsWith('/en/')) return { lang: 'en', path: clean.slice(3) || '/' }
   return { lang: 'ar', path: clean || '/' }
 }

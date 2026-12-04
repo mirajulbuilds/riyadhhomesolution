@@ -12,3 +12,8 @@
 # Arabic is the root language; send guessed /ar URLs to it.
 /ar      /         301
 /ar/*    /:splat   301
+
+# Old site on this domain (before 2026-12-03). Google still shows /plumbing in results:
+# send those visitors to the matching new page instead of a 404.
+/plumbing     /services/plumbing     301
+/electrical   /services/electrical   301
