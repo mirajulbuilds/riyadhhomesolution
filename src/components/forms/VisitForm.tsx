@@ -42,8 +42,9 @@ export function VisitForm({ serviceOptions }: { serviceOptions: { category: stri
     const district = site.areas.find((a) => a.key === districtKey)?.name ?? districtKey
     const text = buildWhatsAppMessage({ kind: 'visit', name, district, service, description }, site.lang, tag)
     const params = { language: site.lang, page_type: pageType, link_location: 'visit_form', service }
+    // One lead = one event: the form counts as contact_form_submit only, never also as a
+    // whatsapp_click, so a Google Ads conversion is not counted twice.
     track('contact_form_submit', params)
-    track('whatsapp_click', params)
     window.open(whatsappHref(site.whatsappNumber, text), '_blank', 'noopener')
   }
 

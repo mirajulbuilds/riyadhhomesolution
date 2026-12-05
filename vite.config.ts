@@ -31,7 +31,7 @@ const localize = (path: string, lang: 'ar' | 'en') => (lang === 'ar' ? path : pa
  * here, so it cannot appear.
  */
 function sitemapXml(routes: string[], siteUrl: string): string {
-  const paths = [...new Set(routes.map((r) => splitLang(r).path).filter((p) => p !== '/404'))].sort()
+  const paths = [...new Set(routes.map((r) => splitLang(r).path).filter((p) => p !== '/404' && !p.startsWith('/lp/')))].sort()
   const today = new Date().toISOString().slice(0, 10)
   const abs = (path: string, lang: 'ar' | 'en') => `${siteUrl}${localize(path, lang)}`
   const entries = paths.flatMap((path) =>

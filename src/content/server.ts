@@ -139,7 +139,11 @@ function mergeSettings(rows: { key: string; value: unknown }[]): SettingsValues 
 }
 
 /** Paths for getStaticPaths, relative to the language root ('services/plumbing'). */
-export async function staticPaths(kind: 'category' | 'service' | 'area'): Promise<string[]> {
+export async function staticPaths(kind: 'category' | 'service' | 'area' | 'landing'): Promise<string[]> {
+  if (kind === 'landing') {
+    const { LANDING_PAGES } = await import('./offer')
+    return LANDING_PAGES.map((p) => `lp/${p.slug}`)
+  }
   const content = await getContent()
   if (kind === 'area') return content.settings.service_areas.map((a) => `areas/${a.key}`)
   if (kind === 'category') return content.categories.map((c) => `services/${c.slug}`)

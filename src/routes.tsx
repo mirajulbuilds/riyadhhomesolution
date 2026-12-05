@@ -3,7 +3,7 @@ import type { RouteRecord } from 'vite-react-ssg'
 import type { RouteHandle } from '@/components/site-context'
 import { SiteLayout } from '@/components/layout/SiteLayout'
 import type { SiteContent } from '@/content/types'
-import type { CategoryData, ServiceData } from '@/content/view'
+import type { CategoryData, LandingData, ServiceData } from '@/content/view'
 import type { Lang } from '@/i18n/lang'
 
 /*
@@ -25,7 +25,7 @@ function load(lang: Lang, pick: (view: typeof import('@/content/view')) => Build
   }
 }
 
-function staticPaths(kind: 'category' | 'service' | 'area') {
+function staticPaths(kind: 'category' | 'service' | 'area' | 'landing') {
   return async () => {
     if (!import.meta.env.SSR) return []
     const { staticPaths } = await import('@/content/server')
@@ -46,6 +46,13 @@ const serviceCta = (data: ServiceData) => ({
   message: { kind: 'service' as const, name: data.service.name, custom: data.service.waMessage },
   category: data.category.slug,
   service: data.service.slug,
+})
+
+/** …and on an ads landing page: that job's own message ("I have a water leak and need a plumber."). */
+const landingCta = (data: LandingData) => ({
+  message: { kind: 'category' as const, message: data.waMessage },
+  category: data.category,
+  service: `lp:${data.slug}`,
 })
 
 function pageRoutes(lang: Lang): RouteRecord[] {
@@ -82,6 +89,14 @@ function pageRoutes(lang: Lang): RouteRecord[] {
       loader: load(lang, (v) => (c, l, p) => v.areaData(c, l, p.district)),
       getStaticPaths: staticPaths('area'),
       handle: handle('area'),
+    },
+    {
+      // Google Ads landing pages: noindex, not in the menu or the sitemap.
+      path: 'lp/:page',
+      lazy: () => import('@/pages/Landing'),
+      loader: load(lang, (v) => (c, l, p) => v.landingData(c, l, p.page)),
+      getStaticPaths: staticPaths('landing'),
+      handle: handle('landing', landingCta as RouteHandle['cta']),
     },
     {
       path: 'products',

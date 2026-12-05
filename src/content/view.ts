@@ -15,6 +15,7 @@ import type {
   Site,
   SiteContent,
 } from './types'
+import { GUARANTEE, LANDING_PAGES, STARTING_PRICES } from './offer'
 import { MANUAL_GOOGLE_REVIEWS } from './google-reviews-manual'
 import { servicePhoto } from './service-photos'
 
@@ -349,3 +350,29 @@ export type OurWorkData = ReturnType<typeof ourWorkData>
 export type ReviewsData = ReturnType<typeof reviewsData>
 export type AboutData = ReturnType<typeof aboutData>
 export type ContactData = ReturnType<typeof contactData>
+
+/* ------------------------- ads landing pages ------------------------ */
+
+export function landingData(c: SiteContent, lang: Lang, slug: string | undefined) {
+  const page = LANDING_PAGES.find((p) => p.slug === slug)
+  if (!page) return null
+  const prices = page.prices
+    .map((key) => STARTING_PRICES.find((p) => p.key === key))
+    .filter((p): p is (typeof STARTING_PRICES)[number] => !!p)
+    .map((p) => ({ key: p.key, label: p.label[lang], price: p.price, placeholder: `PRICE: ${p.label.en}` }))
+  return {
+    slug: page.slug,
+    category: page.category,
+    title: page.title[lang],
+    intro: page.intro[lang],
+    includes: page.includes[lang],
+    prices,
+    waMessage: page.waMessage[lang],
+    guarantee: GUARANTEE ? GUARANTEE[lang] : null,
+    needsConfirmation: !!page.needsConfirmation,
+    google: toGoogleSummary(c),
+    reviews: toReviews(c, lang).slice(0, 6),
+  }
+}
+
+export type LandingData = NonNullable<ReturnType<typeof landingData>>
