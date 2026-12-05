@@ -15,6 +15,7 @@ import type {
   Site,
   SiteContent,
 } from './types'
+import { MANUAL_GOOGLE_REVIEWS } from './google-reviews-manual'
 import { servicePhoto } from './service-photos'
 
 /*
@@ -196,11 +197,11 @@ function toReviews(content: SiteContent, lang: Lang): Review[] {
 const GOOGLE_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
 
 function toGoogleSummary(content: SiteContent): GoogleSummary | null {
-  const cache = content.googleReviews
-  if (!cache) return null
   // Google's terms allow keeping Places content for 30 days at most: an older copy is not shown.
-  const ageMs = Date.now() - new Date(cache.fetched_at).getTime()
-  if (!(ageMs < GOOGLE_CACHE_MAX_AGE_MS)) return null
+  // Without a fresh API copy, show the hand-copied rating and reviews instead.
+  const api = content.googleReviews
+  const fresh = api && Date.now() - new Date(api.fetched_at).getTime() < GOOGLE_CACHE_MAX_AGE_MS
+  const cache = fresh ? api : MANUAL_GOOGLE_REVIEWS
   return {
     rating: cache.payload.rating ?? null,
     count: cache.payload.userRatingCount ?? null,

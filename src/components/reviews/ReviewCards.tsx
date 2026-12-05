@@ -83,7 +83,7 @@ export function GoogleReviewCard({ review }: { review: GoogleReview }) {
       <div className="mt-4">
         <Stars rating={review.rating} label={t.reviews.stars(review.rating)} />
       </div>
-      {review.text && <p className="mt-3 line-clamp-6 flex-1 leading-relaxed text-ink">{review.text}</p>}
+      {review.text && <p dir="auto" className="mt-3 line-clamp-6 flex-1 leading-relaxed text-ink">{review.text}</p>}
       <p className="mt-4 text-xs text-muted">{t.reviews.fromGoogle}</p>
     </article>
   )
