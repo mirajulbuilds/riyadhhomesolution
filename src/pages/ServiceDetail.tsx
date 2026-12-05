@@ -57,7 +57,7 @@ export function Component() {
           url: absoluteUrl(localizePath(`/services/${category.slug}/${service.slug}`, lang)),
           provider: { '@id': BUSINESS_ID },
           areaServed: site.areas.map((a) => ({ '@type': 'Place', name: a.name })),
-          ...(service.imageUrl ? { image: service.imageUrl } : {}),
+          ...(service.imageUrl ? { image: service.imageUrl.startsWith('/') ? absoluteUrl(service.imageUrl) : service.imageUrl } : {}),
         }}
       />
 

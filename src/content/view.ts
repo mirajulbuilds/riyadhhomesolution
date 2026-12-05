@@ -15,6 +15,7 @@ import type {
   Site,
   SiteContent,
 } from './types'
+import { servicePhoto } from './service-photos'
 
 /*
  * Turns bilingual database rows into one-language view models, and builds the data each
@@ -130,7 +131,8 @@ export function toServiceCard(row: ServiceRow, categorySlug: string, lang: Lang)
     categorySlug,
     name: pick(row, 'name', lang),
     short: pick(row, 'short', lang),
-    imageUrl: row.image_url,
+    // Admin upload first, then the built-in service photo; null means category art.
+    imageUrl: row.image_url || servicePhoto(row.slug),
     hasDetailPage: row.has_detail_page,
     featured: row.featured,
     partsInStock: row.parts_in_stock,

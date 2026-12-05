@@ -1,0 +1,503 @@
+{
+  "_about": "Service card photos for riyadhhomesolution.com, generated in Google Flow (Nano Banana Pro, 4:3). Full prompt = 'Subject: … Action: … Camera: … Must be correct: … Do not show: …' + style. Rules learned (owner feedback 2026-12-05): ONE object, ONE clear action per photo, described the way it really looks in a Riyadh home; no old-vs-new scenes, no boxes/ladders/extra props; exactly one technician (two hands). Output: public/services/<slug>.webp",
+  "style": "STYLE: photorealistic professional photograph, like a clean product-catalogue photo of real trade work. Exactly one technician, only his two hands and forearms in frame: black nitrile gloves, dark navy blue long-sleeve work uniform with a thin orange stripe at the cuff; his face and body are never shown. Natural soft daylight, true-to-life colours, sharp focus on the object and the hands, softly blurred background. Clean, finished, modern Saudi home (light grey porcelain tiles, warm white walls) unless the subject says outdoors. Everything physically correct: pipes and cables connect to something real, tools are held correctly, nothing floats. No text, letters, numbers, logos, brand names or watermark anywhere.",
+  "scenes": {
+    "new-water-heater-installation": {
+      "subject": "A new white electric storage water heater, vertical cylinder about 50 litres (about 45 cm wide, 70 cm tall), hung on a light grey tiled bathroom wall about 1.8 m above the floor.",
+      "action": "Below the heater, the technician tightens the brass union on the heater's cold-water inlet pipe with an adjustable spanner while the other hand holds the pipe steady.",
+      "camera": "Eye level, slightly from below, 1 metre away, the whole heater and its two pipes in frame.",
+      "correct": "Two short pipes come down from the bottom of the heater into the wall: the hot outlet has a red-marked valve, the cold inlet a blue-marked valve with a small brass safety valve. A white power cable runs from the heater's side to a wall switch with an indicator light.",
+      "avoid": "No second heater, no old heater, no tool bag, no boxes."
+    },
+    "new-concealed-water-heater-installation": {
+      "subject": "A white gypsum false ceiling in a bathroom with a square removable access panel (60 x 60 cm) opened. Inside the ceiling void, a compact white horizontal cylindrical concealed water heater lies on two metal brackets.",
+      "action": "The technician reaches up through the opening with both hands and tightens a braided flexible hose onto the heater's inlet.",
+      "camera": "Looking up from below the opening at a 45 degree angle, the open hatch and the heater inside clearly visible.",
+      "correct": "The heater is horizontal and fully inside the ceiling void above the gypsum board; the removed square panel is not in the picture; clean white ceiling around the hatch.",
+      "avoid": "No ladder, no boxes, no rust, no hanging or dangling heater."
+    },
+    "water-heater-replacement": {
+      "subject": "A brand-new white vertical electric water heater just hung on a light grey tiled bathroom wall, protective plastic film still partly on its front.",
+      "action": "The technician peels the last of the protective film from the front of the heater with one hand while the other hand rests on top of it.",
+      "camera": "Eye level, 1 metre away, the whole heater in frame.",
+      "correct": "Hot pipe with red-marked valve and cold pipe with blue-marked valve already connected below it.",
+      "avoid": "No old heater, no rust, no boxes, no second heater."
+    },
+    "concealed-water-heater-replacement": {
+      "subject": "Inside an opened square gypsum ceiling access hatch in a bathroom: a new white horizontal cylindrical concealed water heater resting on brackets in the ceiling void.",
+      "action": "The technician slides the new heater into position on its brackets with both hands.",
+      "camera": "From below at a 45 degree angle, looking up through the hatch.",
+      "correct": "Heater is clean and new, horizontal, fully supported; white ceiling around the opening.",
+      "avoid": "No old or rusty heater, nothing hanging out of the ceiling, no ladder, no boxes."
+    },
+    "water-heater-thermostat-replacement": {
+      "subject": "The bottom cover of a white wall-mounted electric water heater removed, showing the round heating element flange with its terminals and a rod thermostat (a slim metal rod with a small round temperature knob) beside it.",
+      "action": "The technician pushes the new rod thermostat into its pocket next to the element with one hand and holds an insulated screwdriver in the other.",
+      "camera": "Close-up from below and slightly to the side, 40 cm away.",
+      "correct": "Only a few neat wires (brown, blue, green-yellow); the heater body is above the frame top edge.",
+      "avoid": "No sparks, no multimeter, no extra parts lying around."
+    },
+    "water-heater-element-replacement": {
+      "subject": "A new electric water heater heating element: a round brass flange with a long U-shaped copper heating rod.",
+      "action": "The technician guides the new element into the open round hole at the bottom of a white wall-mounted water heater with both hands.",
+      "camera": "Close-up from below and slightly to the side, 40 cm away; the bottom of the heater and the element in frame.",
+      "correct": "The element rod goes up into the heater body; the heater is mounted on a tiled wall.",
+      "avoid": "No old scaled element, no water spilling, no tools lying around."
+    },
+    "mixer-tap-replacement": {
+      "subject": "A white ceramic countertop washbasin with a new chrome single-lever basin mixer.",
+      "action": "The technician holds the mixer straight with one hand and tightens it from the side with an adjustable spanner in the other.",
+      "camera": "Close-up from the front-left, 50 cm away, basin and mixer filling the frame.",
+      "correct": "One mixer only, centred at the back of the basin; light grey tiled wall behind.",
+      "avoid": "No old tap, no towel, no second tap."
+    },
+    "bidet-sprayer-replacement": {
+      "subject": "A chrome handheld bidet sprayer (shattaf) with a silver flexible hose, connected to a small chrome angle valve on the tiled wall beside a white toilet.",
+      "action": "The technician screws the hose nut onto the wall valve with one hand while holding the new sprayer head in the other.",
+      "camera": "Close-up from the side, 50 cm away, wall valve, hose and sprayer in frame; part of the white toilet visible.",
+      "correct": "Sprayer is the typical Saudi trigger shattaf; its chrome holder is on the wall above the valve.",
+      "avoid": "No old sprayer, no kinked hose, no water spray."
+    },
+    "shower-head-replacement": {
+      "subject": "A new round chrome hand shower head on a silver shower hose, and its chrome wall holder on a grey tiled shower wall.",
+      "action": "The technician screws the new shower head onto the end of the hose with both hands.",
+      "camera": "Close-up at chest height, 40 cm away.",
+      "correct": "One shower head only; the hose comes from a chrome wall mixer partly visible at the bottom.",
+      "avoid": "No old head, no limescale, no running water."
+    },
+    "angle-valve-hose-replacement": {
+      "subject": "Under a white washbasin: a chrome quarter-turn angle valve coming out of the wall, with a stainless steel braided flexible hose going up to the tap above.",
+      "action": "The technician tightens the hose nut on the angle valve with a small spanner, the other hand holds the hose.",
+      "camera": "Close-up at the height of the valve, 40 cm away; the white basin's underside at the top of the frame.",
+      "correct": "Valve comes straight out of the tiled wall; the hose goes up, not sideways.",
+      "avoid": "No corroded parts, no PTFE tape roll, no water."
+    },
+    "basin-waste-replacement": {
+      "subject": "A white ceramic washbasin seen from above with a new chrome pop-up (click-clack) waste plug in its drain hole.",
+      "action": "The technician presses the chrome plug down into the drain with one fingertip.",
+      "camera": "From above at a 45 degree angle, 40 cm away, the basin bowl filling the frame.",
+      "correct": "Clean dry basin, chrome mixer at the back edge.",
+      "avoid": "No old waste, no water, no trap under the basin in view."
+    },
+    "sink-basin-blockage-clearing": {
+      "subject": "A stainless steel kitchen sink with a little standing grey water in it.",
+      "action": "The technician pushes a red rubber plunger down over the drain hole with both hands on its wooden handle.",
+      "camera": "From the front and slightly above, 60 cm away, the sink bowl and plunger in frame.",
+      "correct": "Kitchen setting: grey backsplash tiles, chrome kitchen mixer behind the sink.",
+      "avoid": "No open cabinet, no bucket, no dirt splashes."
+    },
+    "drain-blockage-clearing": {
+      "subject": "A square stainless steel floor drain in a grey tiled bathroom floor, its grate removed and placed next to it.",
+      "action": "The technician feeds the coiled steel cable of a hand drain snake (auger) down into the drain opening, one hand turning the drum handle.",
+      "camera": "From above at a 45 degree angle, 60 cm away.",
+      "correct": "The steel cable goes into the drain hole; small amount of water on the floor around the drain.",
+      "avoid": "No mess, no second drain."
+    },
+    "tank-float-valve-replacement": {
+      "subject": "The open top hatch of a white plastic rooftop water tank; inside, the inlet pipe ends in a brass float valve with a white plastic float ball on an arm, floating on clear water.",
+      "action": "The technician tightens the float valve onto the inlet pipe inside the tank with one hand, the other holds the float arm.",
+      "camera": "Looking down into the tank through the round hatch, 60 cm away.",
+      "correct": "Clear clean water, tank interior white.",
+      "avoid": "No dirt, no second valve, nothing floating loose."
+    },
+    "water-pump-installation": {
+      "subject": "A blue electric centrifugal water pump with a small pressure tank and a grey pressure switch, sitting on a concrete base next to a wall in a clean utility area.",
+      "action": "The technician tightens the brass union on the pump's inlet pipe with a pipe wrench, the other hand holds the pipe.",
+      "camera": "Side view at pump height, 70 cm away, the whole pump in frame.",
+      "correct": "Inlet pipe enters the front of the pump, outlet pipe leaves from the top; a power cable runs to a wall isolator switch.",
+      "avoid": "No leaks, no second pump, no clutter."
+    },
+    "submersible-pump-installation": {
+      "subject": "A slim stainless steel submersible pump (long cylinder) hanging on a blue rope and a blue delivery hose, being lowered through the open square hatch of an underground concrete water tank.",
+      "action": "The technician lowers the pump by the rope with both hands; the power cable is taped neatly along the hose.",
+      "camera": "From the side and above, 80 cm away, the hatch opening and the pump half inside it.",
+      "correct": "Clean water visible deep inside the tank; tiled ground around the hatch.",
+      "avoid": "No second pump, no dirt, no tangled cables."
+    },
+    "toilet-seat-cover-replacement": {
+      "subject": "A white western toilet in a grey tiled bathroom with a new white soft-close seat and lid.",
+      "action": "The technician lowers the new seat and lid onto the bowl with both hands, lining up the hinges.",
+      "camera": "From the front-left at standing height, 1 metre away, the whole toilet in frame.",
+      "correct": "Seat and lid match the bowl shape; the cistern is behind the bowl.",
+      "avoid": "No old seat, no cracks, no stains."
+    },
+    "western-toilet-installation": {
+      "subject": "A new white close-coupled western toilet (bowl with the cistern on top at the back) standing on a grey tiled bathroom floor.",
+      "action": "The technician connects the stainless braided supply hose from a chrome wall angle valve to the bottom of the cistern.",
+      "camera": "From the front-left at knee height, 1 metre away, the whole toilet and the valve in frame.",
+      "correct": "Toilet stands flat on the floor against the wall; one hose from the wall valve to the cistern.",
+      "avoid": "No wax ring, no spirit level, no second toilet."
+    },
+    "squat-toilet-installation": {
+      "subject": "A white ceramic squat toilet (Arabic floor-level toilet pan with two raised foot rests) set flush into a grey tiled bathroom floor.",
+      "action": "The technician presses fresh white grout into the joint around the edge of the pan with a small rubber float.",
+      "camera": "From above at a 45 degree angle, 1 metre away, the whole pan in frame.",
+      "correct": "The pan is level with the floor tiles, its drain hole at the front.",
+      "avoid": "No bucket, no trowel, no western toilet."
+    },
+    "squat-toilet-cistern-installation": {
+      "subject": "A white plastic high-level flushing cistern fixed on a grey tiled wall about 1.8 m high, with a white flush pipe running down the wall to a floor-level squat toilet.",
+      "action": "The technician adjusts the float arm inside the cistern with its lid lifted, one hand holding the lid.",
+      "camera": "From below and to the side, 1 metre away, cistern and top of the flush pipe in frame.",
+      "correct": "A short chain or lever hangs from the cistern; the cistern is level.",
+      "avoid": "No western toilet, no leaks."
+    },
+    "basin-installation": {
+      "subject": "A new white ceramic pedestal washbasin against a grey tiled bathroom wall, with a chrome single-lever mixer on it.",
+      "action": "The technician holds the basin level with one hand and tightens its wall fixing with a socket spanner in the other.",
+      "camera": "From the front-left at waist height, 1 metre away, the whole basin and pedestal in frame.",
+      "correct": "The pedestal stands under the basin centre; chrome trap hidden behind the pedestal.",
+      "avoid": "No old basin, no spirit level, no boxes."
+    },
+    "vanity-basin-installation": {
+      "subject": "A modern wall-hung bathroom vanity: light oak cabinet with a white ceramic top basin and a chrome mixer, against a grey tiled wall.",
+      "action": "The technician, with the cabinet door open, connects the white drain pipe under the basin with both hands.",
+      "camera": "From the front-left at waist height, 1 metre away, the whole vanity in frame.",
+      "correct": "Cabinet is fixed to the wall and level; two braided hoses inside go from wall valves up to the mixer.",
+      "avoid": "No second vanity, no mirror reflections of the technician."
+    },
+    "double-vanity-installation": {
+      "subject": "A wide modern double bathroom vanity: light oak cabinet with two white rectangular basins and two chrome mixers, on a grey tiled wall, a long mirror above it.",
+      "action": "The technician places a long spirit level across the countertop between the two basins with both hands.",
+      "camera": "From the front at chest height, 1.5 metres away, the whole vanity in frame.",
+      "correct": "Two identical basins, evenly spaced; the mirror shows only the bathroom wall, not the technician.",
+      "avoid": "No reflection of a person, no clutter."
+    },
+    "shower-set-installation": {
+      "subject": "A chrome shower column on a grey tiled shower wall: square rain shower head on top, slide rail with a hand shower, and a single-lever mixer at the bottom.",
+      "action": "The technician tightens the top wall bracket of the shower column with a screwdriver, the other hand holds the column straight.",
+      "camera": "From the side at a slight angle, 1.2 metres away, the whole column in frame.",
+      "correct": "Column is vertical, mixer connected to two wall points.",
+      "avoid": "No running water, no second shower."
+    },
+    "shower-cabin-installation": {
+      "subject": "A corner shower cabin with clear glass panels, chrome profiles and a white shower tray, in a grey tiled bathroom.",
+      "action": "The technician runs a neat bead of clear silicone along the bottom glass profile with a silicone gun.",
+      "camera": "From outside the cabin at knee height, 1 metre away.",
+      "correct": "Glass is clean and clear; the silicone line is straight.",
+      "avoid": "No water, no extra glass panels lying around."
+    },
+    "floor-drain-installation": {
+      "subject": "A new square stainless steel floor drain set level with new grey porcelain floor tiles in a bathroom.",
+      "action": "The technician presses the drain grate into its frame with both thumbs.",
+      "camera": "From above at a 45 degree angle, 50 cm away.",
+      "correct": "Tiles slope gently to the drain; tiles cut neatly around it.",
+      "avoid": "No mortar mess, no tools."
+    },
+    "washing-machine-connection": {
+      "subject": "Behind a white front-loading washing machine in a laundry corner: a chrome wall tap with a blue handle and a white PVC drain standpipe in the wall.",
+      "action": "The technician screws the machine's grey inlet hose onto the chrome tap, while its grey drain hose already hooks into the standpipe.",
+      "camera": "From the side behind the machine at tap height, 70 cm away.",
+      "correct": "One inlet hose to the tap, one drain hose to the standpipe; a socket on the wall above.",
+      "avoid": "No water, no clutter."
+    },
+    "spotlight-installation-replacement": {
+      "subject": "A white gypsum false ceiling with round recessed LED spotlights in a row.",
+      "action": "The technician pushes a new slim round white LED spotlight into a round hole in the ceiling, folding its two spring clips up with his fingers; its small driver box hangs on a short cable.",
+      "camera": "Looking up from below, 60 cm away; the other spotlights glow warm white in the background.",
+      "correct": "Holes are neat circles; all spotlights are identical.",
+      "avoid": "No drill, no dust, no ladder."
+    },
+    "surface-panel-light": {
+      "subject": "A square white surface-mounted LED panel light on a white ceiling.",
+      "action": "The technician holds the new panel flat against the ceiling with one hand and tightens a fixing screw at its edge with a screwdriver in the other.",
+      "camera": "Looking up from below at a slight angle, 70 cm away.",
+      "correct": "Panel is off (not lit) while being fixed; a second identical panel further away is on.",
+      "avoid": "No wires hanging, no ladder."
+    },
+    "light-bulb-change-installation": {
+      "subject": "A white ceiling pendant bulb holder.",
+      "action": "The technician screws a new white LED bulb into the holder with one hand.",
+      "camera": "Looking up from below, 40 cm away, bulb and hand in sharp focus.",
+      "correct": "The bulb glows softly as it is tightened.",
+      "avoid": "No second bulb, no burnt bulb, no ladder."
+    },
+    "socket-installation": {
+      "subject": "A new white double three-pin wall socket (Saudi / British style) being fitted to its metal back box in a warm white wall, 30 cm above the floor.",
+      "action": "The technician holds the socket faceplate against the wall with one hand and tightens its fixing screw with an insulated screwdriver in the other.",
+      "camera": "Close-up from the front-right at socket height, 40 cm away.",
+      "correct": "Brown, blue and green-yellow wires already connected behind the faceplate.",
+      "avoid": "No burnt socket, no tester lying on the floor."
+    },
+    "ac-heater-switch": {
+      "subject": "A white heavy-duty 20 A double-pole wall switch with a red indicator light, on a warm white wall next to the white indoor unit of a split air conditioner.",
+      "action": "The technician fixes the switch faceplate to its back box with an insulated screwdriver.",
+      "camera": "Close-up from the front, 50 cm away; part of the AC unit visible above.",
+      "correct": "The switch is a large square plate with one big rocker.",
+      "avoid": "No loose wires, no tools on the floor."
+    },
+    "exhaust-fan-installation": {
+      "subject": "A square white bathroom exhaust fan set into a round hole high on a grey tiled bathroom wall near the ceiling.",
+      "action": "The technician presses the fan's front grille into place with both hands.",
+      "camera": "From below at a slight angle, 60 cm away.",
+      "correct": "Fan is flush with the tiles; its power cable is hidden.",
+      "avoid": "No old fan, no dust."
+    },
+    "doorbell-replacement": {
+      "subject": "A new white wired doorbell push button with a small light ring, on the beige wall beside a modern apartment front door.",
+      "action": "The technician fixes the doorbell button to the wall with a small screwdriver.",
+      "camera": "Close-up from the side, 40 cm away; the door frame visible.",
+      "correct": "Button is at shoulder height beside the door frame.",
+      "avoid": "No old doorbell, no wires showing."
+    },
+    "main-breaker-replacement": {
+      "subject": "An open white home electrical distribution panel with neat rows of white circuit breakers and, at the top, a large main breaker.",
+      "action": "The technician clips the new main breaker onto the DIN rail and tightens its top terminal with an insulated screwdriver.",
+      "camera": "Close-up from the front, 50 cm away, the top part of the panel in frame.",
+      "correct": "Thick red and black supply cables go into the main breaker; all wiring neat.",
+      "avoid": "No burn marks, no sparks."
+    },
+    "sub-breaker-replacement": {
+      "subject": "An open white electrical sub-panel with one row of small white single-pole circuit breakers.",
+      "action": "The technician tightens the terminal screw of one new breaker in the row with an insulated screwdriver.",
+      "camera": "Close-up from the front, 40 cm away.",
+      "correct": "Wires are colour-coded and neat; all breakers identical.",
+      "avoid": "No sparks, no burnt parts."
+    },
+    "outdoor-wall-light-replacement": {
+      "subject": "A black cylindrical up-and-down outdoor wall light on the beige exterior wall of a modern Riyadh villa, glowing warm white up and down at dusk.",
+      "action": "The technician tightens the light's fixing screw with a screwdriver.",
+      "camera": "From the side at light height, 60 cm away.",
+      "correct": "Light is level, beams go straight up and down the wall.",
+      "avoid": "No rust, no second light in focus."
+    },
+    "hidden-led-strip": {
+      "subject": "A white gypsum ceiling cove in a modern majlis with a hidden LED strip inside the recess.",
+      "action": "The technician presses the warm-white LED strip into the hidden recess with both thumbs; the finished part already glows softly along the ceiling edge.",
+      "camera": "From below and to the side, 70 cm away.",
+      "correct": "The strip itself is hidden in the recess; only its soft glow is seen on the ceiling.",
+      "avoid": "No visible bare strip on the wall, no ladder."
+    },
+    "small-chandelier-installation": {
+      "subject": "A small modern chandelier with five glass shades hanging from a white ceiling.",
+      "action": "The technician pushes the chandelier's round canopy up against the ceiling with one hand and tightens its screw with the other.",
+      "camera": "Looking up from below, 80 cm away, the whole chandelier in frame.",
+      "correct": "Chandelier hangs straight; lights on, warm glow.",
+      "avoid": "No bare wires, no ladder."
+    },
+    "large-chandelier-installation": {
+      "subject": "A large crystal chandelier hanging from the high white ceiling of a grand Saudi majlis with gypsum cornices.",
+      "action": "The technician steadies the chandelier's central crystal column with both hands.",
+      "camera": "From below at a slight angle, 1.5 metres away, the whole chandelier in frame.",
+      "correct": "Chandelier hangs perfectly straight from one strong ceiling point; crystals sparkle.",
+      "avoid": "No ladder, no scaffolding, no visible chains of other lights."
+    },
+    "street-pole-light-installation": {
+      "subject": "A black LED street light head on top of a 3 metre black steel pole beside a villa driveway with interlock paving.",
+      "action": "The technician tightens the light head's fixing bolt at the top of the pole with a spanner.",
+      "camera": "From below looking up at the light head, 1 metre away, dusk sky behind.",
+      "correct": "The light shines bright white down onto the driveway.",
+      "avoid": "No crane, no second pole in focus."
+    },
+    "wall-flood-light": {
+      "subject": "A black rectangular LED flood light on a bracket on the beige exterior wall of a villa, above a yard.",
+      "action": "The technician tilts the flood light down to the right angle with one hand and tightens the bracket knob with the other.",
+      "camera": "From the side at light height, 60 cm away.",
+      "correct": "The beam lights the yard below; late afternoon.",
+      "avoid": "No second flood light, no loose cables."
+    },
+    "washer-dryer-power-point": {
+      "subject": "A new white switched wall socket at waist height on a laundry wall, beside a white washing machine with a dryer stacked on top.",
+      "action": "The technician fixes the socket faceplate with an insulated screwdriver; a new white cable trunking runs neatly down the wall to it.",
+      "camera": "From the side, 50 cm away, socket and part of the machines in frame.",
+      "correct": "Socket is on the wall, not behind the machine; plug of the machine hangs ready.",
+      "avoid": "No extension leads, no clutter."
+    },
+    "electrical-panel-inspection": {
+      "subject": "An open white home electrical distribution panel with neat rows of circuit breakers.",
+      "action": "The technician touches the red and black probes of a digital multimeter to one breaker's terminals; the multimeter is clipped to the panel door.",
+      "camera": "Close-up from the front, 50 cm away.",
+      "correct": "Multimeter screen is lit but blurred (no readable digits); wiring neat.",
+      "avoid": "No sparks, no burn marks."
+    },
+    "indoor-panel-installation": {
+      "subject": "A brand-new white flush-mounted indoor distribution board in a warm white wall, door open, with neat rows of new circuit breakers.",
+      "action": "The technician presses a breaker into place on the DIN rail with his thumb.",
+      "camera": "From the front, 60 cm away, the whole board in frame.",
+      "correct": "Wires dressed straight and colour-coded; blank (unprinted) labels under breakers.",
+      "avoid": "No text on labels, no mess."
+    },
+    "new-cctv-installation": {
+      "subject": "One new white bullet CCTV camera on its white wall bracket, high on the beige exterior wall of a modern Riyadh villa.",
+      "action": "One gloved hand tightens the bracket's screw with a screwdriver, the other hand steadies the camera body.",
+      "camera": "Three-quarter view from below, 60 cm away, so the camera's sun hood and dark glass lens face the viewer clearly; villa gate and interlock paving softly blurred behind.",
+      "correct": "Only ONE camera in the whole picture; a neat white cable conduit runs along the wall into the bracket.",
+      "avoid": "No second camera, no dome camera, no ladder."
+    },
+    "cctv-replacement": {
+      "subject": "One new white dome CCTV camera fixed under the roof eave of a beige villa.",
+      "action": "The technician twists the camera's clear dome cover into place with both hands.",
+      "camera": "From below at a slight angle, 50 cm away, the dark lens inside the dome visible.",
+      "correct": "Only one camera in the picture.",
+      "avoid": "No old camera, no second camera."
+    },
+    "door-camera-installation": {
+      "subject": "A slim black video doorbell with a small round camera lens and one round button, on the beige wall beside a modern villa front door.",
+      "action": "The technician presses the doorbell onto its wall plate with one hand.",
+      "camera": "Close-up from the side, 40 cm away, the door frame visible.",
+      "correct": "Doorbell at shoulder height beside the door.",
+      "avoid": "No phone, no text, no second camera."
+    },
+    "new-intercom-installation": {
+      "subject": "A new white video intercom indoor monitor with a 7-inch screen and a few touch buttons, on a warm white hallway wall at eye level.",
+      "action": "The technician pushes the monitor down onto its wall plate with both hands.",
+      "camera": "From the side, 50 cm away.",
+      "correct": "The screen shows a soft blurred image of a villa gate (no text).",
+      "avoid": "No wires showing, no handset."
+    },
+    "intercom-repair": {
+      "subject": "The outdoor intercom call panel (camera lens and one call button) on a beige villa gate pillar, its front cover removed showing the circuit board.",
+      "action": "The technician touches the circuit board terminals with the probes of a multimeter.",
+      "camera": "Close-up from the front, 40 cm away.",
+      "correct": "Front cover is not in frame; neat small wires.",
+      "avoid": "No sparks, no rust."
+    },
+    "intercom-replacement": {
+      "subject": "A new modern white video intercom monitor on a warm white hallway wall.",
+      "action": "The technician presses the monitor's power button with one finger; the screen lights up showing a blurred gate view.",
+      "camera": "From the side, 50 cm away.",
+      "correct": "Monitor is level and flush on the wall.",
+      "avoid": "No old unit, no text on screen."
+    },
+    "weak-network-check": {
+      "subject": "A white Wi-Fi router with its status lights on, standing on a hallway console table in a modern Saudi home.",
+      "action": "The technician holds a smartphone near the router; the phone screen shows a simple coloured signal-strength chart (no text).",
+      "camera": "Over the hands, 60 cm away, router and phone both in focus.",
+      "correct": "Phone screen has only coloured bars or a curve, no words or numbers.",
+      "avoid": "No laptop, no cables mess."
+    },
+    "router-extender-setup": {
+      "subject": "A compact white Wi-Fi mesh extender plugged into a white wall socket in a hallway.",
+      "action": "The technician plugs the extender into the socket with one hand; its status light glows.",
+      "camera": "Close-up from the side, 40 cm away.",
+      "correct": "Socket is three-pin Saudi / British style; the main router softly blurred in the background on a shelf.",
+      "avoid": "No text on devices, no extra cables."
+    },
+    "network-cabling": {
+      "subject": "A blue network (Ethernet) cable with a new clear RJ45 plug.",
+      "action": "The technician squeezes a crimping tool onto the RJ45 plug at the end of the blue cable.",
+      "camera": "Close-up, 30 cm away, hands, tool and plug sharp; a white wall network outlet softly blurred behind.",
+      "correct": "Eight small coloured wires visible inside the clear plug.",
+      "avoid": "No cable mess, no laptop."
+    },
+    "wifi-device-installation": {
+      "subject": "A round white ceiling-mounted Wi-Fi access point on a white gypsum hallway ceiling.",
+      "action": "The technician twists the access point onto its mounting plate with both hands; a small blue light glows.",
+      "camera": "Looking up from below, 50 cm away.",
+      "correct": "Device is flat and centred on the ceiling.",
+      "avoid": "No ladder, no hanging cables."
+    },
+    "tv-system-installation": {
+      "subject": "A large flat-screen TV (screen off, black) being hung on a black wall bracket on a warm white majlis wall.",
+      "action": "The technician lowers the TV onto the bracket with both hands holding its sides.",
+      "camera": "From the side and behind, 1.5 metres away, TV and wall in frame.",
+      "correct": "Cables hidden in a neat white trunking going down to a low TV unit.",
+      "avoid": "No image on the screen, no second person."
+    },
+    "speaker-system-installation": {
+      "subject": "A round white in-ceiling speaker with a fine white grille in a white gypsum majlis ceiling.",
+      "action": "The technician presses the speaker into its round ceiling cut-out with both hands.",
+      "camera": "Looking up from below, 50 cm away; warm cove lighting at the ceiling edge.",
+      "correct": "Speaker is flush and round; a second identical speaker further away, softly blurred.",
+      "avoid": "No wall speakers, no ladder."
+    },
+    "pbx-installation": {
+      "subject": "A small grey PBX telephone exchange box mounted on a utility room wall, with a white punch-down distribution block beside it and neat grey phone cables.",
+      "action": "The technician pushes a wire into the distribution block with a punch-down tool.",
+      "camera": "Close-up from the front, 50 cm away.",
+      "correct": "Cables are neat and tied; no text on the box.",
+      "avoid": "No desk phone, no mess."
+    },
+    "special-needs-system": {
+      "subject": "A white wall-mounted assistance call unit with a large round red call button and a red pull cord hanging from it, on the warm white wall beside a bed in a calm bright bedroom.",
+      "action": "The technician fixes the call unit to the wall with a screwdriver.",
+      "camera": "From the side, 60 cm away; edge of the bed with white sheets visible.",
+      "correct": "Button is within reach of the bed.",
+      "avoid": "No person in bed, no text."
+    },
+    "interior-painting": {
+      "subject": "An interior wall of a modern Saudi living room, half freshly painted warm white, half still matte light grey primer.",
+      "action": "The technician rolls fresh warm white paint up the wall with a paint roller on a short handle.",
+      "camera": "From the side, 1.2 metres away, wall, roller and the painted edge in frame.",
+      "correct": "Floor covered with a clean protective sheet; paint tray with white paint on the sheet.",
+      "avoid": "No drips, no splashes."
+    },
+    "exterior-painting": {
+      "subject": "The exterior wall of a modern beige Riyadh villa.",
+      "action": "The technician paints fresh sand-beige exterior paint with a roller on an extension pole; the freshly painted area looks clean and even next to a faded dusty area.",
+      "camera": "From the side, 1.5 metres away, clear blue sky above the parapet.",
+      "correct": "Paint colour matches the villa; roller on a long pole.",
+      "avoid": "No scaffolding, no ladder, no drips."
+    },
+    "new-floor-tiles": {
+      "subject": "Large light grey 60 x 120 cm porcelain floor tiles being laid in a room.",
+      "action": "The technician lowers a large tile onto its adhesive bed with both hands; small white levelling clips stand in the joints of the tiles already laid.",
+      "camera": "From above at a 45 degree angle, 1 metre away.",
+      "correct": "Joints are thin and straight; finished rows in the background.",
+      "avoid": "No broken tiles, no mess."
+    },
+    "floor-tile-removal-new": {
+      "subject": "A floor where new large light grey porcelain tiles are being laid on a flat cement screed after the old tiles were removed.",
+      "action": "The technician spreads tile adhesive on the screed with a notched trowel.",
+      "camera": "From above at a 45 degree angle, 1 metre away; laid new tiles at the top of the frame.",
+      "correct": "The screed is flat and clean.",
+      "avoid": "No broken tiles, no rubble piles, no hammer."
+    },
+    "wall-tiles-kitchen-bathroom": {
+      "subject": "A bathroom wall being tiled with large glossy white rectangular wall tiles.",
+      "action": "The technician presses a tile into place on the wall with both hands; small white spacers in the joints.",
+      "camera": "From the side, 70 cm away.",
+      "correct": "Rows are perfectly straight; finished rows below.",
+      "avoid": "No laser lines, no mess."
+    },
+    "wall-tile-removal-new": {
+      "subject": "A kitchen wall being tiled with new glossy white rectangular tiles on a smooth prepared wall.",
+      "action": "The technician spreads tile adhesive on the wall with a notched trowel; a few new tiles already fixed with spacers.",
+      "camera": "From the side, 70 cm away.",
+      "correct": "Wall surface is flat and clean.",
+      "avoid": "No old tiles, no rubble, no hammer."
+    },
+    "water-tank-cleaning": {
+      "subject": "The inside of a white plastic rooftop water tank, almost empty, seen through its open round top hatch.",
+      "action": "The technician scrubs the tank's inside wall with a long-handled brush.",
+      "camera": "Looking down into the tank through the hatch, 80 cm away.",
+      "correct": "The scrubbed part is bright white; a thin layer of brown sediment remains on the bottom.",
+      "avoid": "No person inside the tank, no dirty water splashing."
+    },
+    "new-apartment-cleaning": {
+      "subject": "A newly finished empty apartment room with large light grey porcelain floor tiles and a big window.",
+      "action": "The technician mops the floor with a flat grey microfibre mop; the cleaned area shines.",
+      "camera": "From standing height, 1.5 metres away, the mop and floor shine in frame.",
+      "correct": "Room is empty of furniture; daylight from the window reflects on the floor.",
+      "avoid": "No bucket in front, no clutter."
+    },
+    "furnished-apartment-cleaning": {
+      "subject": "A tidy furnished Saudi living room: beige sofa, low glass coffee table, rug.",
+      "action": "The technician wipes the glass coffee table with a blue microfibre cloth.",
+      "camera": "From the side at table height, 80 cm away.",
+      "correct": "Everything looks clean and orderly.",
+      "avoid": "No spray bottle labels, no clutter."
+    },
+    "general-cleaning": {
+      "subject": "A bright modern kitchen with a white stone countertop.",
+      "action": "The technician wipes the countertop with a blue microfibre cloth in one hand, holding a plain white spray bottle in the other.",
+      "camera": "From the side at counter height, 70 cm away.",
+      "correct": "Counter is clear and gleaming.",
+      "avoid": "No labels on the bottle, no dishes."
+    },
+    "paint-stain-removal": {
+      "subject": "A polished light marble floor with a few small white paint spots.",
+      "action": "The technician lifts one paint spot with a flat plastic scraper held at a low angle; the cleaned area next to it shines.",
+      "camera": "Close-up from above at a 45 degree angle, 40 cm away.",
+      "correct": "Marble is not scratched.",
+      "avoid": "No metal blades, no chemicals."
+    },
+    "carpet-glue-removal": {
+      "subject": "A tiled floor with patches of dried yellow-brown carpet glue left after old carpet was removed.",
+      "action": "The technician pushes a long-handled floor scraper along the floor, lifting the glue; the scraped part is clean.",
+      "camera": "From the side at floor level, 80 cm away.",
+      "correct": "Clean and glued areas are clearly different.",
+      "avoid": "No carpet roll, no rubble."
+    }
+  }
+}
