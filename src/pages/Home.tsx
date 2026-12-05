@@ -5,6 +5,7 @@ import { AreasBlock } from '@/components/AreasMap'
 import { CategoryIcon, CategoryIllustration, categoryFx, categoryGlow, categoryTone } from '@/components/CategoryIcon'
 import { WhatsAppLink } from '@/components/ContactLinks'
 import { CtaButtons } from '@/components/CtaButtons'
+import { ExpatCard } from '@/components/ExpatCard'
 import { Gallery } from '@/components/gallery/Gallery'
 import { HeroStory } from '@/components/home/HeroStory'
 import { LogoIntro } from '@/components/home/LogoIntro'
@@ -171,6 +172,12 @@ export function Component() {
               <Gallery items={data.gallery} categories={data.categories} limit={6} showFilter={false} feature />
             </div>
           </section>
+        </div>
+      )}
+
+      {lang === 'en' && (
+        <div className="container-x pt-14 lg:pt-24">
+          <ExpatCard id="home-expat" className="mx-auto max-w-3xl" />
         </div>
       )}
 

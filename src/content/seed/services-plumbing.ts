@@ -325,12 +325,12 @@ export const plumbingServices = defineServices('plumbing', [
     body_ar: [
       'نسلّك انسداد صرف الحمامات والمطابخ والصفايات الأرضية، والخطوط بين الغرف وحتى غرفة التفتيش، باستخدام أدوات ومكائن التسليك.', // review-ar
       'نحدد مكان الانسداد أولًا، ثم نسلّكه ونختبر التصريف بالماء. وإذا وجدنا كسرًا أو ميولًا غير صحيحة في الخط نخبرك قبل أي عمل إضافي.', // review-ar
-      'في حالات الطفح أو الروائح القوية اتصل بنا مباشرة، فخدمة الطوارئ متاحة على مدار الساعة.', // review-ar
+      'في حالات الطفح أو الروائح القوية اتصل بنا مباشرة.', // review-ar
     ].join('\n\n'),
     body_en: [
       'We clear blocked bathroom, kitchen and floor drains, and the lines between rooms up to the inspection chamber, using drain rods and machines.',
       'We find the blockage first, clear it and test the flow with water. If we find a broken pipe or a wrong fall in the line, we tell you before any extra work.',
-      'For overflowing drains or strong smells, call us straight away — emergency service is available 24/7.',
+      'For overflowing drains or strong smells, call us straight away.',
     ].join('\n\n'),
     includes_ar: [
       'تحديد مكان الانسداد', // review-ar

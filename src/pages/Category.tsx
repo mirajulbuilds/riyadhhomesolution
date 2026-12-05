@@ -6,6 +6,7 @@ import { CtaButtons } from '@/components/CtaButtons'
 import { CtaBand } from '@/components/HomeBlocks'
 import { DescribeCard, ServiceCard } from '@/components/ServiceCard'
 import { Seo } from '@/components/Seo'
+import { GuaranteeCard, StartingPrices } from '@/components/StartingPrices'
 import { useSite, useStrings } from '@/components/site-context'
 import { TrustStrip } from '@/components/TrustStrip'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
@@ -92,6 +93,8 @@ export function Component() {
               ))}
             </ul>
           </section>
+          <StartingPrices rows={data.prices} id="prices-title" />
+          <GuaranteeCard text={data.guarantee} id="guarantee-title" />
         </div>
 
         <section aria-labelledby="services-title" className="mt-14">

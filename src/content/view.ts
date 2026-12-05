@@ -15,7 +15,7 @@ import type {
   Site,
   SiteContent,
 } from './types'
-import { GUARANTEE, LANDING_PAGES, STARTING_PRICES } from './offer'
+import { CATEGORY_PRICES, GUARANTEE, LANDING_PAGES, priceRows } from './offer'
 import { MANUAL_GOOGLE_REVIEWS } from './google-reviews-manual'
 import { servicePhoto } from './service-photos'
 
@@ -236,6 +236,8 @@ export function categoryData(c: SiteContent, lang: Lang, slug: string | undefine
   return {
     category: toCategory(row, lang),
     services: servicesOf(c, row).map((s) => toServiceCard(s, row.slug, lang)),
+    prices: priceRows(CATEGORY_PRICES[row.slug] ?? [], lang),
+    guarantee: GUARANTEE ? GUARANTEE[lang] : null,
     others: c.categories
       .filter((x) => x.id !== row.id)
       .map((x) => ({ slug: x.slug, name: pick(x, 'name', lang), icon: x.icon, imageUrl: x.image_url })),
@@ -356,10 +358,7 @@ export type ContactData = ReturnType<typeof contactData>
 export function landingData(c: SiteContent, lang: Lang, slug: string | undefined) {
   const page = LANDING_PAGES.find((p) => p.slug === slug)
   if (!page) return null
-  const prices = page.prices
-    .map((key) => STARTING_PRICES.find((p) => p.key === key))
-    .filter((p): p is (typeof STARTING_PRICES)[number] => !!p)
-    .map((p) => ({ key: p.key, label: p.label[lang], price: p.price, placeholder: `PRICE: ${p.label.en}` }))
+  const prices = priceRows(page.prices, lang)
   return {
     slug: page.slug,
     category: page.category,

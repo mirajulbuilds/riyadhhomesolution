@@ -66,14 +66,14 @@ const ar = {
 
   trust: {
     since: (year: number) => `منذ ${year}`,
-    technicians: (n: number) => `+${n} فنيين`,
-    emergency: 'طوارئ 24/7',
+    technicians: (n: number) => `${n} فنيين`,
+    emergency: 'طوارئ بعد الدوام', // review-ar
     parts: 'القطع من محلنا',
   },
 
   footer: {
     tagline:
-      'محل أدوات صحية وكهربائية في حي غرناطة منذ 1999، ومعه فريق من أكثر من 10 فنيين لخدمة بيتك.', // review-ar
+      'محل أدوات صحية وكهربائية في حي غرناطة منذ 1999، ومعه فريق من 10 فنيين لخدمة بيتك.', // review-ar
     services: 'خدماتنا', // review-ar
     links: 'روابط', // review-ar
     contact: 'تواصل معنا',
@@ -98,7 +98,7 @@ const ar = {
   pages: {
     homeTitle: 'رياض هوم سوليوشن | سباكة وكهرباء وكاميرات في غرناطة، الرياض', // review-ar
     homeDescription:
-      'محل وفنيون من فريقنا في حي غرناطة بالرياض منذ 1999: سباكة وكهرباء وكاميرات مراقبة، والقطع متوفرة في محلنا. السعر عبر واتساب وطوارئ 24/7.', // review-ar
+      'محل وفنيون من فريقنا في حي غرناطة بالرياض منذ 1999: سباكة وكهرباء وكاميرات مراقبة، والقطع متوفرة في محلنا. السعر عبر واتساب قبل البدء.', // review-ar
     servicesTitle: 'خدماتنا',
     servicesDescription:
       'جميع خدمات الصيانة المنزلية في الرياض: سباكة، كهرباء وإنارة، كاميرات وإنتركم وشبكات، دهانات، بلاط، وتنظيف.', // review-ar
@@ -111,10 +111,10 @@ const ar = {
     reviewsDescription: 'تقييمات عملائنا على Google وفي موقعنا، وشاركنا رأيك بعد الخدمة.', // review-ar
     aboutTitle: 'من نحن',
     aboutDescription:
-      'منذ 1999 في نفس المبنى بحي غرناطة: محل لمواد السباكة والكهرباء وفريق من أكثر من 10 فنيين.', // review-ar
+      'منذ 1999 في نفس المبنى بحي غرناطة: محل لمواد السباكة والكهرباء وفريق من 10 فنيين.', // review-ar
     contactTitle: 'تواصل معنا',
     contactDescription:
-      'راسلنا على واتساب أو اتصل بنا أو زر محلنا في حي غرناطة بالرياض. خدمة الطوارئ على مدار الساعة.', // review-ar
+      'راسلنا على واتساب أو اتصل بنا أو زر محلنا في حي غرناطة بالرياض.', // review-ar
     privacyTitle: 'سياسة الخصوصية',
     privacyDescription: 'ما البيانات التي نجمعها عبر نماذج الموقع، وكيف نستخدمها، وكيف تطلب حذفها.', // review-ar
   },
@@ -168,7 +168,7 @@ const ar = {
   why: [
     {
       title: 'فنيون من فريقنا',
-      body: 'أكثر من 10 فنيين يعملون معنا يوميًا، وليسوا عمالة من جهات خارجية.', // review-ar
+      body: '10 فنيين يعملون معنا يوميًا، وليسوا عمالة من جهات خارجية.', // review-ar
     },
     {
       title: 'القطع متوفرة في محلنا',
@@ -179,8 +179,8 @@ const ar = {
       body: 'أكثر من 20 عامًا في نفس المبنى بحي غرناطة، فتعرف دائمًا أين تجدنا.', // review-ar
     },
     {
-      title: 'طوارئ على مدار الساعة',
-      body: 'تسريب أو انقطاع كهرباء؟ اتصل بنا في أي وقت ونرسل فنيًا في أقرب وقت.', // review-ar
+      title: 'ضمان 7 أيام على الشغل', // review-ar
+      body: 'إذا ظهرت مشكلة في شغلنا خلال أسبوع من التركيب، نرجع ونصلحها بدون أجرة.', // review-ar
     },
   ],
 
@@ -332,7 +332,7 @@ const ar = {
     shopTitle: 'محلنا في غرناطة', // review-ar
     shopBody: 'أدوات صحية وكهربائية وإنارة ومواد بناء، ومنه يأخذ الفني القطعة التي يحتاجها بيتك.', // review-ar
     teamTitle: 'فريقنا', // review-ar
-    teamBody: 'أكثر من 10 فنيين في السباكة والكهرباء والكاميرات يعملون معنا يوميًا.', // review-ar
+    teamBody: '10 فنيين في السباكة والكهرباء والكاميرات يعملون معنا يوميًا.', // review-ar
     whereTitle: 'أين نحن', // review-ar
     plusCode: 'الرمز الموقعي', // review-ar
     mapTitle: 'موقع رياض هوم سوليوشن على خرائط Google', // review-ar
@@ -342,7 +342,7 @@ const ar = {
   contact: {
     whatsappBody: 'الأسرع: أرسل الخدمة وصورة إن أمكن، ونرد عليك بالسعر والموعد.', // review-ar
     callTitle: 'اتصل بنا', // review-ar
-    callBody: 'للطوارئ والاستفسارات على مدار الساعة.', // review-ar
+    callBody: 'للاستفسارات خلال مواعيد المحل، وللطوارئ الكبيرة بعد الدوام أيضًا.', // review-ar
     visitTitle: 'زر المحل', // review-ar
     formTitle: 'اطلب زيارة فني', // review-ar
     formLead: 'املأ البيانات، وسيفتح واتساب برسالة جاهزة ترسلها لنا.', // review-ar
@@ -417,14 +417,14 @@ const en: Strings = {
 
   trust: {
     since: (year: number) => `Since ${year}`,
-    technicians: (n: number) => `${n}+ technicians`,
-    emergency: '24/7 emergency',
+    technicians: (n: number) => `${n} technicians`,
+    emergency: 'After-hours emergencies',
     parts: 'Parts from our shop',
   },
 
   footer: {
     tagline:
-      'A plumbing and electrical supplies shop in Ghirnatah since 1999, with a team of more than 10 technicians to look after your home.',
+      'A plumbing and electrical supplies shop in Ghirnatah since 1999, with a team of 10 technicians to look after your home.',
     services: 'Our services',
     links: 'Links',
     contact: 'Contact us',
@@ -441,7 +441,7 @@ const en: Strings = {
   pages: {
     homeTitle: 'Riyadh Home Solution | Plumbing, Electrical & CCTV',
     homeDescription:
-      'Our own shop and technicians in Ghirnatah, Riyadh since 1999: plumbing, electrical and CCTV with parts in stock. Price on WhatsApp, 24/7 emergency.',
+      'Our own shop and technicians in Ghirnatah, Riyadh since 1999: plumbing, electrical and CCTV with parts in stock. Price confirmed on WhatsApp first.',
     servicesTitle: 'Our services',
     servicesDescription:
       'Every home maintenance service we offer in Riyadh: plumbing, electrical and lighting, CCTV, intercom and network, painting, tiles and cleaning.',
@@ -454,10 +454,10 @@ const en: Strings = {
     reviewsDescription: 'What our customers say on Google and on our site — and share your own after a job.',
     aboutTitle: 'About us',
     aboutDescription:
-      'In the same Ghirnatah building since 1999: a plumbing and electrical supplies shop with a team of more than 10 technicians.',
+      'In the same Ghirnatah building since 1999: a plumbing and electrical supplies shop with a team of 10 technicians.',
     contactTitle: 'Contact us',
     contactDescription:
-      'Message us on WhatsApp, call, or visit our shop in Ghirnatah, Riyadh. Emergency service around the clock.',
+      'Message us on WhatsApp, call, or visit our shop in Ghirnatah, Riyadh.',
     privacyTitle: 'Privacy Policy',
     privacyDescription: 'What data our website forms collect, how we use it, and how to ask us to delete it.',
   },
@@ -509,10 +509,10 @@ const en: Strings = {
   },
 
   why: [
-    { title: 'Our own technicians', body: 'More than 10 technicians who work with us every day — not outsourced workers.' },
+    { title: 'Our own technicians', body: '10 technicians who work with us every day — not outsourced workers.' },
     { title: 'Parts in stock at our shop', body: 'The technician brings the part from our Ghirnatah shop, so the job is usually done in one visit.' },
     { title: 'Since 1999', body: 'Over 20 years in the same building in Ghirnatah — you always know where to find us.' },
-    { title: 'Emergency service 24/7', body: 'A leak or a power cut? Call us any time and we send a technician as soon as possible.' },
+    { title: '7-day workmanship guarantee', body: 'If a problem with our work shows up within a week of the job, we come back and fix it free of labour charge.' },
   ],
 
   steps: {
@@ -662,7 +662,7 @@ const en: Strings = {
     shopTitle: 'Our shop in Ghirnatah',
     shopBody: 'Plumbing, electrical, lighting and building supplies — where our technicians pick up the parts your home needs.',
     teamTitle: 'Our team',
-    teamBody: 'More than 10 technicians in plumbing, electrical and CCTV who work with us every day.',
+    teamBody: '10 technicians in plumbing, electrical and CCTV who work with us every day.',
     whereTitle: 'Where we are',
     plusCode: 'Plus Code',
     mapTitle: 'Riyadh Home Solution on Google Maps',
@@ -672,7 +672,7 @@ const en: Strings = {
   contact: {
     whatsappBody: 'Fastest: send the service and a photo if you can — we reply with the price and time.',
     callTitle: 'Call us',
-    callBody: 'For emergencies and questions, around the clock.',
+    callBody: 'For questions during shop hours — and for serious emergencies after hours too.',
     visitTitle: 'Visit the shop',
     formTitle: 'Request a visit',
     formLead: 'Fill this in and WhatsApp opens with a ready-to-send message.',

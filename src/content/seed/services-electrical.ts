@@ -207,9 +207,9 @@ export const electricalServices = defineServices('electrical', [
     faq: [
       {
         q_ar: 'الفيش يسخن أو عليه آثار حرق، هل هذا خطر؟', // review-ar
-        a_ar: 'نعم، افصل الأجهزة عنه ولا تستخدمه، وتواصل معنا. خدمة الطوارئ متاحة على مدار الساعة.', // review-ar
+        a_ar: 'نعم، افصل الأجهزة عنه ولا تستخدمه، وتواصل معنا فورًا.', // review-ar
         q_en: 'My socket gets hot or has burn marks. Is it dangerous?',
-        a_en: 'Yes. Unplug everything, stop using it and contact us. Emergency service is available 24/7.',
+        a_en: 'Yes. Unplug everything, stop using it and contact us straight away.',
       },
     ],
   },

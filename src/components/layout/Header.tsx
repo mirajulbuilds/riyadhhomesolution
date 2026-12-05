@@ -7,7 +7,7 @@ import { CallLink, WhatsAppLink } from '../ContactLinks'
 import { BrandIcon } from '../icons/BrandIcon'
 import { useContextualCta, useSite, useStrings } from '../site-context'
 import { Logo } from './Logo'
-import { HEADER_NAV } from './nav'
+import { HEADER_NAV, SHOW_PRODUCTS } from './nav'
 
 export function Header() {
   const { lang, phoneDisplay } = useSite()
@@ -246,7 +246,7 @@ function MobileMenu() {
     }
   }, [])
 
-  const items = [...HEADER_NAV, { key: 'products' as const, path: '/products' }]
+  const items = [...HEADER_NAV, ...(SHOW_PRODUCTS ? [{ key: 'products' as const, path: '/products' }] : [])]
 
   return (
     <details ref={ref} className="group relative lg:hidden">

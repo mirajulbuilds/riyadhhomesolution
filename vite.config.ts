@@ -4,6 +4,7 @@ import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
+import { SHOW_PRODUCTS } from './src/components/layout/nav'
 import type {} from 'vite-react-ssg/node' // adds `ssgOptions` to Vite's config type
 
 /**
@@ -31,7 +32,7 @@ const localize = (path: string, lang: 'ar' | 'en') => (lang === 'ar' ? path : pa
  * here, so it cannot appear.
  */
 function sitemapXml(routes: string[], siteUrl: string): string {
-  const paths = [...new Set(routes.map((r) => splitLang(r).path).filter((p) => p !== '/404' && !p.startsWith('/lp/')))].sort()
+  const paths = [...new Set(routes.map((r) => splitLang(r).path).filter((p) => p !== '/404' && !p.startsWith('/lp/') && (SHOW_PRODUCTS || p !== '/products')))].sort()
   const today = new Date().toISOString().slice(0, 10)
   const abs = (path: string, lang: 'ar' | 'en') => `${siteUrl}${localize(path, lang)}`
   const entries = paths.flatMap((path) =>

@@ -29,8 +29,8 @@ export const seedSettings: SettingsValues = {
   // Optional line under the hours, e.g. for Ramadan; empty = not shown.
   hours_note: { ar: '', en: '' },
   emergency: {
-    ar: 'خدمة طوارئ على مدار الساعة',
-    en: 'Emergency service 24/7',
+    ar: 'طوارئ بعد ساعات العمل عند الضرورة',
+    en: 'After-hours emergencies when needed',
   },
 
   since_year: 1999,
@@ -65,13 +65,13 @@ export const seedSettings: SettingsValues = {
     // Arabic story text is the approved copy from PROJECT_BRIEF.md §9.
     ar: [
       'منذ عام 1999 ونحن نخدم بيوت الرياض.',
-      'بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فكوّنّا فريقًا من أكثر من 10 فنيين يعملون معنا يوميًا.',
-      'اليوم نجمع الاثنين: القطعة من محلنا، والفني من فريقنا — وخدمة الطوارئ متاحة على مدار الساعة.',
+      'بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فكوّنّا فريقًا من 10 فنيين يعملون معنا يوميًا.',
+      'اليوم نجمع الاثنين: القطعة من محلنا، والفني من فريقنا.',
     ],
     en: [
       'We have been serving homes in Riyadh since 1999.',
-      'We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we built a team of more than 10 technicians who work with us every day.',
-      'Today we bring the two together: the part from our shop and the technician from our team — with emergency service available around the clock.',
+      'We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we built a team of 10 technicians who work with us every day.',
+      'Today we bring the two together: the part from our shop and the technician from our team.',
     ],
   },
 
@@ -83,15 +83,21 @@ export const seedSettings: SettingsValues = {
   home_faq: [
     {
       q_ar: 'هل الفنيون من فريقكم أم من جهات خارجية؟', // review-ar
-      a_ar: 'جميع الفنيين من فريقنا ويعملون معنا يوميًا، وعددهم أكثر من 10 فنيين.', // review-ar
+      a_ar: 'جميع الفنيين من فريقنا ويعملون معنا يوميًا، وعددهم 10 فنيين.', // review-ar
       q_en: 'Are the technicians your own staff?',
-      a_en: 'Yes. Every technician is part of our own team — more than 10 of them work with us every day.',
+      a_en: 'Yes. Every technician is part of our own team — 10 of them work with us every day.',
     },
     {
       q_ar: 'كيف أعرف السعر قبل بدء العمل؟', // review-ar
       a_ar: 'أرسل لنا الخدمة المطلوبة عبر واتساب، ويُفضّل مع صورة، ونؤكد لك السعر والموعد قبل أن يبدأ الفني.', // review-ar
       q_en: 'How do I know the price before work starts?',
       a_en: 'Send us the service you need on WhatsApp, ideally with a photo, and we confirm the price and time before the technician starts.',
+    },
+    {
+      q_ar: 'هل يوجد ضمان على الشغل؟', // review-ar
+      a_ar: 'نعم، ضمان 7 أيام على شغل اليد: إذا ظهرت مشكلة في شغلنا خلال أسبوع من التركيب، نرجع ونصلحها بدون أجرة.', // review-ar
+      q_en: 'Is your work guaranteed?',
+      a_en: 'Yes. Our workmanship has a 7-day guarantee: if a problem with our work shows up within a week, we come back and fix it free of labour charge.',
     },
     {
       q_ar: 'هل تحضرون القطع معكم؟', // review-ar
@@ -101,9 +107,9 @@ export const seedSettings: SettingsValues = {
     },
     {
       q_ar: 'هل تعملون في الطوارئ وأيام الجمعة؟', // review-ar
-      a_ar: 'نعم، خدمة الطوارئ متاحة على مدار الساعة طوال أيام الأسبوع بما فيها الجمعة، ومواعيد المحل موضحة أسفل الصفحة.', // review-ar
+      a_ar: 'نعم، نعمل طوال أيام الأسبوع بما فيها الجمعة خلال مواعيد المحل الموضحة أسفل الصفحة، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.', // review-ar
       q_en: 'Do you handle emergencies and work on Fridays?',
-      a_en: 'Yes. Emergency service is available 24/7, Fridays included. The shop opening hours are at the bottom of the page.',
+      a_en: 'Yes. We work every day, Fridays included, during the shop hours shown at the bottom of the page — and for serious emergencies we can also come after hours.',
     },
     {
       q_ar: 'ما الأحياء التي تخدمونها؟', // review-ar

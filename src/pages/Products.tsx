@@ -4,6 +4,7 @@ import { WhatsAppLink } from '@/components/ContactLinks'
 import { CtaBand } from '@/components/HomeBlocks'
 import { BrandIcon } from '@/components/icons/BrandIcon'
 import { PageHeader } from '@/components/PageHeader'
+import { SHOW_PRODUCTS } from '@/components/layout/nav'
 import { Seo } from '@/components/Seo'
 import { useStrings } from '@/components/site-context'
 import type { ProductsData } from '@/content/view'
@@ -16,7 +17,7 @@ export function Component() {
 
   return (
     <>
-      <Seo title={t.pages.productsTitle} description={t.pages.productsDescription} />
+      <Seo title={t.pages.productsTitle} description={t.pages.productsDescription} noindex={!SHOW_PRODUCTS} />
       <PageHeader title={t.pages.productsTitle} lead={t.products.lead}>
           <p className="mt-5 flex max-w-2xl items-start gap-2.5 rounded-xl border border-white/12 bg-white/[0.07] p-3.5 text-sm text-white/90">
             <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange" />

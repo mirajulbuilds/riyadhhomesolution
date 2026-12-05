@@ -1,9 +1,11 @@
-import { Check, MapPin, ShieldCheck, Tag } from 'lucide-react'
+import { Check, MapPin } from 'lucide-react'
 import { useLoaderData } from 'react-router-dom'
 import { CtaButtons } from '@/components/CtaButtons'
 import { CtaBand, HowWeWork } from '@/components/HomeBlocks'
 import { Carousel, GoogleReviewCard, GoogleSummary, ReviewCard } from '@/components/reviews/ReviewCards'
+import { ExpatCard } from '@/components/ExpatCard'
 import { Seo } from '@/components/Seo'
+import { GuaranteeCard, StartingPrices } from '@/components/StartingPrices'
 import { useSite, useStrings } from '@/components/site-context'
 import { TrustRow } from '@/components/TrustRow'
 import type { LandingData } from '@/content/view'
@@ -13,24 +15,14 @@ import { NotFoundView } from './NotFound'
 const L = {
   ar: {
     includes: 'ماذا يشمل العمل',
-    prices: 'أسعار تبدأ من',
-    from: (n: number) => `يبدأ من ${n} ريال`,
-    priceNote: 'السعر النهائي نؤكده لك عبر واتساب قبل أن يبدأ الفني.', // review-ar
     areas: 'الأحياء التي نخدمها',
-    guarantee: 'الضمان',
     reviews: 'آراء عملائنا',
-    how: 'كيف نعمل',
     draft: 'مسودة: هذه الصفحة تحتاج تأكيد صاحب العمل قبل نشرها.',
   },
   en: {
     includes: 'What the job includes',
-    prices: 'Starting prices',
-    from: (n: number) => `From SAR ${n}`,
-    priceNote: 'We confirm the final price on WhatsApp before the technician starts.',
     areas: 'Areas we cover',
-    guarantee: 'Our guarantee',
     reviews: 'What our customers say',
-    how: 'How we work',
     draft: 'Draft: this page needs the owner’s confirmation before it goes live.',
   },
 } as const
@@ -90,33 +82,9 @@ export function Component() {
           </ul>
         </section>
 
-        <section aria-labelledby="lp-prices" className="card p-5 sm:p-8">
-          <h2 id="lp-prices" className="flex items-center gap-2 text-xl font-bold">
-            <Tag aria-hidden="true" className="size-5 text-orange-text" />
-            {s.prices}
-          </h2>
-          <ul className="mt-4 divide-y divide-line">
-            {data.prices.map((p) => (
-              <li key={p.key} className="flex items-center justify-between gap-4 py-3">
-                <span>{p.label}</span>
-                {p.price != null ? (
-                  <span className="shrink-0 font-bold text-navy">{s.from(p.price)}</span>
-                ) : (
-                  <span className="min-w-0 text-end text-sm font-bold break-words text-orange-text">[{p.placeholder}]</span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-muted">{s.priceNote}</p>
-        </section>
-
-        <section aria-labelledby="lp-guarantee" className="card p-5 sm:p-8">
-          <h2 id="lp-guarantee" className="flex items-center gap-2 text-xl font-bold">
-            <ShieldCheck aria-hidden="true" className="size-5 text-wa" />
-            {s.guarantee}
-          </h2>
-          <p className="mt-3 text-base/relaxed">{data.guarantee ?? '[GUARANTEE: what do we really guarantee?]'}</p>
-        </section>
+        <StartingPrices rows={data.prices} id="lp-prices" />
+        <GuaranteeCard text={data.guarantee} id="lp-guarantee" />
+        {site.lang === 'en' && <ExpatCard id="lp-expat" />}
 
         <section aria-labelledby="lp-areas" className="card p-5 sm:p-8">
           <h2 id="lp-areas" className="flex items-center gap-2 text-xl font-bold">
