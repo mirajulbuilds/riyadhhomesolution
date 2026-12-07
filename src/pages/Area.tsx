@@ -2,6 +2,7 @@ import { Check, MapPin } from 'lucide-react'
 import { Link, useLoaderData } from 'react-router-dom'
 import { CategoryIcon } from '@/components/CategoryIcon'
 import { CtaButtons } from '@/components/CtaButtons'
+import { Gallery } from '@/components/gallery/Gallery'
 import { CtaBand } from '@/components/HomeBlocks'
 import { JsonLd } from '@/components/JsonLd'
 import { ReviewCard } from '@/components/reviews/ReviewCards'
@@ -104,6 +105,17 @@ export function Component() {
             </section>
           ))}
         </div>
+
+        {data.gallery.length > 0 && (
+          <section aria-labelledby="work-title" className="mt-12">
+            <h2 id="work-title" className="lh-head text-2xl font-bold sm:text-4xl">
+              {lang === 'ar' ? `من أعمالنا في ${n}` : `Our work in ${n}`}
+            </h2>
+            <div className="mt-6">
+              <Gallery items={data.gallery} categories={data.galleryCategories} showFilter={false} />
+            </div>
+          </section>
+        )}
 
         {reviews.length > 0 && (
           <section aria-labelledby="reviews-title" className="mt-12">

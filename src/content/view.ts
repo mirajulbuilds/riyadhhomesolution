@@ -302,6 +302,9 @@ export function areaData(c: SiteContent, lang: Lang, key: string | undefined) {
         .map((sv) => toServiceCard(sv, row.slug, lang)),
     })),
     reviews: toReviews({ ...c, reviews: c.reviews.filter((r) => r.district === area.key) }, lang).slice(0, 6),
+    // "Our Work" photos the owner tagged with this district in the admin panel (none yet = hidden).
+    gallery: toGalleryItems({ ...c, gallery: c.gallery.filter((g) => g.district === area.key) }, lang).slice(0, 6),
+    galleryCategories: c.categories.map((row) => ({ slug: row.slug, name: pick(row, 'name', lang) })),
   }
 }
 

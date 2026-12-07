@@ -55,6 +55,17 @@ const landingCta = (data: LandingData) => ({
   service: `lp:${data.slug}`,
 })
 
+/** …and on the business page: a message that says it is a business enquiry. */
+const businessCta = (data: { lang: Lang }) => ({
+  message: {
+    kind: 'category' as const,
+    message:
+      data.lang === 'ar'
+        ? 'السلام عليكم، أستفسر عن توريد مواد أو صيانة لمجمع / مكتب.' // review-ar
+        : 'Hello, I am asking about materials supply or maintenance for a compound / office.',
+  },
+})
+
 function pageRoutes(lang: Lang): RouteRecord[] {
   return [
     {
@@ -115,6 +126,13 @@ function pageRoutes(lang: Lang): RouteRecord[] {
       lazy: () => import('@/pages/Reviews'),
       loader: load(lang, (v) => (c, l) => v.reviewsData(c, l)),
       handle: handle('reviews'),
+    },
+    {
+      // Materials supply and maintenance for compounds, offices and real estate offices.
+      path: 'business',
+      lazy: () => import('@/pages/Business'),
+      loader: async () => ({ lang }),
+      handle: handle('business', businessCta as RouteHandle['cta']),
     },
     {
       path: 'about',

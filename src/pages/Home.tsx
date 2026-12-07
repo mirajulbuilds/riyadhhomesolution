@@ -35,13 +35,6 @@ export function Component() {
   ]
   // "Promise — proof": the second half of the approved headline carries the accent colour.
   const [headline, accent] = t.hero.title.split(' — ')
-  const railItems = [
-    ...data.categories.map((c) => ({ key: c.slug, icon: c.icon, label: c.name })),
-    { key: 'since', icon: null, label: t.trust.since(site.sinceYear) },
-    { key: 'parts', icon: null, label: t.trust.parts },
-    { key: 'team', icon: null, label: t.common.ownTechnicians },
-    { key: 'price', icon: null, label: t.cta.priceOnWhatsapp },
-  ]
 
   return (
     <>
@@ -78,28 +71,6 @@ export function Component() {
           </div>
         </div>
       </section>
-
-      {/* Services rail: decorative, every name is a real link in the section below. */}
-      <div aria-hidden="true" className="border-b border-line bg-white py-4">
-        <div className="marquee" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <ul key={copy} className="flex shrink-0 items-center gap-10 pe-10">
-                {[...railItems, ...railItems].map((item, i) => (
-                  <li key={`${item.key}-${i}`} className="flex items-center gap-2.5 text-sm font-semibold whitespace-nowrap text-navy/70">
-                    {item.icon ? (
-                      <CategoryIcon icon={item.icon} className="size-4 text-orange-text" />
-                    ) : (
-                      <span className="size-1.5 rounded-full bg-orange" />
-                    )}
-                    {item.label}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </div>
 
       <section aria-labelledby="home-services" className="container-x py-14 lg:py-24">
         <SectionHead

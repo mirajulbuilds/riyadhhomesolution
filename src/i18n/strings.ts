@@ -16,6 +16,7 @@ const ar = {
     about: 'من نحن',
     contact: 'تواصل معنا',
     products: 'المنتجات',
+    business: 'للشركات والمجمعات', // review-ar
     privacy: 'سياسة الخصوصية',
   },
   menu: 'القائمة',
@@ -225,10 +226,10 @@ const ar = {
     nav: 'الأحياء', // review-ar
     seoTitle: (n: string) => `سباك وكهربائي في حي ${n} بالرياض`, // review-ar
     seoDescription: (n: string) =>
-      `فني سباكة وكهربائي منازل في حي ${n} بالرياض: تسليك مجاري، كشف تسربات، تركيب سخانات وكاميرات مراقبة. اطلب على واتساب.`, // review-ar
+      `فني سباكة وكهربائي منازل في حي ${n} بالرياض: تسليك مجاري، تركيب سخانات وخلاطات، وكاميرات مراقبة. اطلب على واتساب.`, // review-ar
     h1: (n: string) => `سباك وكهربائي في حي ${n}`, // review-ar
     lead: (n: string) =>
-      `نخدم حي ${n} في الرياض: سباك وفني سباكة لتسليك المجاري وكشف التسربات وتركيب السخانات والخلاطات، وكهربائي منازل للأفياش والإنارة والطبلونات، وفني كاميرات مراقبة وإنتركم.`, // review-ar
+      `نخدم حي ${n} في الرياض: سباك وفني سباكة لتسليك المجاري وتركيب السخانات والخلاطات، وكهربائي منازل للأفياش والإنارة والطبلونات، وفني كاميرات مراقبة وإنتركم.`, // review-ar
     distance: (km: number) => (km < 1 ? 'محلنا في نفس الحي تقريبًا.' : `محلنا في حي غرناطة على بعد ${km} كم تقريبًا.`), // review-ar
     servicesIn: (cat: string, n: string) => `${cat} في حي ${n}`, // review-ar
     more: 'كل الخدمات', // review-ar
@@ -249,7 +250,7 @@ const ar = {
           ]),
       {
         q: 'هل عندكم خدمة طوارئ؟',
-        a: 'نعم، للحالات الطارئة مثل تسرب المياه أو انقطاع الكهرباء راسلنا أو اتصل بنا في أي وقت.',
+        a: 'نعمل خلال مواعيد المحل، وفي الطوارئ الكبيرة مثل انقطاع الكهرباء أو تسرب ماء ظاهر اتصل بنا ونخدمك بعد إغلاق المحل أيضًا عند الضرورة.', // review-ar
       },
       {
         q: 'كيف أعرف السعر؟',
@@ -370,6 +371,7 @@ const en: Strings = {
     about: 'About',
     contact: 'Contact',
     products: 'Products',
+    business: 'For businesses',
     privacy: 'Privacy Policy',
   },
   menu: 'Menu',
@@ -555,10 +557,10 @@ const en: Strings = {
     nav: 'Areas',
     seoTitle: (n: string) => `Plumber & electrician in ${n}, Riyadh`,
     seoDescription: (n: string) =>
-      `Plumber and home electrician in ${n}, Riyadh: drain unblocking, leak detection, water heaters and CCTV cameras. Book on WhatsApp.`,
+      `Plumber and home electrician in ${n}, Riyadh: drain unblocking, water heaters, mixer taps and CCTV cameras. Book on WhatsApp.`,
     h1: (n: string) => `Plumber & electrician in ${n}`,
     lead: (n: string) =>
-      `We serve ${n} in Riyadh: a plumber for blocked drains, leaks, water heaters and mixer taps, a home electrician for sockets, lighting and breaker panels, and a technician for CCTV cameras and intercoms.`,
+      `We serve ${n} in Riyadh: a plumber for blocked drains, water heaters and mixer taps, a home electrician for sockets, lighting and breaker panels, and a technician for CCTV cameras and intercoms.`,
     distance: (km: number) => (km < 1 ? 'Our shop is right in this district.' : `Our shop in Ghirnatah is about ${km} km away.`),
     servicesIn: (cat: string, n: string) => `${cat} in ${n}`,
     more: 'All services',
@@ -579,7 +581,7 @@ const en: Strings = {
           ]),
       {
         q: 'Do you handle emergencies?',
-        a: 'Yes. For urgent jobs like a water leak or a power cut, message or call us any time.',
+        a: 'We work during shop hours. For serious emergencies like a power cut or a visible water leak, call us and we can also come after the shop closes.',
       },
       {
         q: 'How do I get a price?',

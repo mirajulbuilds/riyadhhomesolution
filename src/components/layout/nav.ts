@@ -22,6 +22,7 @@ export const HEADER_NAV: { key: NavKey; path: string }[] = [
 export const FOOTER_NAV: { key: NavKey; path: string }[] = [
   { key: 'ourWork', path: '/our-work' },
   ...(SHOW_PRODUCTS ? [{ key: 'products' as const, path: '/products' }] : []),
+  { key: 'business', path: '/business' },
   { key: 'reviews', path: '/reviews' },
   { key: 'about', path: '/about' },
   { key: 'contact', path: '/contact' },
