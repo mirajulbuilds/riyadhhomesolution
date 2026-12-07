@@ -18,7 +18,7 @@ export function Component() {
   const stats = [
     { value: String(site.sinceYear), label: t.about.stats.since },
     { value: plus(site.yearsInBuilding, site.lang), label: t.about.stats.years },
-    { value: String(site.technicians), label: t.about.stats.technicians },
+    { value: plus(site.technicians, site.lang), label: t.about.stats.technicians },
     { value: plus(site.areasCount, site.lang), label: t.about.stats.areas },
   ]
 

@@ -2,7 +2,7 @@ import { CalendarCheck, PackageCheck, Siren, Users } from 'lucide-react'
 import { useSite, useStrings } from './site-context'
 
 /**
- * «منذ 1999» · «10 فنيين» · «طوارئ بعد الدوام» · «القطع من محلنا» — values come from settings.
+ * «منذ 1999» · «+10 فنيين» · «طوارئ بعد الدوام» · «القطع من محلنا» — values come from settings.
  * Four across where the row has the full width; two across in the narrow hero column (1024–1279px).
  */
 export function TrustRow({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {

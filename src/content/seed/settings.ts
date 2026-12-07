@@ -65,12 +65,12 @@ export const seedSettings: SettingsValues = {
     // Arabic story text is the approved copy from PROJECT_BRIEF.md §9.
     ar: [
       'منذ عام 1999 ونحن نخدم بيوت الرياض.',
-      'بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فكوّنّا فريقًا من 10 فنيين يعملون معنا يوميًا.',
+      'بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فكوّنّا فريقًا من أكثر من 10 فنيين يعملون معنا يوميًا.',
       'اليوم نجمع الاثنين: القطعة من محلنا، والفني من فريقنا.',
     ],
     en: [
       'We have been serving homes in Riyadh since 1999.',
-      'We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we built a team of 10 technicians who work with us every day.',
+      'We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we built a team of more than 10 technicians who work with us every day.',
       'Today we bring the two together: the part from our shop and the technician from our team.',
     ],
   },
@@ -83,9 +83,9 @@ export const seedSettings: SettingsValues = {
   home_faq: [
     {
       q_ar: 'هل الفنيون من فريقكم أم من جهات خارجية؟', // review-ar
-      a_ar: 'جميع الفنيين من فريقنا ويعملون معنا يوميًا، وعددهم 10 فنيين.', // review-ar
+      a_ar: 'جميع الفنيين من فريقنا ويعملون معنا يوميًا، وعددهم أكثر من 10 فنيين.', // review-ar
       q_en: 'Are the technicians your own staff?',
-      a_en: 'Yes. Every technician is part of our own team — 10 of them work with us every day.',
+      a_en: 'Yes. Every technician is part of our own team — more than 10 of them work with us every day.',
     },
     {
       q_ar: 'كيف أعرف السعر قبل بدء العمل؟', // review-ar

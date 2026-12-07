@@ -23,7 +23,6 @@ export const MANUAL_GOOGLE_REVIEWS: { payload: GoogleReviewsPayload; fetched_at:
       { authorName: 'Akashi', rating: 5 },
       { authorName: 'SECURE VISION 360', rating: 5 },
       { authorName: 'نور الشاذلى الشاوذليه', rating: 5 },
-      { authorName: 'Mirajul Islam', rating: 5 },
     ],
   },
 }

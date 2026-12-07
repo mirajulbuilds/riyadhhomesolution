@@ -66,14 +66,14 @@ const ar = {
 
   trust: {
     since: (year: number) => `منذ ${year}`,
-    technicians: (n: number) => `${n} فنيين`,
+    technicians: (n: number) => `+${n} فنيين`,
     emergency: 'طوارئ بعد الدوام', // review-ar
     parts: 'القطع من محلنا',
   },
 
   footer: {
     tagline:
-      'محل أدوات صحية وكهربائية في حي غرناطة منذ 1999، ومعه فريق من 10 فنيين لخدمة بيتك.', // review-ar
+      'محل أدوات صحية وكهربائية في حي غرناطة منذ 1999، ومعه فريق من أكثر من 10 فنيين لخدمة بيتك.', // review-ar
     services: 'خدماتنا', // review-ar
     links: 'روابط', // review-ar
     contact: 'تواصل معنا',
@@ -111,7 +111,7 @@ const ar = {
     reviewsDescription: 'تقييمات عملائنا على Google وفي موقعنا، وشاركنا رأيك بعد الخدمة.', // review-ar
     aboutTitle: 'من نحن',
     aboutDescription:
-      'منذ 1999 في نفس المبنى بحي غرناطة: محل لمواد السباكة والكهرباء وفريق من 10 فنيين.', // review-ar
+      'منذ 1999 في نفس المبنى بحي غرناطة: محل لمواد السباكة والكهرباء وفريق من أكثر من 10 فنيين.', // review-ar
     contactTitle: 'تواصل معنا',
     contactDescription:
       'راسلنا على واتساب أو اتصل بنا أو زر محلنا في حي غرناطة بالرياض.', // review-ar
@@ -168,7 +168,7 @@ const ar = {
   why: [
     {
       title: 'فنيون من فريقنا',
-      body: '10 فنيين يعملون معنا يوميًا، وليسوا عمالة من جهات خارجية.', // review-ar
+      body: 'أكثر من 10 فنيين يعملون معنا يوميًا، وليسوا عمالة من جهات خارجية.', // review-ar
     },
     {
       title: 'القطع متوفرة في محلنا',
@@ -332,7 +332,7 @@ const ar = {
     shopTitle: 'محلنا في غرناطة', // review-ar
     shopBody: 'أدوات صحية وكهربائية وإنارة ومواد بناء، ومنه يأخذ الفني القطعة التي يحتاجها بيتك.', // review-ar
     teamTitle: 'فريقنا', // review-ar
-    teamBody: '10 فنيين في السباكة والكهرباء والكاميرات يعملون معنا يوميًا.', // review-ar
+    teamBody: 'أكثر من 10 فنيين في السباكة والكهرباء والكاميرات يعملون معنا يوميًا.', // review-ar
     whereTitle: 'أين نحن', // review-ar
     plusCode: 'الرمز الموقعي', // review-ar
     mapTitle: 'موقع رياض هوم سوليوشن على خرائط Google', // review-ar
@@ -417,14 +417,14 @@ const en: Strings = {
 
   trust: {
     since: (year: number) => `Since ${year}`,
-    technicians: (n: number) => `${n} technicians`,
+    technicians: (n: number) => `${n}+ technicians`,
     emergency: 'After-hours emergencies',
     parts: 'Parts from our shop',
   },
 
   footer: {
     tagline:
-      'A plumbing and electrical supplies shop in Ghirnatah since 1999, with a team of 10 technicians to look after your home.',
+      'A plumbing and electrical supplies shop in Ghirnatah since 1999, with a team of more than 10 technicians to look after your home.',
     services: 'Our services',
     links: 'Links',
     contact: 'Contact us',
@@ -454,7 +454,7 @@ const en: Strings = {
     reviewsDescription: 'What our customers say on Google and on our site — and share your own after a job.',
     aboutTitle: 'About us',
     aboutDescription:
-      'In the same Ghirnatah building since 1999: a plumbing and electrical supplies shop with a team of 10 technicians.',
+      'In the same Ghirnatah building since 1999: a plumbing and electrical supplies shop with a team of more than 10 technicians.',
     contactTitle: 'Contact us',
     contactDescription:
       'Message us on WhatsApp, call, or visit our shop in Ghirnatah, Riyadh.',
@@ -509,7 +509,7 @@ const en: Strings = {
   },
 
   why: [
-    { title: 'Our own technicians', body: '10 technicians who work with us every day — not outsourced workers.' },
+    { title: 'Our own technicians', body: 'More than 10 technicians who work with us every day — not outsourced workers.' },
     { title: 'Parts in stock at our shop', body: 'The technician brings the part from our Ghirnatah shop, so the job is usually done in one visit.' },
     { title: 'Since 1999', body: 'Over 20 years in the same building in Ghirnatah — you always know where to find us.' },
     { title: '7-day workmanship guarantee', body: 'If a problem with our work shows up within a week of the job, we come back and fix it free of labour charge.' },
@@ -662,7 +662,7 @@ const en: Strings = {
     shopTitle: 'Our shop in Ghirnatah',
     shopBody: 'Plumbing, electrical, lighting and building supplies — where our technicians pick up the parts your home needs.',
     teamTitle: 'Our team',
-    teamBody: '10 technicians in plumbing, electrical and CCTV who work with us every day.',
+    teamBody: 'More than 10 technicians in plumbing, electrical and CCTV who work with us every day.',
     whereTitle: 'Where we are',
     plusCode: 'Plus Code',
     mapTitle: 'Riyadh Home Solution on Google Maps',
