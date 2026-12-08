@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Riyadh Home Solution — Picture hanging: framed landscape on a nail with its hanging wire (original artwork, same sticker style as the category illustrations). -->
+  <defs>
+    <filter id="sticker" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="spread"/>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feOffset in="spread" dx="8" dy="10" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="2.5" result="blur"/>
+      <feFlood flood-color="#0B2545" flood-opacity="0.2" result="ink"/>
+      <feComposite in="ink" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M66 92 Q66 108 82 108 Q66 108 66 124 Q66 108 50 108 Q66 108 66 92 Z" fill="#F28C28" stroke="#0B2545" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352 300 Q352 312 364 312 Q352 312 352 324 Q352 312 340 312 Q352 312 352 300 Z" fill="#3BA3D9" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="330" cy="58" r="6" fill="#3BA3D9"/>
+  <circle cx="62" cy="330" r="6" fill="#F28C28"/>
+  <g filter="url(#sticker)" stroke="#0B2545" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 132 L200 74 L282 132" fill="none" stroke="#0B2545" stroke-width="5"/>
+    <circle cx="200" cy="72" r="10" fill="#C9D6E3" stroke-width="6"/>
+    <g transform="rotate(-3 200 230)">
+      <rect x="80" y="128" width="240" height="196" rx="10" fill="#F28C28"/>
+      <rect x="102" y="150" width="196" height="152" rx="4" fill="#FFFFFF" stroke-width="6"/>
+      <rect x="118" y="166" width="164" height="120" fill="#DDF0FA" stroke-width="5"/>
+      <path d="M118 286 V256 L166 206 L204 246 L232 220 L282 266 V286 Z" fill="#3BA3D9" stroke-width="5"/>
+      <circle cx="246" cy="196" r="14" fill="#F28C28" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

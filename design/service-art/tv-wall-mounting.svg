@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Riyadh Home Solution — TV wall mounting: flat TV hung on bracket hooks, spirit level below (original artwork, same sticker style as the category illustrations). -->
+  <defs>
+    <filter id="sticker" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="spread"/>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feOffset in="spread" dx="8" dy="10" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="2.5" result="blur"/>
+      <feFlood flood-color="#0B2545" flood-opacity="0.2" result="ink"/>
+      <feComposite in="ink" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M66 92 Q66 108 82 108 Q66 108 66 124 Q66 108 50 108 Q66 108 66 92 Z" fill="#F28C28" stroke="#0B2545" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352 300 Q352 312 364 312 Q352 312 352 324 Q352 312 340 312 Q352 312 352 300 Z" fill="#3BA3D9" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="330" cy="58" r="6" fill="#3BA3D9"/>
+  <circle cx="62" cy="330" r="6" fill="#F28C28"/>
+  <g filter="url(#sticker)" stroke="#0B2545" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="126" y="64" width="20" height="40" rx="5" fill="#C9D6E3"/>
+    <rect x="254" y="64" width="20" height="40" rx="5" fill="#C9D6E3"/>
+    <rect x="60" y="92" width="280" height="172" rx="14" fill="#0B2545"/>
+    <rect x="76" y="108" width="248" height="140" rx="6" fill="#BFE3F5" stroke="none"/>
+    <path d="M76 200 L150 140 L196 176 L236 146 L324 214 V248 H76 Z" fill="#3BA3D9" stroke="none"/>
+    <circle cx="276" cy="138" r="13" fill="#F28C28" stroke="none"/>
+    <path d="M96 126 L130 126 M96 140 L114 140" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <rect x="110" y="300" width="180" height="34" rx="9" fill="#F28C28"/>
+    <rect x="178" y="308" width="44" height="18" rx="9" fill="#DDF0FA" stroke-width="5"/>
+    <circle cx="200" cy="317" r="5" fill="#3BA3D9" stroke="none"/>
+    <path d="M128 317 H154 M246 317 H272" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+</svg>

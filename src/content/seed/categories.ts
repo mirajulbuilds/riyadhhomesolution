@@ -336,7 +336,7 @@ export const seedCategories: SeedCategory[] = [
       },
     ],
     icon: 'wrench',
-    image_url: null,
+    image_url: '/illustrations/handyman.png',
     wa_message_ar: 'السلام عليكم، أحتاج فني تركيب وتعليق.', // review-ar
     wa_message_en: 'Hello, I need something mounted or fitted.',
     sort_order: 70,

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Riyadh Home Solution — Smart lock: door lock with keypad, fingerprint reader and lever handle, wifi signal (original artwork, same sticker style as the category illustrations). -->
+  <defs>
+    <filter id="sticker" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="spread"/>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feOffset in="spread" dx="8" dy="10" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="2.5" result="blur"/>
+      <feFlood flood-color="#0B2545" flood-opacity="0.2" result="ink"/>
+      <feComposite in="ink" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M66 92 Q66 108 82 108 Q66 108 66 124 Q66 108 50 108 Q66 108 66 92 Z" fill="#F28C28" stroke="#0B2545" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352 300 Q352 312 364 312 Q352 312 352 324 Q352 312 340 312 Q352 312 352 300 Z" fill="#3BA3D9" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="330" cy="58" r="6" fill="#3BA3D9"/>
+  <circle cx="62" cy="330" r="6" fill="#F28C28"/>
+  <g fill="none" stroke="#3BA3D9" stroke-width="8" stroke-linecap="round">
+    <path d="M284 92 A28 28 0 0 1 312 64"/>
+    <path d="M266 92 A46 46 0 0 1 312 46"/>
+  </g>
+  <circle cx="312" cy="92" r="7" fill="#F28C28"/>
+  <g filter="url(#sticker)" stroke="#0B2545" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M236 268 H330 Q346 268 346 284 Q346 300 330 300 H236 Z" fill="#C9D6E3"/>
+    <path d="M250 278 H318" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <rect x="132" y="54" width="118" height="300" rx="30" fill="#0B2545"/>
+    <rect x="150" y="80" width="82" height="118" rx="12" fill="#123A63" stroke="none"/>
+    <g fill="#9FD3EE" stroke="none">
+      <circle cx="168" cy="98" r="7"/><circle cx="191" cy="98" r="7"/><circle cx="214" cy="98" r="7"/>
+      <circle cx="168" cy="124" r="7"/><circle cx="191" cy="124" r="7"/><circle cx="214" cy="124" r="7"/>
+      <circle cx="168" cy="150" r="7"/><circle cx="191" cy="150" r="7"/><circle cx="214" cy="150" r="7"/>
+      <circle cx="191" cy="176" r="7"/>
+    </g>
+    <circle cx="191" cy="244" r="28" fill="#F28C28"/>
+    <path d="M177 252 Q177 230 191 230 Q205 230 205 252 M185 256 V244 Q185 238 191 238 Q197 238 197 244 V256" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="191" cy="314" r="9" fill="#3BA3D9" stroke="none"/>
+  </g>
+</svg>

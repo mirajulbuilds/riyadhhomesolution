@@ -327,7 +327,7 @@ values (
   array['TV wall mounting', 'Curtain rods and shelves', 'Mirrors and pictures', 'Window AC frames']::text[],
   '[{"q_ar":"هل أشتري القطعة بنفسي؟","a_ar":"نعم، تشتري الحامل أو الستارة أو الرف أو المرآة، ونحن نركّبها. أرسل لنا صورة ومكان التركيب عبر واتساب.","q_en":"Do I buy the item myself?","a_en":"Yes: you buy the bracket, curtain rod, shelf or mirror and we fit it. Send us a photo and where it goes on WhatsApp."}]'::jsonb,
   'wrench',
-  null,
+  '/illustrations/handyman.png',
   'السلام عليكم، أحتاج فني تركيب وتعليق.',
   'Hello, I need something mounted or fitted.',
   70,

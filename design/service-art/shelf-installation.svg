@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Riyadh Home Solution — Shelf: wall shelf on two brackets with books and a plant (original artwork, same sticker style as the category illustrations). -->
+  <defs>
+    <filter id="sticker" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="spread"/>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feOffset in="spread" dx="8" dy="10" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="2.5" result="blur"/>
+      <feFlood flood-color="#0B2545" flood-opacity="0.2" result="ink"/>
+      <feComposite in="ink" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M66 92 Q66 108 82 108 Q66 108 66 124 Q66 108 50 108 Q66 108 66 92 Z" fill="#F28C28" stroke="#0B2545" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352 300 Q352 312 364 312 Q352 312 352 324 Q352 312 340 312 Q352 312 352 300 Z" fill="#3BA3D9" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="330" cy="58" r="6" fill="#3BA3D9"/>
+  <circle cx="62" cy="330" r="6" fill="#F28C28"/>
+  <g filter="url(#sticker)" stroke="#0B2545" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- books -->
+    <rect x="92" y="132" width="30" height="92" rx="5" fill="#3BA3D9"/>
+    <rect x="122" y="150" width="28" height="74" rx="5" fill="#F28C28"/>
+    <rect x="150" y="124" width="26" height="100" rx="5" fill="#0B2545"/>
+    <path d="M100 150 H114 M130 166 H142" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <!-- plant -->
+    <path d="M262 170 Q230 120 246 96 Q268 120 262 170 Z" fill="#3BA3D9"/>
+    <path d="M264 170 Q300 132 318 140 Q306 172 264 170 Z" fill="#3BA3D9"/>
+    <path d="M260 172 Q226 150 214 160 Q230 182 260 172 Z" fill="#9FD3EE"/>
+    <path d="M232 170 H296 L288 224 H240 Z" fill="#F28C28"/>
+    <!-- shelf board -->
+    <rect x="64" y="222" width="272" height="26" rx="7" fill="#FFE2BF"/>
+    <path d="M84 234 H190" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <!-- brackets -->
+    <path d="M104 248 V312 L148 248 Z" fill="#0B2545"/>
+    <path d="M296 248 V312 L252 248 Z" fill="#0B2545"/>
+    <circle cx="110" cy="290" r="4" fill="#C9D6E3" stroke="none"/>
+    <circle cx="290" cy="290" r="4" fill="#C9D6E3" stroke="none"/>
+  </g>
+</svg>

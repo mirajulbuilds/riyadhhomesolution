@@ -1,9 +1,11 @@
 /**
- * Services that have a photo in public/service-photos/<slug>.webp (generated 2026-12-05).
+ * Services that have a photo in public/service-photos/<slug>.webp (generated 2026-12-05). Seven of them
+ * (handyman services + smart lock) are drawn pictures from design/service-art (npm run service-art).
  * An admin-uploaded image_url still wins; a service not listed here falls back to its category art.
  */
 export const SERVICE_PHOTOS: ReadonlySet<string> = new Set([
   'ac-heater-switch',
+  'ac-wooden-frame-installation',
   'angle-valve-hose-replacement',
   'basin-installation',
   'basin-waste-replacement',
@@ -11,6 +13,7 @@ export const SERVICE_PHOTOS: ReadonlySet<string> = new Set([
   'carpet-glue-removal',
   'cctv-replacement',
   'concealed-water-heater-replacement',
+  'curtain-rod-installation',
   'door-camera-installation',
   'doorbell-replacement',
   'double-vanity-installation',
@@ -30,6 +33,7 @@ export const SERVICE_PHOTOS: ReadonlySet<string> = new Set([
   'large-chandelier-installation',
   'light-bulb-change-installation',
   'main-breaker-replacement',
+  'mirror-installation',
   'mixer-tap-replacement',
   'network-cabling',
   'new-apartment-cleaning',
@@ -41,12 +45,15 @@ export const SERVICE_PHOTOS: ReadonlySet<string> = new Set([
   'outdoor-wall-light-replacement',
   'paint-stain-removal',
   'pbx-installation',
+  'picture-hanging',
   'router-extender-setup',
+  'shelf-installation',
   'shower-cabin-installation',
   'shower-head-replacement',
   'shower-set-installation',
   'sink-basin-blockage-clearing',
   'small-chandelier-installation',
+  'smart-lock-installation',
   'socket-installation',
   'speaker-system-installation',
   'special-needs-system',
@@ -60,6 +67,7 @@ export const SERVICE_PHOTOS: ReadonlySet<string> = new Set([
   'tank-float-valve-replacement',
   'toilet-seat-cover-replacement',
   'tv-system-installation',
+  'tv-wall-mounting',
   'vanity-basin-installation',
   'wall-flood-light',
   'wall-tile-removal-new',

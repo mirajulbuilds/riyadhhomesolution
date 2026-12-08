@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Riyadh Home Solution — Window AC frame: window air conditioner set in a wooden frame, cool air lines (original artwork, same sticker style as the category illustrations). -->
+  <defs>
+    <filter id="sticker" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="spread"/>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feOffset in="spread" dx="8" dy="10" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="2.5" result="blur"/>
+      <feFlood flood-color="#0B2545" flood-opacity="0.2" result="ink"/>
+      <feComposite in="ink" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M66 92 Q66 108 82 108 Q66 108 66 124 Q66 108 50 108 Q66 108 66 92 Z" fill="#F28C28" stroke="#0B2545" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352 300 Q352 312 364 312 Q352 312 352 324 Q352 312 340 312 Q352 312 352 300 Z" fill="#3BA3D9" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="330" cy="58" r="6" fill="#3BA3D9"/>
+  <circle cx="62" cy="330" r="6" fill="#F28C28"/>
+  <!-- wall around the opening -->
+  <rect x="34" y="44" width="332" height="262" rx="14" fill="#E6ECF3" stroke="#0B2545" stroke-width="5"/>
+  <path d="M34 98 H64 M336 98 H366 M34 160 H64 M336 160 H366 M34 222 H64 M336 222 H366 M34 284 H64 M336 284 H366 M50 44 V98 M350 98 V160 M50 160 V222 M350 222 V284" fill="none" stroke="#C9D6E3" stroke-width="4"/>
+  <!-- cool air -->
+  <g fill="none" stroke="#3BA3D9" stroke-width="7" stroke-linecap="round">
+    <path d="M120 318 Q112 334 120 350"/>
+    <path d="M170 318 Q162 334 170 350"/>
+    <path d="M220 318 Q212 334 220 350"/>
+  </g>
+  <g filter="url(#sticker)" stroke="#0B2545" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="70" width="272" height="206" rx="10" fill="#D9761A"/>
+    <path d="M82 84 H318 M82 262 H318" fill="none" stroke="#F28C28" stroke-width="6"/>
+    <rect x="92" y="98" width="216" height="150" rx="10" fill="#E6ECF3"/>
+    <path d="M110 126 H232 M110 148 H232 M110 170 H232 M110 192 H232 M110 214 H232" fill="none" stroke="#8FA6BE" stroke-width="6"/>
+    <rect x="250" y="116" width="40" height="112" rx="8" fill="#FFFFFF" stroke-width="6"/>
+    <circle cx="270" cy="142" r="9" fill="#3BA3D9" stroke-width="5"/>
+    <circle cx="270" cy="176" r="9" fill="#F28C28" stroke-width="5"/>
+    <rect x="260" y="200" width="20" height="12" rx="3" fill="#0B2545" stroke="none"/>
+    <!-- snowflake badge -->
+    <circle cx="326" cy="80" r="30" fill="#3BA3D9" stroke-width="6"/>
+    <path d="M326 60 V100 M309 70 L343 90 M309 90 L343 70" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+</svg>

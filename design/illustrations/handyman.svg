@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Riyadh Home Solution — Mounting &amp; fitting: cordless drill in front of a hammer, screws (original artwork, same sticker style as the category illustrations). -->
+  <defs>
+    <filter id="sticker" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="spread"/>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feOffset in="spread" dx="8" dy="10" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="2.5" result="blur"/>
+      <feFlood flood-color="#0B2545" flood-opacity="0.2" result="ink"/>
+      <feComposite in="ink" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M66 92 Q66 108 82 108 Q66 108 66 124 Q66 108 50 108 Q66 108 66 92 Z" fill="#F28C28" stroke="#0B2545" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352 300 Q352 312 364 312 Q352 312 352 324 Q352 312 340 312 Q352 312 352 300 Z" fill="#3BA3D9" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="330" cy="58" r="6" fill="#3BA3D9"/>
+  <circle cx="62" cy="330" r="6" fill="#F28C28"/>
+  <g filter="url(#sticker)" stroke="#0B2545" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hammer, behind the drill -->
+    <g transform="translate(292 176) rotate(38)">
+      <rect x="-13" y="-40" width="26" height="178" rx="11" fill="#3BA3D9"/>
+      <rect x="-16" y="70" width="32" height="72" rx="12" fill="#0B2545"/>
+      <path d="M-74 -84 H34 V-40 H-74 Q-82 -62 -74 -84 Z" fill="#E6ECF3"/>
+      <path d="M34 -80 Q78 -84 88 -48 L70 -42 Q62 -62 34 -56 Z" fill="#C9D6E3"/>
+      <path d="M-58 -72 H14" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    </g>
+    <!-- drill -->
+    <rect x="36" y="160" width="52" height="12" rx="5" fill="#C9D6E3"/>
+    <path d="M84 148 H112 V184 H84 Q76 166 84 148 Z" fill="#0B2545"/>
+    <path d="M190 200 H244 L266 300 H214 Z" fill="#D9761A"/>
+    <rect x="110" y="128" width="160" height="76" rx="30" fill="#F28C28"/>
+    <path d="M128 146 H200" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M234 150 V182 M250 150 V182" fill="none" stroke="#0B2545" stroke-width="5"/>
+    <rect x="176" y="204" width="16" height="30" rx="6" fill="#0B2545"/>
+    <rect x="190" y="296" width="104" height="42" rx="12" fill="#0B2545"/>
+    <rect x="206" y="308" width="40" height="10" rx="5" fill="#3BA3D9" stroke="none"/>
+    <!-- screws -->
+    <g transform="translate(92 262) rotate(-20)"><rect x="-14" y="-8" width="28" height="12" rx="5" fill="#C9D6E3" stroke-width="6"/><path d="M-6 4 V40 L0 50 L6 40 V4" fill="#E6ECF3" stroke-width="6"/></g>
+    <g transform="translate(140 300) rotate(16)"><rect x="-14" y="-8" width="28" height="12" rx="5" fill="#C9D6E3" stroke-width="6"/><path d="M-6 4 V40 L0 50 L6 40 V4" fill="#E6ECF3" stroke-width="6"/></g>
+  </g>
+</svg>
