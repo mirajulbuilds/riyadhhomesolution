@@ -304,4 +304,43 @@ export const seedCategories: SeedCategory[] = [
     is_active: true,
     is_primary: false,
   },
+  {
+    // Added 2026-12-08: mounting jobs the owner picked from fanni.sa's list. No illustration yet:
+    // the icon art is shown until one is made and approved.
+    slug: 'handyman',
+    name_ar: 'التركيب والتعليق', // review-ar
+    name_en: 'Mounting & fitting',
+    headline_ar: 'تعليق الشاشات وتركيب الستائر والرفوف في الرياض', // review-ar
+    headline_en: 'TV mounting, curtains and shelves in Riyadh',
+    intro_ar:
+      'تعليق الشاشات على الجدار، وتركيب الستائر والرفوف والمرايا واللوحات، وتركيب براويز مكيفات الشباك. نثبّت كل قطعة على الجدار بإحكام، ونؤكد لك السعر عبر واتساب قبل البدء.', // review-ar
+    intro_en:
+      'TV wall mounting, curtain rods, shelves, mirrors and pictures, and wooden frames for window AC units. We fix each item firmly to the wall and confirm the price on WhatsApp before we start.',
+    meta_description_ar:
+      'تعليق الشاشات وتركيب الستائر والرفوف والمرايا واللوحات وبراويز المكيفات في الرياض. السعر عبر واتساب قبل البدء.', // review-ar
+    meta_description_en:
+      'TV wall mounting, curtain rods, shelves, mirrors, pictures and window AC frames in Riyadh. Price confirmed on WhatsApp before we start.',
+    covers_ar: [
+      'تعليق الشاشات على الجدار', // review-ar
+      'تركيب الستائر والرفوف', // review-ar
+      'تعليق المرايا واللوحات', // review-ar
+      'براويز مكيفات الشباك', // review-ar
+    ],
+    covers_en: ['TV wall mounting', 'Curtain rods and shelves', 'Mirrors and pictures', 'Window AC frames'],
+    faq: [
+      {
+        q_ar: 'هل أشتري القطعة بنفسي؟', // review-ar
+        a_ar: 'نعم، تشتري الحامل أو الستارة أو الرف أو المرآة، ونحن نركّبها. أرسل لنا صورة ومكان التركيب عبر واتساب.', // review-ar
+        q_en: 'Do I buy the item myself?',
+        a_en: 'Yes: you buy the bracket, curtain rod, shelf or mirror and we fit it. Send us a photo and where it goes on WhatsApp.',
+      },
+    ],
+    icon: 'wrench',
+    image_url: null,
+    wa_message_ar: 'السلام عليكم، أحتاج فني تركيب وتعليق.', // review-ar
+    wa_message_en: 'Hello, I need something mounted or fitted.',
+    sort_order: 70,
+    is_active: true,
+    is_primary: false,
+  },
 ]

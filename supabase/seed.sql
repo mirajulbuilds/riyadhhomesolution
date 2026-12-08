@@ -85,7 +85,7 @@ on conflict (key) do nothing;
 insert into public.settings (key, value)
 values (
   'emergency',
-  '{"ar":"خدمة طوارئ على مدار الساعة","en":"Emergency service 24/7"}'::jsonb
+  '{"ar":"طوارئ بعد ساعات العمل عند الضرورة","en":"After-hours emergencies when needed"}'::jsonb
 )
 on conflict (key) do nothing;
 
@@ -141,7 +141,7 @@ on conflict (key) do nothing;
 insert into public.settings (key, value)
 values (
   'story',
-  '{"ar":["منذ عام 1999 ونحن نخدم بيوت الرياض.","بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فكوّنّا فريقًا من أكثر من 10 فنيين يعملون معنا يوميًا.","اليوم نجمع الاثنين: القطعة من محلنا، والفني من فريقنا — وخدمة الطوارئ متاحة على مدار الساعة."],"en":["We have been serving homes in Riyadh since 1999.","We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we built a team of more than 10 technicians who work with us every day.","Today we bring the two together: the part from our shop and the technician from our team — with emergency service available around the clock."]}'::jsonb
+  '{"ar":["منذ عام 1999 ونحن نخدم بيوت الرياض.","بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فكوّنّا فريقًا من أكثر من 10 فنيين يعملون معنا يوميًا.","اليوم نجمع الاثنين: القطعة من محلنا، والفني من فريقنا."],"en":["We have been serving homes in Riyadh since 1999.","We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we built a team of more than 10 technicians who work with us every day.","Today we bring the two together: the part from our shop and the technician from our team."]}'::jsonb
 )
 on conflict (key) do nothing;
 
@@ -162,7 +162,7 @@ on conflict (key) do nothing;
 insert into public.settings (key, value)
 values (
   'home_faq',
-  '[{"q_ar":"هل الفنيون من فريقكم أم من جهات خارجية؟","a_ar":"جميع الفنيين من فريقنا ويعملون معنا يوميًا، وعددهم أكثر من 10 فنيين.","q_en":"Are the technicians your own staff?","a_en":"Yes. Every technician is part of our own team — more than 10 of them work with us every day."},{"q_ar":"كيف أعرف السعر قبل بدء العمل؟","a_ar":"أرسل لنا الخدمة المطلوبة عبر واتساب، ويُفضّل مع صورة، ونؤكد لك السعر والموعد قبل أن يبدأ الفني.","q_en":"How do I know the price before work starts?","a_en":"Send us the service you need on WhatsApp, ideally with a photo, and we confirm the price and time before the technician starts."},{"q_ar":"هل تحضرون القطع معكم؟","a_ar":"نعم، معظم القطع متوفرة في محلنا بحي غرناطة، فيحضرها الفني معه وينتهي العمل غالبًا في زيارة واحدة.","q_en":"Do you bring the parts?","a_en":"Yes. Most parts are in stock at our shop in Ghirnatah, so the technician brings them along and the job is usually done in one visit."},{"q_ar":"هل تعملون في الطوارئ وأيام الجمعة؟","a_ar":"نعم، خدمة الطوارئ متاحة على مدار الساعة طوال أيام الأسبوع بما فيها الجمعة، ومواعيد المحل موضحة أسفل الصفحة.","q_en":"Do you handle emergencies and work on Fridays?","a_en":"Yes. Emergency service is available 24/7, Fridays included. The shop opening hours are at the bottom of the page."},{"q_ar":"ما الأحياء التي تخدمونها؟","a_ar":"غرناطة، قرطبة، الشهداء، الحمراء، اليرموك، الفلاح، الازدهار، التعاون، الوادي والأحياء المجاورة، والأحياء الأبعد حسب نوع العمل.","q_en":"Which districts do you cover?","a_en":"Ghirnatah, Qurtubah, Ash Shuhada, Al Hamra, Al Yarmuk, Al Falah, Al Izdihar, At Taawun, Al Wadi and nearby districts — farther areas depending on the job."}]'::jsonb
+  '[{"q_ar":"هل الفنيون من فريقكم أم من جهات خارجية؟","a_ar":"جميع الفنيين من فريقنا ويعملون معنا يوميًا، وعددهم أكثر من 10 فنيين.","q_en":"Are the technicians your own staff?","a_en":"Yes. Every technician is part of our own team — more than 10 of them work with us every day."},{"q_ar":"كيف أعرف السعر قبل بدء العمل؟","a_ar":"أرسل لنا الخدمة المطلوبة عبر واتساب، ويُفضّل مع صورة، ونؤكد لك السعر والموعد قبل أن يبدأ الفني.","q_en":"How do I know the price before work starts?","a_en":"Send us the service you need on WhatsApp, ideally with a photo, and we confirm the price and time before the technician starts."},{"q_ar":"هل يوجد ضمان على الشغل؟","a_ar":"نعم، ضمان 7 أيام على شغل اليد: إذا ظهرت مشكلة في شغلنا خلال أسبوع من التركيب، نرجع ونصلحها بدون أجرة.","q_en":"Is your work guaranteed?","a_en":"Yes. Our workmanship has a 7-day guarantee: if a problem with our work shows up within a week, we come back and fix it free of labour charge."},{"q_ar":"هل تحضرون القطع معكم؟","a_ar":"نعم، معظم القطع متوفرة في محلنا بحي غرناطة، فيحضرها الفني معه وينتهي العمل غالبًا في زيارة واحدة.","q_en":"Do you bring the parts?","a_en":"Yes. Most parts are in stock at our shop in Ghirnatah, so the technician brings them along and the job is usually done in one visit."},{"q_ar":"هل تعملون في الطوارئ وأيام الجمعة؟","a_ar":"نعم، نعمل طوال أيام الأسبوع بما فيها الجمعة خلال مواعيد المحل الموضحة أسفل الصفحة، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.","q_en":"Do you handle emergencies and work on Fridays?","a_en":"Yes. We work every day, Fridays included, during the shop hours shown at the bottom of the page — and for serious emergencies we can also come after hours."},{"q_ar":"ما الأحياء التي تخدمونها؟","a_ar":"غرناطة، قرطبة، الشهداء، الحمراء، اليرموك، الفلاح، الازدهار، التعاون، الوادي والأحياء المجاورة، والأحياء الأبعد حسب نوع العمل.","q_en":"Which districts do you cover?","a_en":"Ghirnatah, Qurtubah, Ash Shuhada, Al Hamra, Al Yarmuk, Al Falah, Al Izdihar, At Taawun, Al Wadi and nearby districts — farther areas depending on the job."}]'::jsonb
 )
 on conflict (key) do nothing;
 
@@ -175,13 +175,13 @@ values (
   'Plumbing',
   'سباك في الرياض — غرناطة والأحياء المجاورة',
   'Plumber in Riyadh — Ghirnatah and nearby districts',
-  'خدمات سباكة في الرياض ينفذها فنيون من فريقنا، ومعهم القطع من محلنا في غرناطة: تركيب السخانات والخلاطات، وتغيير المحابس، وتسليك الانسدادات. نؤكد لك السعر عبر واتساب قبل البدء، وخدمة الطوارئ متاحة على مدار الساعة.',
-  'Plumbing services in Riyadh by our own technicians, with parts from our shop in Ghirnatah: water heaters, mixer taps, valves and blockage clearing. We confirm the price on WhatsApp before we start, and emergency service is available 24/7.',
-  'سباك في الرياض من فريقنا: تركيب سخانات وخلاطات وتسليك انسدادات، والقطع من محلنا في غرناطة. السعر عبر واتساب وخدمة طوارئ 24/7.',
-  'Plumber in Riyadh from our own team: water heaters, mixers and blockage clearing, with parts from our Ghirnatah shop. Price on WhatsApp, 24/7 emergency.',
+  'خدمات سباكة في الرياض ينفذها فنيون من فريقنا، ومعهم القطع من محلنا في غرناطة: تركيب السخانات والخلاطات، وتغيير المحابس، وتسليك الانسدادات. نؤكد لك السعر عبر واتساب قبل البدء، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.',
+  'Plumbing services in Riyadh by our own technicians, with parts from our shop in Ghirnatah: water heaters, mixer taps, valves and blockage clearing. We confirm the price on WhatsApp before we start, and for serious emergencies we can also come after shop hours.',
+  'سباك في الرياض من فريقنا: تركيب سخانات وخلاطات وتسليك انسدادات، والقطع من محلنا في غرناطة. السعر عبر واتساب قبل البدء.',
+  'Plumber in Riyadh from our own team: water heaters, mixers and blockage clearing, with parts from our Ghirnatah shop. Price confirmed on WhatsApp first.',
   array['تركيب وتغيير السخانات العادية والمخفية', 'تغيير الخلاطات والشطافات والمحابس', 'تسليك انسداد المغاسل والأحواض والصرف', 'تركيب المغاسل والكراسي والدشات', 'المضخات والغطاسات وعوامات الخزانات', 'تمديد وتوصيل الغسالات']::text[],
   array['Standard and concealed water heaters', 'Mixer taps, bidet sprayers and valves', 'Sink, basin and drain blockages', 'Basins, toilets and showers', 'Water pumps, submersible pumps and tank float valves', 'Washing machine connections']::text[],
-  '[{"q_ar":"متى يصل السباك؟","a_ar":"نحدد الموعد معك عبر واتساب حسب جدول الفنيين، وفي الحالات الطارئة مثل التسريب الكبير نرسل فنيًا في أقرب وقت على مدار الساعة.","q_en":"When can the plumber come?","a_en":"We agree the time with you on WhatsApp based on the technicians’ schedule. For emergencies such as a major leak, we send a technician as soon as possible, day or night."},{"q_ar":"هل القطع متوفرة لديكم؟","a_ar":"نعم، معظم قطع السباكة من سخانات وخلاطات ومحابس ولّيات متوفرة في محلنا بغرناطة، فيحضرها الفني معه وينتهي العمل غالبًا في زيارة واحدة.","q_en":"Do you have the parts?","a_en":"Yes. Most plumbing parts — heaters, mixers, valves and hoses — are in stock at our Ghirnatah shop, so the technician brings them and the job is usually done in one visit."},{"q_ar":"كيف أعرف السعر؟","a_ar":"أرسل لنا الخدمة المطلوبة عبر واتساب، ويُفضّل مع صورة، ونؤكد لك السعر قبل بدء العمل.","q_en":"How do I get the price?","a_en":"Send us the service you need on WhatsApp, ideally with a photo, and we confirm the price before any work starts."}]'::jsonb,
+  '[{"q_ar":"متى يصل السباك؟","a_ar":"نحدد الموعد معك عبر واتساب حسب جدول الفنيين، وفي الحالات الطارئة مثل التسريب الكبير نرسل فنيًا في أقرب وقت، وبعد إغلاق المحل أيضًا عند الضرورة.","q_en":"When can the plumber come?","a_en":"We agree the time with you on WhatsApp based on the technicians’ schedule. For emergencies such as a major leak, we send a technician as soon as possible, after shop hours too if needed."},{"q_ar":"هل القطع متوفرة لديكم؟","a_ar":"نعم، معظم قطع السباكة من سخانات وخلاطات ومحابس ولّيات متوفرة في محلنا بغرناطة، فيحضرها الفني معه وينتهي العمل غالبًا في زيارة واحدة.","q_en":"Do you have the parts?","a_en":"Yes. Most plumbing parts — heaters, mixers, valves and hoses — are in stock at our Ghirnatah shop, so the technician brings them and the job is usually done in one visit."},{"q_ar":"كيف أعرف السعر؟","a_ar":"أرسل لنا الخدمة المطلوبة عبر واتساب، ويُفضّل مع صورة، ونؤكد لك السعر قبل بدء العمل.","q_en":"How do I get the price?","a_en":"Send us the service you need on WhatsApp, ideally with a photo, and we confirm the price before any work starts."}]'::jsonb,
   'droplet',
   '/illustrations/plumbing.png',
   'السلام عليكم، أحتاج فني سباكة.',
@@ -199,10 +199,10 @@ values (
   'Electrical & Lighting',
   'كهربائي في الرياض — غرناطة والأحياء المجاورة',
   'Electrician in Riyadh — Ghirnatah and nearby districts',
-  'خدمات كهرباء وإنارة في الرياض ينفذها فنيون من فريقنا، ومعهم القطع من محلنا في غرناطة: سبوت لايت وبانيل ولمبات، وأفياش ومفاتيح، وطبلونات. نؤكد لك السعر عبر واتساب قبل البدء، وخدمة الطوارئ متاحة على مدار الساعة.',
-  'Electrical and lighting services in Riyadh by our own technicians, with parts from our shop in Ghirnatah: spotlights, panel lights and bulbs, sockets and switches, and breaker panels. We confirm the price on WhatsApp before we start, and emergency service is available 24/7.',
-  'كهربائي في الرياض من فريقنا: سبوت لايت وأفياش وطبلونات وفحص أعطال، والقطع من محلنا في غرناطة. السعر عبر واتساب وخدمة طوارئ 24/7.',
-  'Electrician in Riyadh from our own team: spotlights, sockets, panels and fault finding, with parts from our Ghirnatah shop. Price on WhatsApp, 24/7.',
+  'خدمات كهرباء وإنارة في الرياض ينفذها فنيون من فريقنا، ومعهم القطع من محلنا في غرناطة: سبوت لايت وبانيل ولمبات، وأفياش ومفاتيح، وطبلونات. نؤكد لك السعر عبر واتساب قبل البدء، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.',
+  'Electrical and lighting services in Riyadh by our own technicians, with parts from our shop in Ghirnatah: spotlights, panel lights and bulbs, sockets and switches, and breaker panels. We confirm the price on WhatsApp before we start, and for serious emergencies we can also come after shop hours.',
+  'كهربائي في الرياض من فريقنا: سبوت لايت وأفياش وطبلونات وفحص أعطال، والقطع من محلنا في غرناطة. السعر عبر واتساب قبل البدء.',
+  'Electrician in Riyadh from our own team: spotlights, sockets, panels and fault finding, with parts from our Ghirnatah shop. Price confirmed on WhatsApp first.',
   array['تركيب وتغيير السبوت لايت والبانيل واللمبات', 'الأفياش ومفاتيح المكيفات والسخانات', 'مفاتيح الطبلون الرئيسي والفرعي وفحص الأعطال', 'الثريات وأشرطة الليد المخفية', 'الإنارة الخارجية والكشافات وأعمدة الإنارة', 'الشفاطات وأجراس الأبواب وتمديدات الغسالات']::text[],
   array['Spotlights, panel lights and bulbs', 'Sockets and AC / water heater switches', 'Main and sub-panel breakers, fault finding', 'Chandeliers and hidden LED strips', 'Outdoor lights, flood lights and pole lights', 'Exhaust fans, doorbells and washer power points']::text[],
   '[{"q_ar":"المفتاح في الطبلون يفصل باستمرار، ماذا أفعل؟","a_ar":"لا تحاول تشغيله مرارًا. افصل الأجهزة عن الخط وتواصل معنا، ويفحص الفني سبب الفصل سواء كان حملًا زائدًا أو تماسًا أو مفتاحًا ضعيفًا.","q_en":"A breaker keeps tripping. What should I do?","a_en":"Don’t keep switching it back on. Unplug the devices on that line and contact us; the technician will find whether it’s an overload, a short or a weak breaker."},{"q_ar":"هل توفرون السبوت لايت والبانيل؟","a_ar":"نعم، السبوت لايت والبانيل واللمبات بمقاسات وألوان إضاءة مختلفة متوفرة في محلنا، ويحضرها الفني معه حسب طلبك.","q_en":"Do you supply the spotlights and panel lights?","a_en":"Yes. Spotlights, panel lights and bulbs in many sizes and light colours are in stock at our shop, and the technician brings what you need."},{"q_ar":"كيف أعرف السعر؟","a_ar":"أرسل لنا الخدمة والعدد أو المقاس عبر واتساب، ويُفضّل مع صورة، ونؤكد لك السعر قبل بدء العمل.","q_en":"How do I get the price?","a_en":"Send us the service and the quantity or size on WhatsApp, ideally with a photo, and we confirm the price before any work starts."}]'::jsonb,
@@ -307,6 +307,30 @@ values (
   'السلام عليكم، أحتاج خدمة تنظيف.',
   'Hello, I need a cleaning service.',
   60,
+  true,
+  false
+)
+on conflict (slug) do nothing;
+
+insert into public.categories (slug, name_ar, name_en, headline_ar, headline_en, intro_ar, intro_en, meta_description_ar, meta_description_en, covers_ar, covers_en, faq, icon, image_url, wa_message_ar, wa_message_en, sort_order, is_active, is_primary)
+values (
+  'handyman',
+  'التركيب والتعليق',
+  'Mounting & fitting',
+  'تعليق الشاشات وتركيب الستائر والرفوف في الرياض',
+  'TV mounting, curtains and shelves in Riyadh',
+  'تعليق الشاشات على الجدار، وتركيب الستائر والرفوف والمرايا واللوحات، وتركيب براويز مكيفات الشباك. نثبّت كل قطعة على الجدار بإحكام، ونؤكد لك السعر عبر واتساب قبل البدء.',
+  'TV wall mounting, curtain rods, shelves, mirrors and pictures, and wooden frames for window AC units. We fix each item firmly to the wall and confirm the price on WhatsApp before we start.',
+  'تعليق الشاشات وتركيب الستائر والرفوف والمرايا واللوحات وبراويز المكيفات في الرياض. السعر عبر واتساب قبل البدء.',
+  'TV wall mounting, curtain rods, shelves, mirrors, pictures and window AC frames in Riyadh. Price confirmed on WhatsApp before we start.',
+  array['تعليق الشاشات على الجدار', 'تركيب الستائر والرفوف', 'تعليق المرايا واللوحات', 'براويز مكيفات الشباك']::text[],
+  array['TV wall mounting', 'Curtain rods and shelves', 'Mirrors and pictures', 'Window AC frames']::text[],
+  '[{"q_ar":"هل أشتري القطعة بنفسي؟","a_ar":"نعم، تشتري الحامل أو الستارة أو الرف أو المرآة، ونحن نركّبها. أرسل لنا صورة ومكان التركيب عبر واتساب.","q_en":"Do I buy the item myself?","a_en":"Yes: you buy the bracket, curtain rod, shelf or mirror and we fit it. Send us a photo and where it goes on WhatsApp."}]'::jsonb,
+  'wrench',
+  null,
+  'السلام عليكم، أحتاج فني تركيب وتعليق.',
+  'Hello, I need something mounted or fitted.',
+  70,
   true,
   false
 )
@@ -722,12 +746,12 @@ values (
 
 نحدد مكان الانسداد أولًا، ثم نسلّكه ونختبر التصريف بالماء. وإذا وجدنا كسرًا أو ميولًا غير صحيحة في الخط نخبرك قبل أي عمل إضافي.
 
-في حالات الطفح أو الروائح القوية اتصل بنا مباشرة، فخدمة الطوارئ متاحة على مدار الساعة.',
+في حالات الطفح أو الروائح القوية اتصل بنا مباشرة.',
   'We clear blocked bathroom, kitchen and floor drains, and the lines between rooms up to the inspection chamber, using drain rods and machines.
 
 We find the blockage first, clear it and test the flow with water. If we find a broken pipe or a wrong fall in the line, we tell you before any extra work.
 
-For overflowing drains or strong smells, call us straight away — emergency service is available 24/7.',
+For overflowing drains or strong smells, call us straight away.',
   array['تحديد مكان الانسداد', 'التسليك بالأدوات أو مكينة التسليك', 'تنظيف الصفاية وغرفة التفتيش القريبة', 'اختبار التصريف بعد الانتهاء']::text[],
   array['Locating the blockage', 'Clearing with rods or a drain machine', 'Cleaning the floor drain and nearby inspection chamber', 'Flow test when finished']::text[],
   array['شفط البيارة (يحتاج صهريجًا)', 'تكسير مواسير الصرف وتغييرها']::text[],
@@ -1104,7 +1128,7 @@ values (
   false,
   false,
   250,
-  true
+  false
 )
 on conflict (category_id, slug) do nothing;
 
@@ -1300,7 +1324,7 @@ We isolate the circuit first, fit the new socket, and check the wiring and earth
   null,
   null,
   null,
-  '[{"q_ar":"الفيش يسخن أو عليه آثار حرق، هل هذا خطر؟","a_ar":"نعم، افصل الأجهزة عنه ولا تستخدمه، وتواصل معنا. خدمة الطوارئ متاحة على مدار الساعة.","q_en":"My socket gets hot or has burn marks. Is it dangerous?","a_en":"Yes. Unplug everything, stop using it and contact us. Emergency service is available 24/7."}]'::jsonb,
+  '[{"q_ar":"الفيش يسخن أو عليه آثار حرق، هل هذا خطر؟","a_ar":"نعم، افصل الأجهزة عنه ولا تستخدمه، وتواصل معنا فورًا.","q_en":"My socket gets hot or has burn marks. Is it dangerous?","a_en":"Yes. Unplug everything, stop using it and contact us straight away."}]'::jsonb,
   true,
   true,
   40,
@@ -1736,6 +1760,36 @@ values (
   false,
   false,
   180,
+  true
+)
+on conflict (category_id, slug) do nothing;
+
+insert into public.services (category_id, slug, name_ar, name_en, short_ar, short_en, body_ar, body_en, includes_ar, includes_en, excludes_ar, excludes_en, options_ar, options_en, parts_ar, parts_en, parts_in_stock, wa_message_ar, wa_message_en, image_url, faq, has_detail_page, featured, sort_order, is_active)
+values (
+  (select id from public.categories where slug = 'electrical'),
+  'smart-lock-installation',
+  'تركيب قفل ذكي للباب',
+  'Smart door lock installation',
+  'تركيب القفل الذكي على الباب وضبطه وتجربة فتحه بالرقم السري أو البصمة أو الجوال.',
+  'Fitting a smart lock to the door, setting it up and testing it with PIN, fingerprint or phone.',
+  null,
+  null,
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  false,
+  null,
+  null,
+  null,
+  '[]'::jsonb,
+  false,
+  false,
+  190,
   true
 )
 on conflict (category_id, slug) do nothing;
@@ -2514,6 +2568,186 @@ values (
   'Carpet glue removal',
   'إزالة بقايا غراء الموكيت من الأرضيات بعد خلع الموكيت القديم.',
   'Removing leftover carpet glue from floors after old carpet is taken up.',
+  null,
+  null,
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  false,
+  null,
+  null,
+  null,
+  '[]'::jsonb,
+  false,
+  false,
+  60,
+  true
+)
+on conflict (category_id, slug) do nothing;
+
+insert into public.services (category_id, slug, name_ar, name_en, short_ar, short_en, body_ar, body_en, includes_ar, includes_en, excludes_ar, excludes_en, options_ar, options_en, parts_ar, parts_en, parts_in_stock, wa_message_ar, wa_message_en, image_url, faq, has_detail_page, featured, sort_order, is_active)
+values (
+  (select id from public.categories where slug = 'handyman'),
+  'tv-wall-mounting',
+  'تعليق شاشة على الجدار',
+  'TV wall mounting',
+  'تثبيت حامل الشاشة على الجدار وتعليق الشاشة بشكل مستوٍ وآمن.',
+  'Fixing the TV bracket to the wall and hanging the TV level and secure.',
+  null,
+  null,
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  false,
+  null,
+  null,
+  null,
+  '[]'::jsonb,
+  false,
+  false,
+  10,
+  true
+)
+on conflict (category_id, slug) do nothing;
+
+insert into public.services (category_id, slug, name_ar, name_en, short_ar, short_en, body_ar, body_en, includes_ar, includes_en, excludes_ar, excludes_en, options_ar, options_en, parts_ar, parts_en, parts_in_stock, wa_message_ar, wa_message_en, image_url, faq, has_detail_page, featured, sort_order, is_active)
+values (
+  (select id from public.categories where slug = 'handyman'),
+  'curtain-rod-installation',
+  'تركيب ستارة',
+  'Curtain rod installation',
+  'تركيب مجاري وعلاقات الستائر على الجدار أو السقف، أو فكها وتركيبها من جديد.',
+  'Fitting curtain rods or tracks to the wall or ceiling, or taking them down and refitting them.',
+  null,
+  null,
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  false,
+  null,
+  null,
+  null,
+  '[]'::jsonb,
+  false,
+  false,
+  20,
+  true
+)
+on conflict (category_id, slug) do nothing;
+
+insert into public.services (category_id, slug, name_ar, name_en, short_ar, short_en, body_ar, body_en, includes_ar, includes_en, excludes_ar, excludes_en, options_ar, options_en, parts_ar, parts_en, parts_in_stock, wa_message_ar, wa_message_en, image_url, faq, has_detail_page, featured, sort_order, is_active)
+values (
+  (select id from public.categories where slug = 'handyman'),
+  'shelf-installation',
+  'تركيب رف',
+  'Shelf installation',
+  'تثبيت الرفوف على الجدار بمستوى مضبوط، أو فكها وتركيبها في مكان آخر.',
+  'Fixing shelves level on the wall, or moving them to a new spot.',
+  null,
+  null,
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  false,
+  null,
+  null,
+  null,
+  '[]'::jsonb,
+  false,
+  false,
+  30,
+  true
+)
+on conflict (category_id, slug) do nothing;
+
+insert into public.services (category_id, slug, name_ar, name_en, short_ar, short_en, body_ar, body_en, includes_ar, includes_en, excludes_ar, excludes_en, options_ar, options_en, parts_ar, parts_en, parts_in_stock, wa_message_ar, wa_message_en, image_url, faq, has_detail_page, featured, sort_order, is_active)
+values (
+  (select id from public.categories where slug = 'handyman'),
+  'mirror-installation',
+  'تركيب مرآة',
+  'Mirror installation',
+  'تعليق المرايا في الحمام أو الغرف وتثبيتها بإحكام.',
+  'Hanging mirrors in bathrooms or rooms and fixing them firmly.',
+  null,
+  null,
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  false,
+  null,
+  null,
+  null,
+  '[]'::jsonb,
+  false,
+  false,
+  40,
+  true
+)
+on conflict (category_id, slug) do nothing;
+
+insert into public.services (category_id, slug, name_ar, name_en, short_ar, short_en, body_ar, body_en, includes_ar, includes_en, excludes_ar, excludes_en, options_ar, options_en, parts_ar, parts_en, parts_in_stock, wa_message_ar, wa_message_en, image_url, faq, has_detail_page, featured, sort_order, is_active)
+values (
+  (select id from public.categories where slug = 'handyman'),
+  'picture-hanging',
+  'تعليق لوحة',
+  'Picture hanging',
+  'تعليق اللوحات والبراويز على الجدار بشكل مستوٍ.',
+  'Hanging pictures and frames level on the wall.',
+  null,
+  null,
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  '{}'::text[],
+  false,
+  null,
+  null,
+  null,
+  '[]'::jsonb,
+  false,
+  false,
+  50,
+  true
+)
+on conflict (category_id, slug) do nothing;
+
+insert into public.services (category_id, slug, name_ar, name_en, short_ar, short_en, body_ar, body_en, includes_ar, includes_en, excludes_ar, excludes_en, options_ar, options_en, parts_ar, parts_en, parts_in_stock, wa_message_ar, wa_message_en, image_url, faq, has_detail_page, featured, sort_order, is_active)
+values (
+  (select id from public.categories where slug = 'handyman'),
+  'ac-wooden-frame-installation',
+  'تركيب برواز مكيف',
+  'Window AC frame installation',
+  'تركيب برواز خشبي حول مكيف الشباك.',
+  'Fitting a wooden frame around a window AC unit.',
   null,
   null,
   '{}'::text[],

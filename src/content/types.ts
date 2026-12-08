@@ -290,6 +290,8 @@ export interface ServiceCard {
   partsInStock: boolean
   /** Custom WhatsApp text, or null for the standard "I'd like to ask about: {name}." */
   waMessage: string | null
+  /** Starting price in SAR incl. VAT (content/offer.ts), or null: "Price on WhatsApp". */
+  priceFrom: number | null
 }
 
 export interface ServiceDetail extends ServiceCard {

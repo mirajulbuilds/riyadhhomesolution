@@ -9,32 +9,82 @@
 
 type Bi = { ar: string; en: string }
 
-/** A starting price ("from X SAR") for one common job. price = null → placeholder. */
+/**
+ * A starting price ("from X SAR") for one service, keyed by the service slug. The label is the
+ * service name from the seed (content/view.ts looks it up).
+ */
 export interface StartingPrice {
+  /** Service slug. */
   key: string
-  label: Bi
-  /** SAR, whole number, from the owner. */
-  price: number | null
+  /** Owner's starting labour price in SAR, WITHOUT VAT and without parts. */
+  labour: number
 }
 
+/** Saudi VAT. Prices shown to customers must include it (Ministry of Commerce / ZATCA). */
+export const VAT_RATE = 0.15
+
+/** Price shown on the site: labour + VAT, rounded UP to 5 SAR so a customer is never quoted less. */
+export const displayPrice = (labour: number) => Math.ceil((labour * (1 + VAT_RATE)) / 5) * 5
+
 /*
- * Owner 2026-12-05: there is no fixed price list (the price is agreed per job), but approximate
- * "from" prices may be shown. Taken from the plumbing price list the owner sent (prices incl. VAT),
- * rounded UP to the next 5 SAR so a customer is never quoted less than the page says.
- * Electrical and CCTV: no prices given, so those pages show none.
+ * Owner 2026-12-08 (price forms 1 and 2 in chat): starting labour prices WITHOUT VAT, parts extra. Many
+ * were taken from fanni.sa's public price list (VAT removed, rounded) and then edited by the owner.
+ * Services not listed here show no price ("Price on WhatsApp").
  */
 export const STARTING_PRICES: StartingPrice[] = [
-  { key: 'mixer-tap', label: { ar: 'تغيير خلاط', en: 'Mixer tap replacement' }, price: 60 },
-  { key: 'angle-valve', label: { ar: 'تغيير محبس زاوية', en: 'Angle valve replacement' }, price: 35 },
-  { key: 'bidet-sprayer', label: { ar: 'تغيير شطاف', en: 'Bidet sprayer replacement' }, price: 30 },
-  { key: 'unclogging', label: { ar: 'تسليك انسداد مغسلة أو حوض', en: 'Sink or basin unclogging' }, price: 80 },
-  { key: 'float-valve', label: { ar: 'تغيير عوامة خزان', en: 'Tank float valve replacement' }, price: 70 },
-  { key: 'western-toilet', label: { ar: 'تركيب كرسي إفرنجي', en: 'Western toilet installation' }, price: 120 },
-  { key: 'water-heater-install', label: { ar: 'تركيب سخان جديد', en: 'New water heater installation' }, price: 70 },
-  { key: 'concealed-heater-install', label: { ar: 'تركيب سخان مخفي جديد', en: 'New concealed water heater installation' }, price: 100 },
-  { key: 'heater-thermostat', label: { ar: 'تغيير ثرموستات السخان', en: 'Water heater thermostat replacement' }, price: 50 },
-  { key: 'heater-element', label: { ar: 'تغيير قلب السخان', en: 'Water heater element replacement' }, price: 60 },
+  { key: 'new-water-heater-installation', labour: 60 },
+  { key: 'new-concealed-water-heater-installation', labour: 120 },
+  { key: 'water-heater-replacement', labour: 140 },
+  { key: 'concealed-water-heater-replacement', labour: 120 },
+  { key: 'water-heater-thermostat-replacement', labour: 50 },
+  { key: 'water-heater-element-replacement', labour: 70 },
+  { key: 'mixer-tap-replacement', labour: 60 },
+  { key: 'bidet-sprayer-replacement', labour: 30 },
+  { key: 'shower-head-replacement', labour: 30 },
+  { key: 'angle-valve-hose-replacement', labour: 35 },
+  { key: 'basin-waste-replacement', labour: 35 },
+  { key: 'sink-basin-blockage-clearing', labour: 95 },
+  { key: 'drain-blockage-clearing', labour: 120 },
+  { key: 'tank-float-valve-replacement', labour: 75 },
+  { key: 'water-pump-installation', labour: 130 },
+  { key: 'submersible-pump-installation', labour: 145 },
+  { key: 'toilet-seat-cover-replacement', labour: 45 },
+  { key: 'western-toilet-installation', labour: 175 },
+  { key: 'squat-toilet-installation', labour: 185 },
+  { key: 'squat-toilet-cistern-installation', labour: 75 },
+  { key: 'basin-installation', labour: 120 },
+  { key: 'vanity-basin-installation', labour: 150 },
+  { key: 'double-vanity-installation', labour: 250 },
+  { key: 'shower-set-installation', labour: 120 },
+  { key: 'floor-drain-installation', labour: 50 },
+  { key: 'washing-machine-connection', labour: 145 },
+  { key: 'spotlight-installation-replacement', labour: 20 },
+  { key: 'surface-panel-light', labour: 30 },
+  { key: 'light-bulb-change-installation', labour: 30 },
+  { key: 'socket-installation', labour: 30 },
+  { key: 'ac-heater-switch', labour: 35 },
+  { key: 'exhaust-fan-installation', labour: 45 },
+  { key: 'doorbell-replacement', labour: 55 },
+  { key: 'hidden-led-strip', labour: 25 },
+  { key: 'street-pole-light-installation', labour: 65 },
+  { key: 'wall-flood-light', labour: 85 },
+  { key: 'washer-dryer-power-point', labour: 135 },
+  { key: 'new-intercom-installation', labour: 185 },
+  { key: 'intercom-repair', labour: 120 },
+  { key: 'tv-system-installation', labour: 95 },
+  { key: 'smart-lock-installation', labour: 130 },
+  { key: 'curtain-rod-installation', labour: 75 },
+  { key: 'shelf-installation', labour: 75 },
+  { key: 'mirror-installation', labour: 70 },
+  { key: 'picture-hanging', labour: 55 },
+  { key: 'ac-wooden-frame-installation', labour: 65 },
+  { key: 'tv-wall-mounting', labour: 90 },
 ]
+
+export const startingPrice = (slug: string): number | null => {
+  const p = STARTING_PRICES.find((x) => x.key === slug)
+  return p ? displayPrice(p.labour) : null
+}
 
 /** Owner 2026-12-05: a 7-day guarantee on our workmanship. */
 export const GUARANTEE: Bi | null = {
@@ -89,7 +139,7 @@ export const LANDING_PAGES: LandingPage[] = [
         'Washing machine connections',
       ],
     },
-    prices: ['mixer-tap', 'angle-valve', 'bidet-sprayer', 'unclogging', 'float-valve', 'western-toilet'],
+    prices: ['mixer-tap-replacement', 'angle-valve-hose-replacement', 'bidet-sprayer-replacement', 'sink-basin-blockage-clearing', 'drain-blockage-clearing', 'tank-float-valve-replacement', 'western-toilet-installation', 'water-pump-installation'],
     waMessage: { ar: 'السلام عليكم، أحتاج سباك.', en: 'Hello, I need a plumber.' }, // review-ar
   },
   {
@@ -116,7 +166,7 @@ export const LANDING_PAGES: LandingPage[] = [
         'Leak check and test run before we leave',
       ],
     },
-    prices: ['water-heater-install', 'concealed-heater-install', 'heater-thermostat', 'heater-element'],
+    prices: ['new-water-heater-installation', 'new-concealed-water-heater-installation', 'water-heater-replacement', 'concealed-water-heater-replacement', 'water-heater-thermostat-replacement', 'water-heater-element-replacement'],
     waMessage: { ar: 'السلام عليكم، أحتاج تركيب أو إصلاح سخان.', en: 'Hello, I need a water heater installed or repaired.' }, // review-ar
   },
   {
@@ -143,7 +193,7 @@ export const LANDING_PAGES: LandingPage[] = [
         'Outdoor lights and flood lights',
       ],
     },
-    prices: [],
+    prices: ['spotlight-installation-replacement', 'socket-installation', 'ac-heater-switch', 'exhaust-fan-installation', 'light-bulb-change-installation', 'doorbell-replacement'],
     waMessage: { ar: 'السلام عليكم، أحتاج كهربائي.', en: 'Hello, I need an electrician.' }, // review-ar
   },
   {
@@ -168,18 +218,13 @@ export const LANDING_PAGES: LandingPage[] = [
         'Viewing set up on your phone before we leave',
       ],
     },
-    prices: [],
+    prices: ['new-intercom-installation', 'intercom-repair'],
     waMessage: { ar: 'السلام عليكم، أحتاج تركيب كاميرات مراقبة أو إنتركم.', en: 'Hello, I need CCTV cameras or an intercom installed.' }, // review-ar
   },
 ]
 
 /** Placeholder text the pages show for a missing value. */
 export const placeholder = (what: string) => `[${what}]`
-
-/** Starting prices shown on a category page (by category slug). */
-export const CATEGORY_PRICES: Record<string, string[]> = {
-  plumbing: STARTING_PRICES.map((p) => p.key),
-}
 
 export interface PriceRow {
   key: string
@@ -188,9 +233,14 @@ export interface PriceRow {
   placeholder: string
 }
 
-export function priceRows(keys: string[], lang: 'ar' | 'en'): PriceRow[] {
-  return keys
-    .map((key) => STARTING_PRICES.find((p) => p.key === key))
-    .filter((p): p is StartingPrice => !!p)
-    .map((p) => ({ key: p.key, label: p.label[lang], price: p.price, placeholder: `PRICE: ${p.label.en}` }))
+/**
+ * "From X SAR" rows for these service slugs, in the given order. `nameOf` gives the service name in
+ * the page language; slugs without a price or without a live service are left out.
+ */
+export function priceRows(keys: string[], nameOf: (slug: string) => string | null): PriceRow[] {
+  return keys.flatMap((key) => {
+    const price = startingPrice(key)
+    const label = nameOf(key)
+    return price != null && label ? [{ key, label, price, placeholder: '' }] : []
+  })
 }

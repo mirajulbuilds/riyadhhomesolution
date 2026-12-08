@@ -30,6 +30,8 @@ const ar = {
     callNow: 'اتصل الآن',
     directions: 'الاتجاهات على الخريطة', // review-ar
     priceOnWhatsapp: 'السعر عبر واتساب',
+    priceFrom: (n: number) => `يبدأ من ${n} ريال`, // review-ar
+    priceAfterInspection: 'السعر بعد معاينة العمل', // review-ar
   },
 
   hero: {
@@ -391,6 +393,8 @@ const en: Strings = {
     callNow: 'Call now',
     directions: 'Get directions',
     priceOnWhatsapp: 'Price on WhatsApp',
+    priceFrom: (n: number) => `From SAR ${n}`,
+    priceAfterInspection: 'Price after we see the job',
   },
 
   hero: {

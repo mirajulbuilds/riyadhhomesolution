@@ -6,13 +6,13 @@ const L = {
   ar: {
     title: 'أسعار تقريبية تبدأ من',
     from: (n: number) => `من ${n} ريال`,
-    note: 'أسعار تقريبية لشغل اليد. السعر النهائي نتفق عليه عبر واتساب أو الهاتف قبل أن يبدأ الفني.', // review-ar
+    note: 'أسعار تقريبية لأجرة تركيب قطعة واحدة، شاملة ضريبة القيمة المضافة، والقطع بسعرها من محلنا. إذا كانت القطع كثيرة أو العمل أكبر، نتفق معك على سعر إجمالي بعد معاينة العمل وقبل أن نبدأ، ولا نحدد السعر بالتخمين.', // review-ar
     guarantee: 'الضمان',
   },
   en: {
     title: 'Approximate starting prices',
     from: (n: number) => `from SAR ${n}`,
-    note: 'Approximate labour prices. We agree the final price with you on WhatsApp or by phone before the technician starts.',
+    note: 'Approximate labour for one item, including VAT; parts are extra, at our shop price. For several items or a bigger job we agree one total price after seeing the work and before we start, never by guesswork.',
     guarantee: 'Our guarantee',
   },
 } as const

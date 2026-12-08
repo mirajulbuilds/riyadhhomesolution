@@ -392,4 +392,13 @@ export const electricalServices = defineServices('electrical', [
     short_ar: 'تركيب طبلون كهرباء داخلي جديد وترتيب المفاتيح وتسميتها.', // review-ar
     short_en: 'Installing a new indoor distribution board with neatly arranged, labelled breakers.',
   },
+  // Added 2026-12-08 (owner picked it from fanni.sa's list).
+  {
+    slug: 'smart-lock-installation',
+    name_ar: 'تركيب قفل ذكي للباب', // review-ar
+    name_en: 'Smart door lock installation',
+    short_ar: 'تركيب القفل الذكي على الباب وضبطه وتجربة فتحه بالرقم السري أو البصمة أو الجوال.', // review-ar
+    short_en: 'Fitting a smart lock to the door, setting it up and testing it with PIN, fingerprint or phone.',
+    parts_in_stock: false,
+  },
 ])

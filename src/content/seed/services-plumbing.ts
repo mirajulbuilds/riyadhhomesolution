@@ -442,6 +442,8 @@ export const plumbingServices = defineServices('plumbing', [
   },
   {
     slug: 'shower-cabin-installation',
+    // Owner 2026-12-08: we don't do shower cabins; hidden from the site.
+    is_active: false,
     name_ar: 'تركيب كابينة استحمام',
     name_en: 'Shower cabin installation',
     short_ar: 'تركيب كابينة استحمام وتثبيتها وعزل أطرافها ضد التسريب.', // review-ar

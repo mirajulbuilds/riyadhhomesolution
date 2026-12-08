@@ -84,7 +84,15 @@ stream's **Enhanced measurement** settings; it is on by default).
 
 ## Part 3: Google Ads conversions
 
-Do this when the Google Ads account exists.
+**Done 2026-12-08** in the business Google account's "Main Ad Account" (Conversion ID
+`AW-346501789`, currency SAR). Conversion actions `WhatsApp click` and `Call click` (category
+Contact, primary) and `Directions click` (category Get directions), each Count **One**. GTM
+version 4 "Google Ads conversions (WhatsApp, Call, Directions)" added `Ads – WhatsApp click`,
+`Ads – Call click`, `Ads – Directions click` and the `Google Ads AW-346501789` tag. GTM insists
+on an "Allow user-provided data capabilities" setting for Ads tags: it exists but is switched
+**OFF**, so no phone numbers or names from the forms go to Google. Keep it off (see Privacy).
+Checked live: a WhatsApp tap on /lp/plumber sends a `pagead/conversion/346501789` hit.
+The steps below are kept for reference.
 
 1. In GTM: **Tags** → **New** → type **Conversion Linker** → trigger **All Pages** → name
    `Ads – Conversion Linker`. Save. (It lets Google Ads connect a click on an ad to a later tap on

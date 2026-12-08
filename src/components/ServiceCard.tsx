@@ -95,7 +95,7 @@ export function ServiceCard({
           <div className="mt-3">
             <Badge>
               <MessageCircle aria-hidden="true" className="size-3.5 text-orange-text" />
-              {t.cta.priceOnWhatsapp}
+              {service.priceFrom != null ? t.cta.priceFrom(service.priceFrom) : t.cta.priceAfterInspection}
             </Badge>
           </div>
         </div>

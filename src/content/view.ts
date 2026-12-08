@@ -15,7 +15,7 @@ import type {
   Site,
   SiteContent,
 } from './types'
-import { CATEGORY_PRICES, GUARANTEE, LANDING_PAGES, priceRows } from './offer'
+import { GUARANTEE, LANDING_PAGES, priceRows, startingPrice } from './offer'
 import { MANUAL_GOOGLE_REVIEWS } from './google-reviews-manual'
 import { servicePhoto } from './service-photos'
 
@@ -139,6 +139,7 @@ export function toServiceCard(row: ServiceRow, categorySlug: string, lang: Lang)
     featured: row.featured,
     partsInStock: row.parts_in_stock,
     waMessage: pick(row, 'wa_message', lang).trim() || null,
+    priceFrom: startingPrice(row.slug),
   }
 }
 
@@ -153,6 +154,12 @@ export function toServiceDetail(row: ServiceRow, categorySlug: string, lang: Lan
     faq: faqs(row.faq, lang),
     updatedAt: row.updated_at,
   }
+}
+
+/** Name of a live service by slug, in the page language (null if it is not on the site). */
+function serviceName(content: SiteContent, slug: string, lang: Lang): string | null {
+  const row = content.services.find((s) => s.slug === slug)
+  return row ? pick(row, 'name', lang) : null
 }
 
 /** Active services of one category, in admin order. */
@@ -236,7 +243,10 @@ export function categoryData(c: SiteContent, lang: Lang, slug: string | undefine
   return {
     category: toCategory(row, lang),
     services: servicesOf(c, row).map((s) => toServiceCard(s, row.slug, lang)),
-    prices: priceRows(CATEGORY_PRICES[row.slug] ?? [], lang),
+    prices: priceRows(
+      servicesOf(c, row).map((s) => s.slug),
+      (slug) => serviceName(c, slug, lang),
+    ),
     guarantee: GUARANTEE ? GUARANTEE[lang] : null,
     others: c.categories
       .filter((x) => x.id !== row.id)
@@ -361,7 +371,7 @@ export type ContactData = ReturnType<typeof contactData>
 export function landingData(c: SiteContent, lang: Lang, slug: string | undefined) {
   const page = LANDING_PAGES.find((p) => p.slug === slug)
   if (!page) return null
-  const prices = priceRows(page.prices, lang)
+  const prices = priceRows(page.prices, (slug) => serviceName(c, slug, lang))
   return {
     slug: page.slug,
     category: page.category,

@@ -32,7 +32,7 @@ export function Component() {
       <h2 className="text-lg font-bold">{t.service.readyTitle}</h2>
       <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-muted">
         <MessageCircle aria-hidden="true" className="size-4 text-orange-text" />
-        {t.cta.priceOnWhatsapp}
+        {service.priceFrom != null ? t.cta.priceFrom(service.priceFrom) : t.cta.priceAfterInspection}
       </p>
       <CtaButtons message={message} location="service_card_side" category={category.slug} service={service.slug} className="mt-4 [&>a]:flex-1" />
       <div className="mt-5">
@@ -84,7 +84,7 @@ export function Component() {
                 )}
                 <Badge>
                   <MessageCircle aria-hidden="true" className="size-3.5 text-orange-text" />
-                  {t.cta.priceOnWhatsapp}
+                  {service.priceFrom != null ? t.cta.priceFrom(service.priceFrom) : t.cta.priceAfterInspection}
                 </Badge>
                 <Badge tone="navy">
                   <Users aria-hidden="true" className="size-3.5" />

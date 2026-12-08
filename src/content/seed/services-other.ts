@@ -106,3 +106,56 @@ export const cleaningServices = defineServices('cleaning', [
     parts_in_stock: false,
   },
 ])
+
+// Mounting & fitting: added 2026-12-08 (owner picked these from fanni.sa's list). The customer
+// usually brings the item (TV bracket, curtain rod, shelf, mirror, picture).
+export const handymanServices = defineServices('handyman', [
+  {
+    slug: 'tv-wall-mounting',
+    name_ar: 'تعليق شاشة على الجدار', // review-ar
+    name_en: 'TV wall mounting',
+    short_ar: 'تثبيت حامل الشاشة على الجدار وتعليق الشاشة بشكل مستوٍ وآمن.', // review-ar
+    short_en: 'Fixing the TV bracket to the wall and hanging the TV level and secure.',
+    parts_in_stock: false,
+  },
+  {
+    slug: 'curtain-rod-installation',
+    name_ar: 'تركيب ستارة', // review-ar
+    name_en: 'Curtain rod installation',
+    short_ar: 'تركيب مجاري وعلاقات الستائر على الجدار أو السقف، أو فكها وتركيبها من جديد.', // review-ar
+    short_en: 'Fitting curtain rods or tracks to the wall or ceiling, or taking them down and refitting them.',
+    parts_in_stock: false,
+  },
+  {
+    slug: 'shelf-installation',
+    name_ar: 'تركيب رف', // review-ar
+    name_en: 'Shelf installation',
+    short_ar: 'تثبيت الرفوف على الجدار بمستوى مضبوط، أو فكها وتركيبها في مكان آخر.', // review-ar
+    short_en: 'Fixing shelves level on the wall, or moving them to a new spot.',
+    parts_in_stock: false,
+  },
+  {
+    slug: 'mirror-installation',
+    name_ar: 'تركيب مرآة', // review-ar
+    name_en: 'Mirror installation',
+    short_ar: 'تعليق المرايا في الحمام أو الغرف وتثبيتها بإحكام.', // review-ar
+    short_en: 'Hanging mirrors in bathrooms or rooms and fixing them firmly.',
+    parts_in_stock: false,
+  },
+  {
+    slug: 'picture-hanging',
+    name_ar: 'تعليق لوحة', // review-ar
+    name_en: 'Picture hanging',
+    short_ar: 'تعليق اللوحات والبراويز على الجدار بشكل مستوٍ.', // review-ar
+    short_en: 'Hanging pictures and frames level on the wall.',
+    parts_in_stock: false,
+  },
+  {
+    slug: 'ac-wooden-frame-installation',
+    name_ar: 'تركيب برواز مكيف', // review-ar
+    name_en: 'Window AC frame installation',
+    short_ar: 'تركيب برواز خشبي حول مكيف الشباك.', // review-ar
+    short_en: 'Fitting a wooden frame around a window AC unit.',
+    parts_in_stock: false,
+  },
+])
