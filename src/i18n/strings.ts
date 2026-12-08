@@ -305,8 +305,8 @@ const ar = {
     service: 'الخدمة التي حصلت عليها', // review-ar
     rating: 'تقييمك', // review-ar
     body: 'تعليقك', // review-ar
-    photo: 'صورة للعمل (اختياري)', // review-ar
-    photoHint: 'صورة واحدة، وسنصغّر حجمها تلقائيًا قبل الإرسال.', // review-ar
+    photo: 'صور للعمل (اختياري)',
+    photoHint: (max: number) => `حتى ${max} صور، ونصغّر حجمها تلقائيًا قبل الإرسال.`,
     consent: 'بإرسال التقييم توافق على نشر اسمك وحيّك وتعليقك في الموقع بعد المراجعة.', // review-ar
     submit: 'إرسال التقييم', // review-ar
     sending: 'جارٍ الإرسال…', // review-ar
@@ -317,6 +317,11 @@ const ar = {
     tooLong: (max: number) => `الحد الأقصى ${max} حرفًا`, // review-ar
     photoType: 'اختر ملف صورة', // review-ar
     photoTooBig: 'الصورة كبيرة جدًا (الحد 10 ميجابايت)', // review-ar
+    photoTooMany: (max: number) => `الحد الأقصى ${max} صور`,
+    photoUnreadable: 'تعذّر فتح هذه الصورة، جرّب صورة أخرى',
+    photoPreparing: 'جارٍ تجهيز الصور…',
+    photoRemove: (n: number) => `حذف الصورة ${n}`,
+    rateLimited: 'وصلنا تقييمات كثيرة من نفس الاتصال. حاول بعد ساعة أو راسلنا على واتساب.',
     failed: 'تعذّر إرسال التقييم. حاول مرة أخرى أو راسلنا على واتساب.', // review-ar
     unavailable: 'إرسال التقييمات غير متاح حاليًا. راسلنا على واتساب.', // review-ar
   },
@@ -636,8 +641,8 @@ const en: Strings = {
     service: 'Service you had',
     rating: 'Your rating',
     body: 'Your review',
-    photo: 'Photo of the work (optional)',
-    photoHint: 'One photo — we shrink it automatically before sending.',
+    photo: 'Photos of the work (optional)',
+    photoHint: (max: number) => `Up to ${max} photos — we shrink them automatically before sending.`,
     consent: 'By sending, you agree we may publish your name, area and review on this site after checking it.',
     submit: 'Send review',
     sending: 'Sending…',
@@ -648,6 +653,11 @@ const en: Strings = {
     tooLong: (max: number) => `Maximum ${max} characters`,
     photoType: 'Please choose an image file',
     photoTooBig: 'That photo is too large (10 MB max)',
+    photoTooMany: (max: number) => `${max} photos at most`,
+    photoUnreadable: 'We couldn’t open that photo — please try another one',
+    photoPreparing: 'Preparing photos…',
+    photoRemove: (n: number) => `Remove photo ${n}`,
+    rateLimited: 'We’ve had many reviews from this connection. Please try again in an hour, or message us on WhatsApp.',
     failed: 'We couldn’t send your review. Please try again or message us on WhatsApp.',
     unavailable: 'Reviews can’t be sent right now. Please message us on WhatsApp.',
   },

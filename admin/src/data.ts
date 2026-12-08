@@ -266,10 +266,10 @@ export interface ReviewRow {
   rating: number
   body: string
   original_body: string | null
-  /** Public copy (bucket "site"), only while approved. */
-  photo_url: string | null
-  /** Private original (bucket "reviews"). */
-  photo_path: string | null
+  /** Public copies (bucket "site"), only while approved. */
+  photo_urls: string[]
+  /** Private originals (bucket "reviews"), at most 5. */
+  photo_paths: string[]
   source: ReviewSource
   status: ReviewStatus
   admin_note: string | null
@@ -277,7 +277,7 @@ export interface ReviewRow {
   created_at: string
 }
 
-export const REVIEW_COLUMNS = 'id, name, district, service_text, rating, body, original_body, photo_url, photo_path, source, status, admin_note, phone, created_at'
+export const REVIEW_COLUMNS = 'id, name, district, service_text, rating, body, original_body, photo_urls, photo_paths, source, status, admin_note, phone, created_at'
 
 /** How many OTHER reviews share each review's phone number (phones are stored normalized, E.164). */
 export function otherReviewCounts(reviews: Pick<ReviewRow, 'id' | 'phone'>[]): Map<string, number> {

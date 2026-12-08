@@ -1,8 +1,9 @@
-import { CheckCircle2, Star } from 'lucide-react'
-import { useId, useState, type FormEvent } from 'react'
+import { CheckCircle2, Star, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { localizePath } from '@/i18n/lang'
 import { normalizePhone } from '@/lib/phone'
+import { MAX_REVIEW_PHOTOS, preparePhoto } from '@/lib/review-photos'
 import { track } from '@/lib/track'
 import { WhatsAppLink } from '../ContactLinks'
 import { BrandIcon } from '../icons/BrandIcon'
@@ -17,8 +18,10 @@ type Errors = Partial<Record<'name' | 'phone' | 'rating' | 'body' | 'photo' | 'f
 
 /**
  * Website review form (brief §6.6): name, phone (required, private), area, service, 1–5 stars,
- * text, optional photo. Spam control: a hidden honeypot field; every review stays pending until
- * the owner approves it. Repeat phone numbers are allowed (a customer can have several jobs).
+ * text, up to 5 optional photos (shrunk in the browser as soon as they are picked). Spam control:
+ * a hidden honeypot field, the database limits (10 reviews per connection per hour, uploads only
+ * for a review's own photos), and every review stays pending until the owner approves it.
+ * Repeat phone numbers are allowed (a customer can have several jobs).
  */
 export function ReviewForm({ serviceOptions }: { serviceOptions: { category: string; services: string[] }[] }) {
   const site = useSite()
@@ -29,6 +32,54 @@ export function ReviewForm({ serviceOptions }: { serviceOptions: { category: str
   const [rating, setRating] = useState(0)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
+  const [photos, setPhotos] = useState<{ id: string; blob: Blob; url: string }[]>([])
+  const [preparing, setPreparing] = useState(false)
+  const photosRef = useRef(photos)
+  photosRef.current = photos
+  // Free the preview images when the form goes away.
+  useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url)), [])
+
+  function clearPhotos() {
+    photos.forEach((p) => URL.revokeObjectURL(p.url))
+    setPhotos([])
+  }
+
+  function removePhoto(id: string) {
+    const gone = photos.find((p) => p.id === id)
+    if (gone) URL.revokeObjectURL(gone.url)
+    setPhotos(photos.filter((p) => p.id !== id))
+    setErrors((current) => ({ ...current, photo: undefined }))
+  }
+
+  async function onPhotos(e: ChangeEvent<HTMLInputElement>) {
+    const input = e.currentTarget
+    const files = Array.from(input.files ?? [])
+    input.value = ''
+    if (files.length === 0) return
+    const room = MAX_REVIEW_PHOTOS - photos.length
+    let error: string | undefined = files.length > room ? f.photoTooMany(MAX_REVIEW_PHOTOS) : undefined
+    setPreparing(true)
+    const added: typeof photos = []
+    for (const file of files.slice(0, Math.max(0, room))) {
+      if (!file.type.startsWith('image/')) {
+        error = f.photoType
+        continue
+      }
+      if (file.size > MAX_PHOTO) {
+        error = f.photoTooBig
+        continue
+      }
+      try {
+        const blob = await preparePhoto(file)
+        added.push({ id: crypto.randomUUID(), blob, url: URL.createObjectURL(blob) })
+      } catch {
+        error = f.photoUnreadable
+      }
+    }
+    setPhotos((current) => [...current, ...added].slice(0, MAX_REVIEW_PHOTOS))
+    setPreparing(false)
+    setErrors((current) => ({ ...current, photo: error }))
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -40,8 +91,6 @@ export function ReviewForm({ serviceOptions }: { serviceOptions: { category: str
     const body = String(data.get('body') ?? '').trim()
     const area = String(data.get('area') ?? '')
     const service = String(data.get('service') ?? '')
-    const photo = data.get('photo')
-    const file = photo instanceof File && photo.size > 0 ? photo : null
 
     const next: Errors = {}
     if (!name) next.name = f.required
@@ -51,10 +100,8 @@ export function ReviewForm({ serviceOptions }: { serviceOptions: { category: str
     if (rating < 1) next.rating = f.ratingRequired
     if (!body) next.body = f.required
     else if (body.length > MAX_BODY) next.body = f.tooLong(MAX_BODY)
-    if (file && !file.type.startsWith('image/')) next.photo = f.photoType
-    else if (file && file.size > MAX_PHOTO) next.photo = f.photoTooBig
     setErrors(next)
-    const first = (['name', 'phone', 'rating', 'body', 'photo'] as const).find((k) => next[k])
+    const first = (['name', 'phone', 'rating', 'body'] as const).find((k) => next[k])
     if (first || !phone) {
       // Focus the first problem (by name: React hasn't re-rendered the error state yet).
       const el = form.elements.namedItem(first ?? 'phone')
@@ -68,17 +115,19 @@ export function ReviewForm({ serviceOptions }: { serviceOptions: { category: str
       return
     }
 
+    if (preparing) return
     setStatus('sending')
     try {
       const { submitReview } = await import('@/lib/reviews')
-      await submitReview({ name, phone, body, rating, district: area || null, service: service || null, photo: file })
+      await submitReview({ name, phone, body, rating, district: area || null, service: service || null, photos: photos.map((p) => p.blob) })
       track('review_submit', { language: site.lang, page_type: pageType, link_location: 'review_form' })
       form.reset()
+      clearPhotos()
       setRating(0)
       setStatus('done')
     } catch (err) {
       const reason = (err as { reason?: string }).reason
-      setErrors({ form: reason === 'unavailable' ? f.unavailable : f.failed })
+      setErrors({ form: reason === 'unavailable' ? f.unavailable : reason === 'rate_limited' ? f.rateLimited : f.failed })
       setStatus('idle')
     }
   }
@@ -184,15 +233,43 @@ export function ReviewForm({ serviceOptions }: { serviceOptions: { category: str
         {(p) => <textarea {...p} name="body" rows={5} maxLength={MAX_BODY + 50} className={inputClass} />}
       </Field>
 
-      <Field id={`${uid}-photo`} label={f.photo} hint={f.photoHint} error={errors.photo}>
+      <Field id={`${uid}-photo`} label={f.photo} hint={f.photoHint(MAX_REVIEW_PHOTOS)} error={errors.photo}>
         {(p) => (
-          <input
-            {...p}
-            name="photo"
-            type="file"
-            accept="image/*"
-            className="block w-full text-sm text-muted file:me-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-navy file:px-4 file:py-2.5 file:font-semibold file:text-white"
-          />
+          <div>
+            {photos.length > 0 && (
+              <ul className="mb-3 flex flex-wrap gap-2">
+                {photos.map((photo, i) => (
+                  <li key={photo.id} className="relative">
+                    <img src={photo.url} alt="" className="size-20 rounded-xl bg-bg object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removePhoto(photo.id)}
+                      aria-label={f.photoRemove(i + 1)}
+                      className="absolute -end-2 -top-2 grid size-7 place-items-center rounded-full bg-navy text-white shadow"
+                    >
+                      <X aria-hidden="true" className="size-4" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {photos.length < MAX_REVIEW_PHOTOS && (
+              <input
+                {...p}
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={preparing}
+                onChange={onPhotos}
+                className="block w-full text-sm text-muted file:me-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-navy file:px-4 file:py-2.5 file:font-semibold file:text-white"
+              />
+            )}
+            {preparing && (
+              <p role="status" className="mt-1.5 text-xs text-muted">
+                {f.photoPreparing}
+              </p>
+            )}
+          </div>
         )}
       </Field>
 
@@ -221,7 +298,7 @@ export function ReviewForm({ serviceOptions }: { serviceOptions: { category: str
         </div>
       )}
 
-      <button type="submit" disabled={status === 'sending'} className="btn btn-call w-full disabled:opacity-70 sm:w-auto">
+      <button type="submit" disabled={status === 'sending' || preparing} className="btn btn-call w-full disabled:opacity-70 sm:w-auto">
         {status === 'sending' ? f.sending : f.submit}
       </button>
     </form>

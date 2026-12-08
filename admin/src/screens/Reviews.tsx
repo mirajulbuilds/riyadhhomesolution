@@ -145,17 +145,22 @@ function ReviewCard({
   const [editing, setEditing] = useState(false)
   const [body, setBody] = useState(r.body)
   const [note, setNote] = useState(r.admin_note ?? '')
-  const [photo, setPhoto] = useState<string | null>(r.photo_url)
+  // null = still loading; a link that failed to load is an empty string.
+  const [photos, setPhotos] = useState<string[] | null>(r.photo_urls.length ? r.photo_urls : null)
   useUnsavedGuard(editing && (body !== r.body || note !== (r.admin_note ?? '')))
 
-  // The private original is shown through a link that expires after an hour.
+  // The private originals are shown through links that expire after an hour.
+  const publicKey = r.photo_urls.join('|')
+  const privateKey = r.photo_paths.join('|')
   useEffect(() => {
-    if (r.photo_url) return setPhoto(r.photo_url)
-    if (!r.photo_path) return setPhoto(null)
+    if (r.photo_urls.length) return setPhotos(r.photo_urls)
+    if (!r.photo_paths.length) return setPhotos([])
     let live = true
-    void privatePhotoUrl(sb, r.photo_path).then((url) => live && setPhoto(url))
+    setPhotos(null)
+    void Promise.all(r.photo_paths.map((path) => privatePhotoUrl(sb, path))).then((urls) => live && setPhotos(urls.map((u) => u ?? '')))
     return () => void (live = false)
-  }, [sb, r.photo_url, r.photo_path])
+    // The joined keys stand for the two arrays (new arrays on every load would re-run this).
+  }, [sb, publicKey, privateKey])
 
   const when = new Date(r.created_at).toLocaleString(lang === 'ar' ? 'ar-SA-u-nu-latn-ca-gregory' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
   const wa = reviewWhatsAppLink(r)
@@ -273,16 +278,24 @@ function ReviewCard({
         </details>
       )}
 
-      {(r.photo_path || r.photo_url) && (
+      {(r.photo_paths.length > 0 || r.photo_urls.length > 0) && (
         <div className="mt-3">
-          {photo ? (
-            <a href={photo} target="_blank" rel="noreferrer noopener">
-              <img src={photo} alt={t.customerPhoto} className="max-h-60 rounded-xl bg-bg object-cover" />
-            </a>
-          ) : (
-            <p className="text-sm text-muted">{t.photoUnavailable}</p>
+          {photos && (
+            <div className="flex flex-wrap gap-2">
+              {photos.map((url, i) =>
+                url ? (
+                  <a key={i} href={url} target="_blank" rel="noreferrer noopener">
+                    <img src={url} alt={`${t.customerPhoto} ${i + 1}`} className="h-40 max-w-full rounded-xl bg-bg object-cover" />
+                  </a>
+                ) : (
+                  <p key={i} className="text-sm text-muted">
+                    {t.photoUnavailable}
+                  </p>
+                ),
+              )}
+            </div>
           )}
-          <p className="mt-1 text-xs text-muted">{r.photo_url ? t.photoPublic : t.photoPrivate}</p>
+          <p className="mt-1 text-xs text-muted">{r.photo_urls.length ? t.photoPublic : t.photoPrivate}</p>
         </div>
       )}
 

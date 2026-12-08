@@ -3,17 +3,17 @@ import { cleanFolder, newStamp, type ImageFile } from './images'
 import type { Supabase } from './supabase'
 
 /*
- * Review photos.
+ * Review photos (up to 5 per review).
  *   Private bucket "reviews" (only admins can open it):
- *     pending/<uuid>.<ext>                    sent with a website review (public form, unchanged)
+ *     pending/<uuid>.<ext>                    sent with a website review (public form)
  *     manual/<review id>/<stamp>.webp (+ -thumb)   added by the owner with a manual review
- *     → reviews.photo_path (admin-only column)
- *   Public bucket "site": a COPY, only while the review is approved:
- *     reviews/<review id>/<stamp>.<ext> (+ -thumb when the original has one) → reviews.photo_url
- * Approving makes the copy and saves its URL in the same update as the status; rejecting, moving
- * back to pending or deleting clears photo_url and deletes the copy. Every status change also
+ *     → reviews.photo_paths (admin-only column)
+ *   Public bucket "site": COPIES, only while the review is approved:
+ *     reviews/<review id>/<stamp>-<n>.<ext> (+ -thumb when the original has one) → reviews.photo_urls
+ * Approving makes the copies and saves their URLs in the same update as the status; rejecting,
+ * moving back to pending or deleting clears photo_urls and deletes the copies. Every status change also
  * deletes any stale file in the review's public folder, so nothing is left behind. The database
- * refuses photo_url on a review that is not approved.
+ * refuses photo_urls on a review that is not approved.
  */
 
 export const PRIVATE_BUCKET = 'reviews'
@@ -35,44 +35,58 @@ export async function privatePhotoUrl(sb: Sb, path: string): Promise<string | nu
 /** Deletes the files in the review's public folder, except `keep`. Returns a warning or null. */
 const clearPublicCopy = (sb: Sb, reviewId: string, keep: string[] = []) => cleanFolder(sb, PUBLIC_BUCKET, publicFolder(reviewId), (name) => !keep.includes(name))
 
-/** Copies the private photo (and its thumbnail, if any) into the public folder. */
-async function makePublicCopy(sb: Sb, reviewId: string, photoPath: string | null): Promise<{ url: string | null; copied: string[]; missing: boolean }> {
-  if (!photoPath) return { url: null, copied: [], missing: false }
-  const ext = photoPath.slice(photoPath.lastIndexOf('.') + 1)
-  const main = `${publicFolder(reviewId)}/${newStamp()}.${ext}`
-  const copy = await sb.storage.from(PRIVATE_BUCKET).copy(photoPath, main, { destinationBucket: PUBLIC_BUCKET })
-  if (copy.error) {
-    // The visitor's upload may have failed after the review was saved: approve without a photo.
-    if (isNotFound(copy.error)) return { url: null, copied: [], missing: true }
-    throw new Error(copy.error.message)
+/** Copies the private photos (and their thumbnails, if any) into the public folder. */
+async function makePublicCopies(sb: Sb, reviewId: string, photoPaths: string[]): Promise<{ urls: string[]; copied: string[]; missing: boolean }> {
+  const stamp = newStamp()
+  const urls: string[] = []
+  const copied: string[] = []
+  let missing = false
+  try {
+    for (const [i, photoPath] of photoPaths.entries()) {
+      const ext = photoPath.slice(photoPath.lastIndexOf('.') + 1)
+      const main = `${publicFolder(reviewId)}/${stamp}-${i + 1}.${ext}`
+      const copy = await sb.storage.from(PRIVATE_BUCKET).copy(photoPath, main, { destinationBucket: PUBLIC_BUCKET })
+      if (copy.error) {
+        // The visitor's upload may have failed after the review was saved: skip that photo.
+        if (isNotFound(copy.error)) {
+          missing = true
+          continue
+        }
+        throw new Error(copy.error.message)
+      }
+      copied.push(main)
+      const thumb = thumbPath(main)
+      const thumbCopy = await sb.storage.from(PRIVATE_BUCKET).copy(thumbPath(photoPath), thumb, { destinationBucket: PUBLIC_BUCKET })
+      if (!thumbCopy.error) copied.push(thumb)
+      urls.push(sb.storage.from(PUBLIC_BUCKET).getPublicUrl(main).data.publicUrl)
+    }
+  } catch (e) {
+    if (copied.length) await sb.storage.from(PUBLIC_BUCKET).remove(copied)
+    throw e
   }
-  const copied = [main]
-  const thumb = thumbPath(main)
-  const thumbCopy = await sb.storage.from(PRIVATE_BUCKET).copy(thumbPath(photoPath), thumb, { destinationBucket: PUBLIC_BUCKET })
-  if (!thumbCopy.error) copied.push(thumb)
-  return { url: sb.storage.from(PUBLIC_BUCKET).getPublicUrl(main).data.publicUrl, copied, missing: false }
+  return { urls, copied, missing }
 }
 
 export interface ReviewResult {
   review: ReviewRow
   /** Clean-up of old public files failed (the change itself was saved). */
   warning: string | null
-  /** Approved, but the customer's photo file does not exist. */
+  /** Approved, but one or more of the customer's photo files do not exist. */
   photoMissing: boolean
 }
 
 /** Approve / reject / back to pending. Approving publishes a copy of the photo; anything else removes it. */
-export async function setReviewStatus(sb: Sb, review: Pick<ReviewRow, 'id' | 'photo_path'>, status: ReviewStatus): Promise<ReviewResult> {
+export async function setReviewStatus(sb: Sb, review: Pick<ReviewRow, 'id' | 'photo_paths'>, status: ReviewStatus): Promise<ReviewResult> {
   if (status === 'approved') {
-    const { url, copied, missing } = await makePublicCopy(sb, review.id, review.photo_path)
-    const { data, error } = await sb.from('reviews').update({ status, photo_url: url }).eq('id', review.id).select(REVIEW_COLUMNS).single()
+    const { urls, copied, missing } = await makePublicCopies(sb, review.id, review.photo_paths)
+    const { data, error } = await sb.from('reviews').update({ status, photo_urls: urls }).eq('id', review.id).select(REVIEW_COLUMNS).single()
     if (error) {
       if (copied.length) await sb.storage.from(PUBLIC_BUCKET).remove(copied)
       throw new Error(error.message)
     }
     return { review: data as ReviewRow, warning: await clearPublicCopy(sb, review.id, copied.map(baseName)), photoMissing: missing }
   }
-  const { data, error } = await sb.from('reviews').update({ status, photo_url: null }).eq('id', review.id).select(REVIEW_COLUMNS).single()
+  const { data, error } = await sb.from('reviews').update({ status, photo_urls: [] }).eq('id', review.id).select(REVIEW_COLUMNS).single()
   if (error) throw new Error(error.message)
   return { review: data as ReviewRow, warning: await clearPublicCopy(sb, review.id), photoMissing: false }
 }
@@ -84,13 +98,12 @@ export async function editReview(sb: Sb, id: string, changes: { body: string; ad
   return data as ReviewRow
 }
 
-/** Deletes the review, then its private photo (+ thumbnail) and any public copy. */
-export async function deleteReview(sb: Sb, review: Pick<ReviewRow, 'id' | 'photo_path'>): Promise<{ warning: string | null }> {
+/** Deletes the review, then its private photos (+ thumbnails) and any public copies. */
+export async function deleteReview(sb: Sb, review: Pick<ReviewRow, 'id' | 'photo_paths'>): Promise<{ warning: string | null }> {
   const { error } = await sb.from('reviews').delete().eq('id', review.id).select('id').single()
   if (error) throw new Error(error.message)
   const warnings: string[] = []
-  if (review.photo_path) {
-    const path = review.photo_path
+  for (const path of review.photo_paths) {
     const folder = path.slice(0, path.lastIndexOf('/'))
     const stem = baseName(path).replace(/\.[a-z]+$/, '')
     const privateWarning = await cleanFolder(sb, PRIVATE_BUCKET, folder, (name) => name === baseName(path) || name === baseName(thumbPath(path)), stem)
@@ -132,11 +145,13 @@ export async function addManualReview(sb: Sb, input: ManualReview, photo: ImageF
       if (error) throw new Error(error.message)
       privatePaths.push(path)
     }
-    const copy = await makePublicCopy(sb, id, privatePaths[0] ?? null)
+    // privatePaths = [photo, its thumbnail]: the thumbnail is copied along with the photo.
+    const main = privatePaths.slice(0, 1)
+    const copy = await makePublicCopies(sb, id, main)
     copied = copy.copied
     const { data, error } = await sb
       .from('reviews')
-      .insert({ id, ...input, status: 'approved', photo_path: privatePaths[0] ?? null, photo_url: copy.url })
+      .insert({ id, ...input, status: 'approved', photo_paths: main, photo_urls: copy.urls })
       .select(REVIEW_COLUMNS)
       .single()
     if (error) throw new Error(error.message)
