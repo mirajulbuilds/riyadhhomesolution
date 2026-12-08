@@ -1,5 +1,6 @@
 import { useLoaderData } from 'react-router-dom'
 import { Gallery } from '@/components/gallery/Gallery'
+import { WorkVideos } from '@/components/gallery/WorkVideos'
 import { CtaBand } from '@/components/HomeBlocks'
 import { PageHeader } from '@/components/PageHeader'
 import { Seo } from '@/components/Seo'
@@ -15,6 +16,7 @@ export function Component() {
       <Seo title={t.pages.ourWorkTitle} description={t.pages.ourWorkDescription} />
       <PageHeader title={t.pages.ourWorkTitle} lead={t.work.lead} />
       <div className="container-x py-10 lg:py-14">
+        <WorkVideos />
         <Gallery items={data.items} categories={data.categories} />
       </div>
       <CtaBand />

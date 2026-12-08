@@ -277,6 +277,7 @@ const ar = {
     empty: 'نضيف صور أعمالنا قريبًا. تابعنا أو راسلنا على واتساب لتطلب صورًا لأعمال مشابهة.', // review-ar
     emptyFilter: 'لا توجد صور لهذه الخدمة بعد.', // review-ar
     open: 'عرض الصورة', // review-ar
+    videosTitle: 'فيديوهات من أعمالنا', // review-ar
   },
 
   reviews: {
@@ -613,6 +614,7 @@ const en: Strings = {
     empty: 'Photos of our work are coming soon. Message us on WhatsApp to see examples of similar jobs.',
     emptyFilter: 'No photos for this service yet.',
     open: 'View photo',
+    videosTitle: 'Videos of our work',
   },
 
   reviews: {

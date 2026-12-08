@@ -4,6 +4,9 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/videos/*
+  Cache-Control: public, max-age=604800
+
 /service-photos/*
   Cache-Control: public, max-age=604800
 
