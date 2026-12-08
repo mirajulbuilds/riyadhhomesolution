@@ -5,11 +5,11 @@ import { VisitForm } from '@/components/forms/VisitForm'
 import { HoursList, MapEmbed } from '@/components/HomeBlocks'
 import { BrandIcon } from '@/components/icons/BrandIcon'
 import { PageHeader } from '@/components/PageHeader'
+import { SocialLinks } from '@/components/SocialLinks'
 import { Seo } from '@/components/Seo'
 import { useSite, useStrings } from '@/components/site-context'
 import type { ContactData } from '@/content/view'
 
-const SOCIAL_LABELS = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', snapchat: 'Snapchat' } as const
 
 /** Contact (brief §6.9): WhatsApp / Call / Visit cards, request-a-visit form, map, hours, socials. */
 export function Component() {
@@ -90,16 +90,7 @@ export function Component() {
               {site.social.length > 0 && (
                 <div>
                   <h2 className="mb-2 text-sm font-semibold text-muted">{t.footer.follow}</h2>
-                  <ul className="flex gap-2">
-                    {site.social.map((s) => (
-                      <li key={s.name}>
-                        <a href={s.url} target="_blank" rel="noopener" className="grid size-11 place-items-center rounded-xl bg-navy text-white hover:bg-navy-deep">
-                          <BrandIcon name={s.name} size={20} />
-                          <span className="sr-only">{SOCIAL_LABELS[s.name]}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <SocialLinks tone="light" />
                 </div>
               )}
             </div>

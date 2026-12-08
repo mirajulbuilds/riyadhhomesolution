@@ -5,6 +5,7 @@ import { localizePath } from '@/i18n/lang'
 import { formatHours } from '@/lib/hours'
 import { CallLink, DirectionsLink, WhatsAppLink } from '../ContactLinks'
 import { BrandIcon } from '../icons/BrandIcon'
+import { SocialLinks } from '../SocialLinks'
 import { useSite, useStrings } from '../site-context'
 import { Logo } from './Logo'
 import { FOOTER_NAV } from './nav'
@@ -15,8 +16,6 @@ const DEVELOPER = {
   url: 'https://mirajulbuilds.com',
   logo: '/brand/mirajulbuilds-icon.png',
 } as const
-
-const SOCIAL_LABELS = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', snapchat: 'Snapchat' } as const
 
 export function Footer() {
   const site = useSite()
@@ -30,23 +29,12 @@ export function Footer() {
           <Logo variant="reversed" className="h-14 w-auto" lazy />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">{t.footer.tagline}</p>
           {site.social.length > 0 && (
-            <div className="mt-5">
-              <p className="text-sm font-semibold text-white">{t.footer.follow}</p>
-              <ul className="mt-3 flex gap-2">
-                {site.social.map((s) => (
-                  <li key={s.name}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener"
-                      className="flex size-10 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
-                    >
-                      <BrandIcon name={s.name} size={18} />
-                      <span className="sr-only">{SOCIAL_LABELS[s.name]}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-6">
+              <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-orange uppercase">
+                <span aria-hidden="true" className="h-px w-6 bg-orange" />
+                {t.footer.follow}
+              </p>
+              <SocialLinks tone="dark" className="mt-3" />
             </div>
           )}
         </div>
