@@ -9,7 +9,7 @@ import { GUARANTEE } from '@/content/offer'
 
 /*
  * For businesses (owner 2026-12-05): materials from the shop and maintenance for compounds,
- * offices and real estate offices. Only what the owner confirmed: the shop's stock, the team,
+ * offices and real estate offices. Only what the owner confirmed: the shop's stock,
  * visits on call or on an agreed schedule, price agreed first, an invoice for every job.
  * No delivery, contract or response-time promises.
  */
@@ -17,10 +17,10 @@ const C = {
   ar: {
     seoTitle: 'مواد وصيانة للمجمعات والمكاتب في الرياض', // review-ar
     seoDescription:
-      'محل لمواد السباكة والكهرباء في غرناطة منذ 1999 وفريق من أكثر من 10 فنيين: توريد مواد وصيانة سباكة وكهرباء وكاميرات للمجمعات والمكاتب ومكاتب العقار.', // review-ar
+      'محل لمواد السباكة والكهرباء في غرناطة منذ 1999: توريد مواد وصيانة سباكة وكهرباء وكاميرات للمجمعات والمكاتب ومكاتب العقار.', // review-ar
     eyebrow: 'للشركات والمجمعات', // review-ar
     h1: 'مواد وصيانة للمجمعات والمكاتب في الرياض', // review-ar
-    lead: 'محل لمواد السباكة والكهرباء في حي غرناطة منذ 1999، ومعه فريق من أكثر من 10 فنيين. نوفّر لك المواد ونتابع صيانة وحداتك في مكان واحد.', // review-ar
+    lead: 'محل لمواد السباكة والكهرباء في حي غرناطة منذ 1999. نوفّر لك المواد ونتابع صيانة وحداتك في مكان واحد.', // review-ar
     whoTitle: 'لمن هذه الخدمة', // review-ar
     who: ['المجمعات السكنية', 'المباني والمكاتب', 'مكاتب العقار وملاك العقارات'], // review-ar
     supplyTitle: 'توريد المواد من محلنا', // review-ar
@@ -36,7 +36,7 @@ const C = {
     maintBody:
       'سباكة وكهرباء وكاميرات لوحداتك: عند الطلب حين يبلّغ المستأجر عن مشكلة، أو بزيارات منتظمة نتفق عليها معك، مثل زيارة شهرية.', // review-ar
     maint: [
-      'فنيون من فريقنا والقطع من محلنا', // review-ar
+      'القطع من محلنا في غرناطة', // review-ar
       'السعر نتفق عليه قبل بدء العمل', // review-ar
       'فاتورة لكل عمل', // review-ar
     ],
@@ -50,10 +50,10 @@ const C = {
   en: {
     seoTitle: 'Materials & maintenance for compounds and offices',
     seoDescription:
-      'A plumbing and electrical supplies shop in Ghirnatah since 1999 with 10+ technicians: materials supply and plumbing, electrical and CCTV maintenance for compounds, offices and real estate offices.',
+      'A plumbing and electrical supplies shop in Ghirnatah since 1999: materials supply and plumbing, electrical and CCTV maintenance for compounds, offices and real estate offices.',
     eyebrow: 'For businesses',
     h1: 'Materials and maintenance for compounds and offices in Riyadh',
-    lead: 'A plumbing and electrical supplies shop in Ghirnatah since 1999, with a team of more than 10 technicians. Your materials and the upkeep of your units from one place.',
+    lead: 'A plumbing and electrical supplies shop in Ghirnatah since 1999. Your materials and the upkeep of your units from one place.',
     whoTitle: 'Who it is for',
     who: ['Residential compounds', 'Office buildings', 'Real estate offices and landlords'],
     supplyTitle: 'Materials from our shop',
@@ -68,7 +68,7 @@ const C = {
     maintTitle: 'Maintenance for your units',
     maintBody:
       'Plumbing, electrical and CCTV for your units: on call when a tenant reports a problem, or regular visits on a schedule we agree with you, such as monthly.',
-    maint: ['Our own technicians, parts from our shop', 'The price agreed before work starts', 'An invoice for every job'],
+    maint: ['Parts from our Ghirnatah shop', 'The price agreed before work starts', 'An invoice for every job'],
     howTitle: 'How to start',
     how: [
       'Message us on WhatsApp: the type of property, the number of units and what you need.',

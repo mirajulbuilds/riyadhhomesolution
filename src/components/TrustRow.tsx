@@ -1,8 +1,8 @@
-import { CalendarCheck, PackageCheck, Siren, Users } from 'lucide-react'
+import { CalendarCheck, PackageCheck, ReceiptText, Siren } from 'lucide-react'
 import { useSite, useStrings } from './site-context'
 
 /**
- * «منذ 1999» · «+10 فنيين» · «طوارئ بعد الدوام» · «القطع من محلنا» — values come from settings.
+ * «منذ 1999» · «السعر قبل البدء» · «طوارئ بعد الدوام» · «القطع من محلنا» — values come from settings.
  * Four across where the row has the full width; two across in the narrow hero column (1024–1279px).
  */
 export function TrustRow({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
@@ -11,7 +11,7 @@ export function TrustRow({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
   const dark = tone === 'dark'
   const items = [
     { icon: CalendarCheck, label: t.trust.since(site.sinceYear) },
-    { icon: Users, label: t.trust.technicians(site.technicians) },
+    { icon: ReceiptText, label: t.trust.priceFirst },
     { icon: Siren, label: t.trust.emergency },
     { icon: PackageCheck, label: t.trust.parts },
   ]

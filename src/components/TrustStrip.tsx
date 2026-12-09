@@ -1,12 +1,12 @@
-import { MessageCircle, PackageCheck, Users } from 'lucide-react'
+import { MessageCircle, PackageCheck, ShieldCheck } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useStrings } from './site-context'
 
-/** Category / service trust strip: own technicians · parts in stock · price on WhatsApp. */
+/** Category / service trust strip: 7-day guarantee · parts in stock · price on WhatsApp. */
 export function TrustStrip({ className = '' }: { className?: string }) {
   const t = useStrings()
   const items = [
-    { icon: Users, label: t.common.ownTechnicians },
+    { icon: ShieldCheck, label: t.common.workGuarantee },
     { icon: PackageCheck, label: t.common.partsInStock },
     { icon: MessageCircle, label: t.cta.priceOnWhatsapp },
   ]

@@ -65,13 +65,13 @@ export const seedSettings: SettingsValues = {
     // Arabic story text is the approved copy from PROJECT_BRIEF.md §9.
     ar: [
       'منذ عام 1999 ونحن نخدم بيوت الرياض.',
-      'بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فكوّنّا فريقًا من أكثر من 10 فنيين يعملون معنا يوميًا.',
-      'اليوم نجمع الاثنين: القطعة من محلنا، والفني من فريقنا.',
+      'بدأنا محلًا لمواد السباكة والكهرباء، ومنذ أكثر من عشرين عامًا ونحن في نفس المبنى في حي غرناطة. مع الوقت صار عملاؤنا يطلبون منّا تركيب ما يشترونه، فصرنا نوفّر التركيب والصيانة أيضًا.',
+      'اليوم نجمع الاثنين: القطعة من محلنا، وتركيبها في بيتك.',
     ],
     en: [
       'We have been serving homes in Riyadh since 1999.',
-      'We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we built a team of more than 10 technicians who work with us every day.',
-      'Today we bring the two together: the part from our shop and the technician from our team.',
+      'We started as a plumbing and electrical supplies shop, and for more than twenty years we have been in the same building in Ghirnatah. Over time our customers began asking us to install what they bought, so we added installation and maintenance.',
+      'Today we bring the two together: the part from our shop and the fitting at your home.',
     ],
   },
 
@@ -82,16 +82,16 @@ export const seedSettings: SettingsValues = {
 
   home_faq: [
     {
-      q_ar: 'هل الفنيون من فريقكم أم من جهات خارجية؟', // review-ar
-      a_ar: 'جميع الفنيين من فريقنا ويعملون معنا يوميًا، وعددهم أكثر من 10 فنيين.', // review-ar
-      q_en: 'Are the technicians your own staff?',
-      a_en: 'Yes. Every technician is part of our own team — more than 10 of them work with us every day.',
+      q_ar: 'هل يتوفر سباك وكهربائي؟', // review-ar
+      a_ar: 'نعم، يتوفر سباك وكهربائي. أرسل صورة على واتساب ونؤكد لك السعر والموعد قبل البدء.', // review-ar
+      q_en: 'Are a plumber and an electrician available?',
+      a_en: 'Yes, both are available. Send a photo on WhatsApp and we confirm the price and time before work starts.',
     },
     {
       q_ar: 'كيف أعرف السعر قبل بدء العمل؟', // review-ar
-      a_ar: 'أرسل لنا الخدمة المطلوبة عبر واتساب، ويُفضّل مع صورة، ونؤكد لك السعر والموعد قبل أن يبدأ الفني.', // review-ar
+      a_ar: 'أرسل صورة أو فيديو للعمل على واتساب ونخبرك بالسعر، أو نعاين العمل عندك ونخبرك بالسعر قبل البدء.', // review-ar
       q_en: 'How do I know the price before work starts?',
-      a_en: 'Send us the service you need on WhatsApp, ideally with a photo, and we confirm the price and time before the technician starts.',
+      a_en: 'Send a photo or video of the job on WhatsApp and we tell you the price, or we look at the job at your place and tell you the price before we start.',
     },
     {
       q_ar: 'هل يوجد ضمان على الشغل؟', // review-ar

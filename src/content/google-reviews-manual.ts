@@ -6,6 +6,7 @@ import type { GoogleReviewsPayload } from './types'
  * refresh-google-reviews function (needs GOOGLE_PLACES_API_KEY, not set).
  * Update `rating`, `userRatingCount` and `reviews` when new reviews arrive on Google.
  * All reviews listed on Google, written ones first; star-only ones have no text.
+ * One star-only profile with a company name is left out (owner 2026-12-09); the count stays Google's.
  */
 export const MANUAL_GOOGLE_REVIEWS: { payload: GoogleReviewsPayload; fetched_at: string } = {
   fetched_at: '2026-12-05T12:00:00+03:00',
@@ -21,7 +22,6 @@ export const MANUAL_GOOGLE_REVIEWS: { payload: GoogleReviewsPayload; fetched_at:
       { authorName: 'فني تكييف صيانه', rating: 5 },
       { authorName: 'Md Alamin Hossain', rating: 5 },
       { authorName: 'Akashi', rating: 5 },
-      { authorName: 'SECURE VISION 360', rating: 5 },
       { authorName: 'نور الشاذلى الشاوذليه', rating: 5 },
     ],
   },

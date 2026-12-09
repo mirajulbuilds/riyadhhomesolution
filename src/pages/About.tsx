@@ -1,4 +1,4 @@
-import { MapPin, Navigation, Store, Users } from 'lucide-react'
+import { MapPin, Navigation, Store, Wrench } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import { AreasBlock } from '@/components/AreasMap'
@@ -18,7 +18,7 @@ export function Component() {
   const stats = [
     { value: String(site.sinceYear), label: t.about.stats.since },
     { value: plus(site.yearsInBuilding, site.lang), label: t.about.stats.years },
-    { value: plus(site.technicians, site.lang), label: t.about.stats.technicians },
+    { value: '7', label: t.about.stats.guarantee },
     { value: plus(site.areasCount, site.lang), label: t.about.stats.areas },
   ]
 
@@ -57,7 +57,7 @@ export function Component() {
 
       <div data-reveal="stagger" className="container-x grid grid-cols-1 gap-6 pb-4 md:grid-cols-[1.15fr_1fr]">
         <PhotoCard image={site.images.aboutShop} icon={<Store className="size-12 text-navy/30" />} title={t.about.shopTitle} body={t.about.shopBody} />
-        <PhotoCard image={site.images.aboutTeam} icon={<Users className="size-12 text-navy/30" />} title={t.about.teamTitle} body={t.about.teamBody} />
+        <PhotoCard image={site.images.aboutTeam} icon={<Wrench className="size-12 text-navy/30" />} title={t.about.teamTitle} body={t.about.teamBody} />
       </div>
 
       <Section id="where-title" title={t.about.whereTitle}>

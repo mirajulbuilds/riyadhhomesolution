@@ -44,7 +44,7 @@ const ar = {
   story: {
     steps: [
       'إنارة تومض وخلاط ينقّط؟', // review-ar
-      'فنيّنا يصل ومعه القطع من محلنا',
+      'يصل الفني ومعه القطع من محلنا',
       'الكهرباء: نصلح الإنارة فيعود الضوء ثابتًا', // review-ar
       'السباكة: نوقف التنقيط ونجرّب الخلاط', // review-ar
       'الكاميرات: نركّبها ونضبطها لتراقب بيتك', // review-ar
@@ -69,14 +69,14 @@ const ar = {
 
   trust: {
     since: (year: number) => `منذ ${year}`,
-    technicians: (n: number) => `+${n} فنيين`,
+    priceFirst: 'السعر قبل البدء', // review-ar
     emergency: 'طوارئ بعد الدوام', // review-ar
     parts: 'القطع من محلنا',
   },
 
   footer: {
     tagline:
-      'محل أدوات صحية وكهربائية في حي غرناطة منذ 1999، ومعه فريق من أكثر من 10 فنيين لخدمة بيتك.', // review-ar
+      'محل أدوات صحية وكهربائية في حي غرناطة منذ 1999، مع خدمة التركيب والصيانة في بيتك.', // review-ar
     services: 'خدماتنا', // review-ar
     links: 'روابط', // review-ar
     contact: 'تواصل معنا',
@@ -101,7 +101,7 @@ const ar = {
   pages: {
     homeTitle: 'رياض هوم سوليوشن | سباكة وكهرباء وكاميرات في غرناطة، الرياض', // review-ar
     homeDescription:
-      'محل وفنيون من فريقنا في حي غرناطة بالرياض منذ 1999: سباكة وكهرباء وكاميرات مراقبة، والقطع متوفرة في محلنا. السعر عبر واتساب قبل البدء.', // review-ar
+      'محلنا في حي غرناطة بالرياض منذ 1999: سباكة وكهرباء وكاميرات مراقبة، والقطع متوفرة في محلنا. السعر عبر واتساب قبل البدء.', // review-ar
     servicesTitle: 'خدماتنا',
     servicesDescription:
       'جميع خدمات الصيانة المنزلية في الرياض: سباكة، كهرباء وإنارة، كاميرات وإنتركم وشبكات، دهانات، بلاط، وتنظيف.', // review-ar
@@ -109,12 +109,12 @@ const ar = {
     productsDescription:
       'أدوات صحية وكهربائية وإنارة وكاميرات ومواد بناء متوفرة في محلنا بحي غرناطة. اسألنا عبر واتساب.', // review-ar
     ourWorkTitle: 'أعمالنا',
-    ourWorkDescription: 'صور من أعمال فنيينا في بيوت الرياض: سباكة وكهرباء وكاميرات وغيرها.', // review-ar
+    ourWorkDescription: 'صور وفيديوهات من أعمالنا في بيوت الرياض: سباكة وكهرباء وكاميرات وغيرها.', // review-ar
     reviewsTitle: 'آراء العملاء',
     reviewsDescription: 'تقييمات عملائنا على Google وفي موقعنا، وشاركنا رأيك بعد الخدمة.', // review-ar
     aboutTitle: 'من نحن',
     aboutDescription:
-      'منذ 1999 في نفس المبنى بحي غرناطة: محل لمواد السباكة والكهرباء وفريق من أكثر من 10 فنيين.', // review-ar
+      'منذ 1999 في نفس المبنى بحي غرناطة: محل لمواد السباكة والكهرباء مع خدمة التركيب والصيانة.', // review-ar
     contactTitle: 'تواصل معنا',
     contactDescription:
       'راسلنا على واتساب أو اتصل بنا أو زر محلنا في حي غرناطة بالرياض.', // review-ar
@@ -139,7 +139,7 @@ const ar = {
   common: {
     seeAll: 'عرض الكل', // review-ar
     askOnWhatsapp: 'اسأل على واتساب', // review-ar
-    ownTechnicians: 'فنيون من فريقنا',
+    workGuarantee: 'ضمان 7 أيام على الشغل', // review-ar
     partsInStock: 'القطع متوفرة في محلنا',
     servicesCount: (n: number) => (n === 1 ? 'خدمة واحدة' : n === 2 ? 'خدمتان' : n <= 10 ? `${n} خدمات` : `${n} خدمة`), // review-ar
     shop: 'محلنا', // review-ar
@@ -162,16 +162,16 @@ const ar = {
     allWork: 'كل الأعمال', // review-ar
     reviewsTitle: 'آراء عملائنا', // review-ar
     areasTitle: 'الأحياء التي نخدمها', // review-ar
-    areasLead: 'فريقنا ينطلق من محلنا في غرناطة إلى الأحياء القريبة.', // review-ar
+    areasLead: 'نخدمك من محلنا في غرناطة إلى الأحياء القريبة.', // review-ar
     ctaTitle: 'تحتاج فنيًا؟ نحن جاهزون', // review-ar
     ctaBody: 'راسلنا على واتساب ونرد عليك بالسعر والموعد، أو اتصل بنا مباشرة.', // review-ar
-    sceneLabel: 'رسم توضيحي لغرفة فيها إضاءة سقف ومغسلة وكاميرا مراقبة، وفني من فريقنا مع صندوق العدة', // review-ar
+    sceneLabel: 'رسم توضيحي لغرفة فيها إضاءة سقف ومغسلة وكاميرا مراقبة، وفني مع صندوق العدة', // review-ar
   },
 
   why: [
     {
-      title: 'فنيون من فريقنا',
-      body: 'أكثر من 10 فنيين يعملون معنا يوميًا، وليسوا عمالة من جهات خارجية.', // review-ar
+      title: 'نؤكد السعر قبل البدء',
+      body: 'أرسل صورة على واتساب، وتعرف السعر قبل أن يبدأ الفني أي عمل.', // review-ar
     },
     {
       title: 'القطع متوفرة في محلنا',
@@ -202,7 +202,7 @@ const ar = {
     about: 'عن الخدمة', // review-ar
     covers: 'ماذا تشمل', // review-ar
     other: 'خدمات أخرى', // review-ar
-    allCategoriesLead: 'كل خدمات الصيانة المنزلية التي يقدمها فريقنا في الرياض.', // review-ar
+    allCategoriesLead: 'كل خدمات الصيانة المنزلية التي نقدمها في الرياض.', // review-ar
   },
 
   servicesHub: {
@@ -228,10 +228,10 @@ const ar = {
     nav: 'الأحياء', // review-ar
     seoTitle: (n: string) => `سباك وكهربائي في حي ${n} بالرياض`, // review-ar
     seoDescription: (n: string) =>
-      `فني سباكة وكهربائي منازل في حي ${n} بالرياض: تسليك مجاري، تركيب سخانات وخلاطات، وكاميرات مراقبة. اطلب على واتساب.`, // review-ar
+      `سباك وكهربائي منازل في حي ${n} بالرياض: تسليك مجاري، تركيب سخانات وخلاطات، وكاميرات مراقبة. اطلب على واتساب.`, // review-ar
     h1: (n: string) => `سباك وكهربائي في حي ${n}`, // review-ar
     lead: (n: string) =>
-      `نخدم حي ${n} في الرياض: سباك وفني سباكة لتسليك المجاري وتركيب السخانات والخلاطات، وكهربائي منازل للأفياش والإنارة والطبلونات، وفني كاميرات مراقبة وإنتركم.`, // review-ar
+      `نخدم حي ${n} في الرياض: سباك لتسليك المجاري وتركيب السخانات والخلاطات، وكهربائي منازل للأفياش والإنارة والطبلونات، وفني كاميرات مراقبة وإنتركم.`, // review-ar
     distance: (km: number) => (km < 1 ? 'محلنا في نفس الحي تقريبًا.' : `محلنا في حي غرناطة على بعد ${km} كم تقريبًا.`), // review-ar
     servicesIn: (cat: string, n: string) => `${cat} في حي ${n}`, // review-ar
     more: 'كل الخدمات', // review-ar
@@ -246,8 +246,8 @@ const ar = {
         ? []
         : [
             {
-              q: `كم يبعد محلكم عن حي ${n}؟`,
-              a: km < 1 ? 'محلنا في نفس الحي تقريبًا، في حي غرناطة.' : `محلنا في حي غرناطة، على بعد ${km} كم تقريبًا من حي ${n}.`,
+              q: km < 1 ? 'أين يقع محلكم؟' : `كم يبعد محلكم عن حي ${n}؟`,
+              a: km < 1 ? 'محلنا في حي غرناطة نفسه: 2886 شارع أبي جعفر المنصور.' : `محلنا في حي غرناطة، على بعد ${km} كم تقريبًا من حي ${n}.`,
             },
           ]),
       {
@@ -256,7 +256,7 @@ const ar = {
       },
       {
         q: 'كيف أعرف السعر؟',
-        a: 'أرسل لنا صورة أو وصفًا للمشكلة على واتساب ونرد عليك بالسعر قبل الزيارة.',
+        a: 'أرسل صورة أو فيديو للعمل على واتساب ونخبرك بالسعر، أو نعاين العمل عندك ونخبرك بالسعر قبل البدء.',
       },
     ], // review-ar
   },
@@ -270,7 +270,7 @@ const ar = {
   },
 
   work: {
-    lead: 'صور من أعمال فنيينا في بيوت الرياض.', // review-ar
+    lead: 'صور وفيديوهات من أعمالنا في بيوت الرياض.', // review-ar
     filterLabel: 'تصفية حسب الخدمة', // review-ar
     all: 'الكل',
     before: 'قبل',
@@ -285,7 +285,7 @@ const ar = {
   reviews: {
     lead: 'تقييمات عملائنا على Google وفي موقعنا.', // review-ar
     googleRating: 'تقييمنا على Google', // review-ar
-    basedOn: (n: number) => `من ${n} تقييم`, // review-ar
+    basedOn: (n: number) => `من ${n} ${n >= 3 && n <= 10 ? 'تقييمات' : 'تقييم'}`, // review-ar
     fromGoogle: 'تقييمات من Google', // review-ar
     seeOnGoogle: 'كل التقييمات على Google', // review-ar
     writeOnGoogle: 'اكتب تقييمك على Google', // review-ar
@@ -330,18 +330,18 @@ const ar = {
   },
 
   about: {
-    lead: 'محل أدوات صحية وكهربائية، وفريق من الفنيين، في نفس المبنى بحي غرناطة منذ أكثر من 20 عامًا.', // review-ar
+    lead: 'محل أدوات صحية وكهربائية مع خدمة التركيب والصيانة، في نفس المبنى بحي غرناطة منذ أكثر من 20 عامًا.', // review-ar
     storyTitle: 'قصتنا', // review-ar
     stats: {
       since: 'سنة التأسيس', // review-ar
       years: 'عامًا في نفس المبنى', // review-ar
-      technicians: 'فنيًا في فريقنا', // review-ar
+      guarantee: 'أيام ضمان على الشغل', // review-ar
       areas: 'أحياء نخدمها', // review-ar
     },
     shopTitle: 'محلنا في غرناطة', // review-ar
     shopBody: 'أدوات صحية وكهربائية وإنارة ومواد بناء، ومنه يأخذ الفني القطعة التي يحتاجها بيتك.', // review-ar
-    teamTitle: 'فريقنا', // review-ar
-    teamBody: 'أكثر من 10 فنيين في السباكة والكهرباء والكاميرات يعملون معنا يوميًا.', // review-ar
+    teamTitle: 'التركيب والصيانة في بيتك', // review-ar
+    teamBody: 'سباكة وكهرباء وكاميرات: نؤكد السعر قبل البدء، والقطع من محلنا، وضمان 7 أيام على الشغل.', // review-ar
     whereTitle: 'أين نحن', // review-ar
     plusCode: 'الرمز الموقعي', // review-ar
     mapTitle: 'موقع رياض هوم سوليوشن على خرائط Google', // review-ar
@@ -349,7 +349,7 @@ const ar = {
   },
 
   contact: {
-    whatsappBody: 'الأسرع: أرسل الخدمة وصورة إن أمكن، ونرد عليك بالسعر والموعد.', // review-ar
+    whatsappBody: 'الأسرع: أرسل صورة أو فيديو للعمل، ونرد عليك بالسعر والموعد.', // review-ar
     callTitle: 'اتصل بنا', // review-ar
     callBody: 'للاستفسارات خلال مواعيد المحل، وللطوارئ الكبيرة بعد الدوام أيضًا.', // review-ar
     visitTitle: 'زر المحل', // review-ar
@@ -429,14 +429,14 @@ const en: Strings = {
 
   trust: {
     since: (year: number) => `Since ${year}`,
-    technicians: (n: number) => `${n}+ technicians`,
+    priceFirst: 'Price agreed first',
     emergency: 'After-hours emergencies',
     parts: 'Parts from our shop',
   },
 
   footer: {
     tagline:
-      'A plumbing and electrical supplies shop in Ghirnatah since 1999, with a team of more than 10 technicians to look after your home.',
+      'A plumbing and electrical supplies shop in Ghirnatah since 1999, with installation and maintenance at your home.',
     services: 'Our services',
     links: 'Links',
     contact: 'Contact us',
@@ -453,7 +453,7 @@ const en: Strings = {
   pages: {
     homeTitle: 'Riyadh Home Solution | Plumbing, Electrical & CCTV',
     homeDescription:
-      'Our own shop and technicians in Ghirnatah, Riyadh since 1999: plumbing, electrical and CCTV with parts in stock. Price confirmed on WhatsApp first.',
+      'Our shop in Ghirnatah, Riyadh since 1999: plumbing, electrical and CCTV with parts in stock. Price confirmed on WhatsApp first.',
     servicesTitle: 'Our services',
     servicesDescription:
       'Every home maintenance service we offer in Riyadh: plumbing, electrical and lighting, CCTV, intercom and network, painting, tiles and cleaning.',
@@ -461,12 +461,12 @@ const en: Strings = {
     productsDescription:
       'Sanitary ware, electrical supplies, lighting, cameras and building materials in stock at our Ghirnatah shop. Ask us on WhatsApp.',
     ourWorkTitle: 'Our work',
-    ourWorkDescription: 'Photos of our technicians’ work in Riyadh homes: plumbing, electrical, CCTV and more.',
+    ourWorkDescription: 'Photos and videos of our work in Riyadh homes: plumbing, electrical, CCTV and more.',
     reviewsTitle: 'Reviews',
     reviewsDescription: 'What our customers say on Google and on our site — and share your own after a job.',
     aboutTitle: 'About us',
     aboutDescription:
-      'In the same Ghirnatah building since 1999: a plumbing and electrical supplies shop with a team of more than 10 technicians.',
+      'In the same Ghirnatah building since 1999: a plumbing and electrical supplies shop with installation and maintenance.',
     contactTitle: 'Contact us',
     contactDescription:
       'Message us on WhatsApp, call, or visit our shop in Ghirnatah, Riyadh.',
@@ -491,7 +491,7 @@ const en: Strings = {
   common: {
     seeAll: 'See all',
     askOnWhatsapp: 'Ask on WhatsApp',
-    ownTechnicians: 'Our own technicians',
+    workGuarantee: '7-day work guarantee',
     partsInStock: 'Parts in stock at our shop',
     servicesCount: (n: number) => (n === 1 ? '1 service' : `${n} services`),
     shop: 'Our shop',
@@ -514,14 +514,14 @@ const en: Strings = {
     allWork: 'See all our work',
     reviewsTitle: 'What our customers say',
     areasTitle: 'Areas we cover',
-    areasLead: 'Our team heads out from our shop in Ghirnatah to the districts around it.',
+    areasLead: 'From our shop in Ghirnatah we serve the districts around it.',
     ctaTitle: 'Need a technician? We’re ready',
     ctaBody: 'Message us on WhatsApp and we’ll reply with the price and time — or call us directly.',
-    sceneLabel: 'Illustration of a room with ceiling spotlights, a basin and a security camera, and one of our technicians with a toolbox',
+    sceneLabel: 'Illustration of a room with ceiling spotlights, a basin and a security camera, and a technician with a toolbox',
   },
 
   why: [
-    { title: 'Our own technicians', body: 'More than 10 technicians who work with us every day — not outsourced workers.' },
+    { title: 'Price agreed before we start', body: 'Send a photo on WhatsApp and you know the price before the technician starts any work.' },
     { title: 'Parts in stock at our shop', body: 'The technician brings the part from our Ghirnatah shop, so the job is usually done in one visit.' },
     { title: 'Since 1999', body: 'Over 20 years in the same building in Ghirnatah — you always know where to find us.' },
     { title: '7-day workmanship guarantee', body: 'If a problem with our work shows up within a week of the job, we come back and fix it free of labour charge.' },
@@ -538,11 +538,11 @@ const en: Strings = {
   },
 
   category: {
-    servicesIn: (name: string) => `${name} services`,
+    servicesIn: (name: string) => `${name === 'Tiles' ? 'Tiling' : name} services`,
     about: 'About the service',
     covers: 'What it covers',
     other: 'Other services',
-    allCategoriesLead: 'Every home maintenance service our team offers in Riyadh.',
+    allCategoriesLead: 'Every home maintenance service we offer in Riyadh.',
   },
 
   servicesHub: {
@@ -585,7 +585,7 @@ const en: Strings = {
         ? []
         : [
             {
-              q: `How far is your shop from ${n}?`,
+              q: km < 1 ? 'Where is your shop?' : `How far is your shop from ${n}?`,
               a: km < 1 ? 'Our shop is right in this district, in Ghirnatah.' : `Our shop is in Ghirnatah, about ${km} km from ${n}.`,
             },
           ]),
@@ -595,7 +595,7 @@ const en: Strings = {
       },
       {
         q: 'How do I get a price?',
-        a: 'Send us a photo or a short description on WhatsApp and we reply with the price before the visit.',
+        a: 'Send a photo or video of the job on WhatsApp and we tell you the price, or we look at the job at your place and tell you the price before we start.',
       },
     ],
   },
@@ -609,7 +609,7 @@ const en: Strings = {
   },
 
   work: {
-    lead: 'Photos of our technicians’ work in Riyadh homes.',
+    lead: 'Photos and videos of our work in Riyadh homes.',
     filterLabel: 'Filter by service',
     all: 'All',
     before: 'Before',
@@ -669,18 +669,18 @@ const en: Strings = {
   },
 
   about: {
-    lead: 'A plumbing and electrical supplies shop and a team of technicians — in the same Ghirnatah building for over 20 years.',
+    lead: 'A plumbing and electrical supplies shop with installation and maintenance, in the same Ghirnatah building for over 20 years.',
     storyTitle: 'Our story',
     stats: {
       since: 'Founded',
       years: 'years in the same building',
-      technicians: 'technicians on our team',
+      guarantee: 'days’ guarantee on our work',
       areas: 'districts covered',
     },
     shopTitle: 'Our shop in Ghirnatah',
-    shopBody: 'Plumbing, electrical, lighting and building supplies — where our technicians pick up the parts your home needs.',
-    teamTitle: 'Our team',
-    teamBody: 'More than 10 technicians in plumbing, electrical and CCTV who work with us every day.',
+    shopBody: 'Plumbing, electrical, lighting and building supplies — where the technician picks up the parts your home needs.',
+    teamTitle: 'Fitting and maintenance at your home',
+    teamBody: 'Plumbing, electrical and CCTV: the price agreed before we start, parts from our shop and a 7-day guarantee on the work.',
     whereTitle: 'Where we are',
     plusCode: 'Plus Code',
     mapTitle: 'Riyadh Home Solution on Google Maps',
@@ -688,7 +688,7 @@ const en: Strings = {
   },
 
   contact: {
-    whatsappBody: 'Fastest: send the service and a photo if you can — we reply with the price and time.',
+    whatsappBody: 'Fastest: send a photo or video of the job and we reply with the price and time.',
     callTitle: 'Call us',
     callBody: 'For questions during shop hours — and for serious emergencies after hours too.',
     visitTitle: 'Visit the shop',

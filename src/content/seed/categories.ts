@@ -11,13 +11,13 @@ export const seedCategories: SeedCategory[] = [
     headline_ar: 'سباك في الرياض — غرناطة والأحياء المجاورة',
     headline_en: 'Plumber in Riyadh — Ghirnatah and nearby districts',
     intro_ar:
-      'خدمات سباكة في الرياض ينفذها فنيون من فريقنا، ومعهم القطع من محلنا في غرناطة: تركيب السخانات والخلاطات، وتغيير المحابس، وتسليك الانسدادات. نؤكد لك السعر عبر واتساب قبل البدء، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.', // review-ar
+      'خدمات سباكة في الرياض، والقطع من محلنا في غرناطة: تركيب السخانات والخلاطات، وتغيير المحابس، وتسليك الانسدادات. نؤكد لك السعر عبر واتساب قبل البدء، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.', // review-ar
     intro_en:
-      'Plumbing services in Riyadh by our own technicians, with parts from our shop in Ghirnatah: water heaters, mixer taps, valves and blockage clearing. We confirm the price on WhatsApp before we start, and for serious emergencies we can also come after shop hours.',
+      'Plumbing services in Riyadh, with parts from our shop in Ghirnatah: water heaters, mixer taps, valves and blockage clearing. We confirm the price on WhatsApp before we start, and for serious emergencies we can also come after shop hours.',
     meta_description_ar:
-      'سباك في الرياض من فريقنا: تركيب سخانات وخلاطات وتسليك انسدادات، والقطع من محلنا في غرناطة. السعر عبر واتساب قبل البدء.', // review-ar
+      'سباك في الرياض: تركيب سخانات وخلاطات وتسليك انسدادات، والقطع من محلنا في غرناطة. السعر عبر واتساب قبل البدء.', // review-ar
     meta_description_en:
-      'Plumber in Riyadh from our own team: water heaters, mixers and blockage clearing, with parts from our Ghirnatah shop. Price confirmed on WhatsApp first.',
+      'Plumber in Riyadh: water heaters, mixers and blockage clearing, with parts from our Ghirnatah shop. Price confirmed on WhatsApp first.',
     covers_ar: [
       'تركيب وتغيير السخانات العادية والمخفية', // review-ar
       'تغيير الخلاطات والشطافات والمحابس', // review-ar
@@ -37,9 +37,9 @@ export const seedCategories: SeedCategory[] = [
     faq: [
       {
         q_ar: 'متى يصل السباك؟', // review-ar
-        a_ar: 'نحدد الموعد معك عبر واتساب حسب جدول الفنيين، وفي الحالات الطارئة مثل التسريب الكبير نرسل فنيًا في أقرب وقت، وبعد إغلاق المحل أيضًا عند الضرورة.', // review-ar
+        a_ar: 'نتفق معك عبر واتساب على الوقت المناسب لك، وفي الحالات الطارئة مثل التسريب الكبير نرسل فنيًا في أقرب وقت، وبعد إغلاق المحل أيضًا عند الضرورة.', // review-ar
         q_en: 'When can the plumber come?',
-        a_en: 'We agree the time with you on WhatsApp based on the technicians’ schedule. For emergencies such as a major leak, we send a technician as soon as possible, after shop hours too if needed.',
+        a_en: 'We agree a time that suits you on WhatsApp. For emergencies such as a major leak, we send a technician as soon as possible, after shop hours too if needed.',
       },
       {
         q_ar: 'هل القطع متوفرة لديكم؟', // review-ar
@@ -69,13 +69,13 @@ export const seedCategories: SeedCategory[] = [
     headline_ar: 'كهربائي في الرياض — غرناطة والأحياء المجاورة', // review-ar
     headline_en: 'Electrician in Riyadh — Ghirnatah and nearby districts',
     intro_ar:
-      'خدمات كهرباء وإنارة في الرياض ينفذها فنيون من فريقنا، ومعهم القطع من محلنا في غرناطة: سبوت لايت وبانيل ولمبات، وأفياش ومفاتيح، وطبلونات. نؤكد لك السعر عبر واتساب قبل البدء، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.', // review-ar
+      'خدمات كهرباء وإنارة في الرياض، والقطع من محلنا في غرناطة: سبوت لايت وبانيل ولمبات، وأفياش ومفاتيح، وطبلونات. نؤكد لك السعر عبر واتساب قبل البدء، وفي الطوارئ الكبيرة نخدمك بعد إغلاق المحل أيضًا.', // review-ar
     intro_en:
-      'Electrical and lighting services in Riyadh by our own technicians, with parts from our shop in Ghirnatah: spotlights, panel lights and bulbs, sockets and switches, and breaker panels. We confirm the price on WhatsApp before we start, and for serious emergencies we can also come after shop hours.',
+      'Electrical and lighting services in Riyadh, with parts from our shop in Ghirnatah: spotlights, panel lights and bulbs, sockets and switches, and breaker panels. We confirm the price on WhatsApp before we start, and for serious emergencies we can also come after shop hours.',
     meta_description_ar:
-      'كهربائي في الرياض من فريقنا: سبوت لايت وأفياش وطبلونات وفحص أعطال، والقطع من محلنا في غرناطة. السعر عبر واتساب قبل البدء.', // review-ar
+      'كهربائي في الرياض: سبوت لايت وأفياش وطبلونات وفحص أعطال، والقطع من محلنا في غرناطة. السعر عبر واتساب قبل البدء.', // review-ar
     meta_description_en:
-      'Electrician in Riyadh from our own team: spotlights, sockets, panels and fault finding, with parts from our Ghirnatah shop. Price confirmed on WhatsApp first.',
+      'Electrician in Riyadh: spotlights, sockets, panels and fault finding, with parts from our Ghirnatah shop. Price confirmed on WhatsApp first.',
     covers_ar: [
       'تركيب وتغيير السبوت لايت والبانيل واللمبات', // review-ar
       'الأفياش ومفاتيح المكيفات والسخانات', // review-ar
@@ -127,13 +127,13 @@ export const seedCategories: SeedCategory[] = [
     headline_ar: 'تركيب كاميرات مراقبة وإنتركم في الرياض', // review-ar
     headline_en: 'CCTV and intercom installation in Riyadh',
     intro_ar:
-      'تركيب كاميرات المراقبة والإنتركم وتقوية الشبكات في الرياض بأيدي فنيين من فريقنا. نركّب جميع الأنواع حسب اختيار العميل، ونضبط التشغيل على جوالك قبل أن نغادر، ونؤكد لك السعر عبر واتساب قبل البدء.', // review-ar
+      'تركيب كاميرات المراقبة والإنتركم وتقوية الشبكات في الرياض. نركّب جميع الأنواع حسب اختيار العميل، ونضبط التشغيل على جوالك قبل أن نغادر، ونؤكد لك السعر عبر واتساب قبل البدء.', // review-ar
     intro_en:
-      'CCTV, intercom and home network installation in Riyadh by our own technicians. We install all types according to the customer’s choice, set everything up on your phone before we leave, and confirm the price on WhatsApp before we start.',
+      'CCTV, intercom and home network installation in Riyadh. We install all types according to the customer’s choice, set everything up on your phone before we leave, and confirm the price on WhatsApp before we start.',
     meta_description_ar:
-      'تركيب كاميرات مراقبة وإنتركم وتقوية شبكات في الرياض بأيدي فنيين من فريقنا، جميع الأنواع حسب اختيارك. السعر عبر واتساب.', // review-ar
+      'تركيب كاميرات مراقبة وإنتركم وتقوية شبكات في الرياض، جميع الأنواع حسب اختيارك. السعر عبر واتساب.', // review-ar
     meta_description_en:
-      'CCTV, intercom and Wi-Fi installation in Riyadh by our own technicians — all types, your choice of brand. Price confirmed on WhatsApp before work starts.',
+      'CCTV, intercom and Wi-Fi installation in Riyadh — all types, your choice of brand. Price confirmed on WhatsApp before work starts.',
     covers_ar: [
       'كاميرات المراقبة الداخلية والخارجية', // review-ar
       'كاميرات الأبواب والإنتركم: تركيب وإصلاح وتغيير', // review-ar

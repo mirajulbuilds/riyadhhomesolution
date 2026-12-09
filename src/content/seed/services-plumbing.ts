@@ -184,7 +184,7 @@ export const plumbingServices = defineServices('plumbing', [
   },
   {
     slug: 'water-heater-element-replacement',
-    name_ar: 'تغيير قلب (سخّان) السخان',
+    name_ar: 'تغيير قلب السخان (المقاومة)',
     name_en: 'Water heater element replacement',
     short_ar: 'تغيير قلب السخان المحترق أو المتكلّس بقطعة جديدة من محلنا.', // review-ar
     short_en: 'Replacing a burnt-out or scaled heating element with a new one from our shop.',

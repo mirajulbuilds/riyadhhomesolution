@@ -1,4 +1,4 @@
-import { Check, MessageCircle, PackageCheck, Users, X } from 'lucide-react'
+import { Check, MessageCircle, PackageCheck, ShieldCheck, X } from 'lucide-react'
 import { useLoaderData } from 'react-router-dom'
 import { CtaButtons } from '@/components/CtaButtons'
 import { CtaBand, HowWeWork } from '@/components/HomeBlocks'
@@ -87,8 +87,8 @@ export function Component() {
                   {service.priceFrom != null ? t.cta.priceFrom(service.priceFrom) : t.cta.priceAfterInspection}
                 </Badge>
                 <Badge tone="navy">
-                  <Users aria-hidden="true" className="size-3.5" />
-                  {t.common.ownTechnicians}
+                  <ShieldCheck aria-hidden="true" className="size-3.5" />
+                  {t.common.workGuarantee}
                 </Badge>
               </div>
               <p className="mt-4 text-lg/relaxed text-muted">{service.short}</p>

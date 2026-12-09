@@ -27,12 +27,14 @@ export interface StartingPrice {
  *
  * Owner 2026-12-08 (price forms 1 and 2 in chat): starting labour prices, parts extra. Many
  * were taken from fanni.sa's public price list (VAT removed, rounded) and then edited by the owner.
+ * Owner 2026-12-09 (price form 3): 11 prices changed. No minimum labour charge: small jobs
+ * are welcome, they bring leads.
  * Services not listed here show no price ("Price on WhatsApp").
  */
 export const STARTING_PRICES: StartingPrice[] = [
-  { key: 'new-water-heater-installation', labour: 60 },
+  { key: 'new-water-heater-installation', labour: 80 },
   { key: 'new-concealed-water-heater-installation', labour: 120 },
-  { key: 'water-heater-replacement', labour: 140 },
+  { key: 'water-heater-replacement', labour: 90 },
   { key: 'concealed-water-heater-replacement', labour: 120 },
   { key: 'water-heater-thermostat-replacement', labour: 50 },
   { key: 'water-heater-element-replacement', labour: 70 },
@@ -42,35 +44,35 @@ export const STARTING_PRICES: StartingPrice[] = [
   { key: 'angle-valve-hose-replacement', labour: 35 },
   { key: 'basin-waste-replacement', labour: 35 },
   { key: 'sink-basin-blockage-clearing', labour: 95 },
-  { key: 'drain-blockage-clearing', labour: 120 },
+  { key: 'drain-blockage-clearing', labour: 100 },
   { key: 'tank-float-valve-replacement', labour: 75 },
   { key: 'water-pump-installation', labour: 130 },
   { key: 'submersible-pump-installation', labour: 145 },
   { key: 'toilet-seat-cover-replacement', labour: 45 },
-  { key: 'western-toilet-installation', labour: 175 },
+  { key: 'western-toilet-installation', labour: 150 },
   { key: 'squat-toilet-installation', labour: 185 },
   { key: 'squat-toilet-cistern-installation', labour: 75 },
-  { key: 'basin-installation', labour: 120 },
+  { key: 'basin-installation', labour: 90 },
   { key: 'vanity-basin-installation', labour: 150 },
   { key: 'double-vanity-installation', labour: 250 },
   { key: 'shower-set-installation', labour: 120 },
   { key: 'floor-drain-installation', labour: 50 },
-  { key: 'washing-machine-connection', labour: 145 },
+  { key: 'washing-machine-connection', labour: 120 },
   { key: 'spotlight-installation-replacement', labour: 20 },
   { key: 'surface-panel-light', labour: 30 },
-  { key: 'light-bulb-change-installation', labour: 30 },
+  { key: 'light-bulb-change-installation', labour: 20 },
   { key: 'socket-installation', labour: 30 },
   { key: 'ac-heater-switch', labour: 35 },
   { key: 'exhaust-fan-installation', labour: 45 },
   { key: 'doorbell-replacement', labour: 55 },
   { key: 'hidden-led-strip', labour: 25 },
   { key: 'street-pole-light-installation', labour: 65 },
-  { key: 'wall-flood-light', labour: 85 },
+  { key: 'wall-flood-light', labour: 80 },
   { key: 'washer-dryer-power-point', labour: 135 },
-  { key: 'new-intercom-installation', labour: 185 },
-  { key: 'intercom-repair', labour: 120 },
+  { key: 'new-intercom-installation', labour: 215 },
+  { key: 'intercom-repair', labour: 135 },
   { key: 'tv-system-installation', labour: 95 },
-  { key: 'smart-lock-installation', labour: 130 },
+  { key: 'smart-lock-installation', labour: 150 },
   { key: 'curtain-rod-installation', labour: 75 },
   { key: 'shelf-installation', labour: 75 },
   { key: 'mirror-installation', labour: 70 },
@@ -118,8 +120,8 @@ export const LANDING_PAGES: LandingPage[] = [
     category: 'plumbing',
     title: { ar: 'سباك في الرياض', en: 'Plumber in Riyadh' },
     intro: {
-      ar: 'سباك من فريقنا، والقطع من محلنا في حي غرناطة: خلاطات وشطافات ومحابس، وتسليك انسدادات، ومغاسل وكراسي. أرسل صورة على واتساب ونؤكد لك السعر قبل البدء.', // review-ar
-      en: 'A plumber from our own team, with parts from our Ghirnatah shop: mixer taps, bidet sprayers and valves, blockages, basins and toilets. Send a photo on WhatsApp and we confirm the price before we start.',
+      ar: 'يتوفر سباك في الرياض، والقطع من محلنا في حي غرناطة: خلاطات وشطافات ومحابس، وتسليك انسدادات، ومغاسل وكراسي. أرسل صورة على واتساب ونؤكد لك السعر قبل البدء.', // review-ar
+      en: 'Plumber available in Riyadh, with parts from our Ghirnatah shop: mixer taps, bidet sprayers and valves, blockages, basins and toilets. Send a photo on WhatsApp and we confirm the price before we start.',
     },
     includes: {
       ar: [
@@ -172,8 +174,8 @@ export const LANDING_PAGES: LandingPage[] = [
     category: 'electrical',
     title: { ar: 'كهربائي منازل في الرياض', en: 'Home electrician in Riyadh' },
     intro: {
-      ar: 'كهربائي من فريقنا، والقطع من محلنا في حي غرناطة: سبوت لايت وبانيل ولمبات، وأفياش ومفاتيح، وطبلونات وفحص أعطال. نؤكد لك السعر عبر واتساب قبل البدء.', // review-ar
-      en: 'An electrician from our own team, with parts from our Ghirnatah shop: spotlights, panel lights and bulbs, sockets and switches, breaker panels and fault finding. Price confirmed on WhatsApp before we start.',
+      ar: 'يتوفر كهربائي منازل في الرياض، والقطع من محلنا في حي غرناطة: سبوت لايت وبانيل ولمبات، وأفياش ومفاتيح، وطبلونات وفحص أعطال. نؤكد لك السعر عبر واتساب قبل البدء.', // review-ar
+      en: 'Home electrician available in Riyadh, with parts from our Ghirnatah shop: spotlights, panel lights and bulbs, sockets and switches, breaker panels and fault finding. Price confirmed on WhatsApp before we start.',
     },
     includes: {
       ar: [
@@ -200,8 +202,8 @@ export const LANDING_PAGES: LandingPage[] = [
     category: 'plumbing',
     title: { ar: 'سباك وكهربائي في الرياض', en: 'Plumber & electrician in Riyadh' },
     intro: {
-      ar: 'سباكين وكهربائيين من فريقنا، والقطع من محلنا في حي غرناطة: خلاطات وشطافات وتسليك انسدادات، وسبوت لايت وأفياش وطبلونات. أرسل صورة على واتساب ونؤكد لك السعر قبل البدء.', // review-ar
-      en: 'Plumbers and electricians from our own team, with parts from our Ghirnatah shop: mixer taps, bidet sprayers and blockages, spotlights, sockets and breaker panels. Send a photo on WhatsApp and we confirm the price before we start.',
+      ar: 'يتوفر سباك وكهربائي في الرياض، والقطع من محلنا في حي غرناطة: خلاطات وشطافات وتسليك انسدادات، وسبوت لايت وأفياش وطبلونات. أرسل صورة على واتساب ونؤكد لك السعر قبل البدء.', // review-ar
+      en: 'Plumber and electrician available in Riyadh, with parts from our Ghirnatah shop: mixer taps, bidet sprayers and blockages, spotlights, sockets and breaker panels. Send a photo on WhatsApp and we confirm the price before we start.',
     },
     includes: {
       ar: [

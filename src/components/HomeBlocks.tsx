@@ -1,4 +1,4 @@
-import { CalendarCheck, Clock, MapPin, MessageCircle, PackageCheck, Phone, Siren, Truck, Users, Wrench, type LucideIcon } from 'lucide-react'
+import { CalendarCheck, Clock, MapPin, MessageCircle, PackageCheck, Phone, ReceiptText, Siren, Truck, Wrench, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { mapEmbedSrc } from '@/lib/contact'
 import { formatHours } from '@/lib/hours'
@@ -7,7 +7,7 @@ import { BrandIcon } from './icons/BrandIcon'
 import { rhsMarkReversed } from './icons/rhs-mark'
 import { useContextualCta, useSite, useStrings } from './site-context'
 
-const WHY_ICONS: LucideIcon[] = [Users, PackageCheck, CalendarCheck, Siren]
+const WHY_ICONS: LucideIcon[] = [ReceiptText, PackageCheck, CalendarCheck, Siren]
 
 const plus = (n: number, lang: 'ar' | 'en') => (lang === 'ar' ? `+${n}` : `${n}+`)
 
@@ -21,7 +21,7 @@ export function WhyUs() {
   const stats = [
     { value: String(site.sinceYear), label: t.about.stats.since },
     { value: plus(site.yearsInBuilding, site.lang), label: t.about.stats.years },
-    { value: plus(site.technicians, site.lang), label: t.about.stats.technicians },
+    { value: '7', label: t.about.stats.guarantee },
     { value: plus(site.areasCount, site.lang), label: t.about.stats.areas },
   ]
   return (
