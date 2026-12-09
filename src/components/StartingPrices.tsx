@@ -7,12 +7,14 @@ const L = {
     title: 'أسعار تقريبية تبدأ من',
     from: (n: number) => `من ${n} ريال`,
     note: 'أسعار تقريبية لأجرة تركيب قطعة واحدة، شاملة ضريبة القيمة المضافة، والقطع بسعرها من محلنا. إذا كانت القطع كثيرة أو العمل أكبر، نتفق معك على سعر إجمالي بعد معاينة العمل وقبل أن نبدأ، ولا نحدد السعر بالتخمين.', // review-ar
+    visit: 'رسوم الزيارة 30 ريال للأحياء القريبة من محلنا و50 ريال للأبعد، وتُخصم من الفاتورة إذا نفذنا العمل.', // review-ar
     guarantee: 'الضمان',
   },
   en: {
     title: 'Approximate starting prices',
     from: (n: number) => `from SAR ${n}`,
     note: 'Approximate labour for one item, including VAT; parts are extra, at our shop price. For several items or a bigger job we agree one total price after seeing the work and before we start, never by guesswork.',
+    visit: 'Visit fee: SAR 30 for areas near our shop, SAR 50 further out, taken off the bill if we do the job.',
     guarantee: 'Our guarantee',
   },
 } as const
@@ -40,7 +42,8 @@ export function StartingPrices({ rows, id, className = '' }: { rows: PriceRow[];
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-muted">{s.note}</p>
+      <p className="mt-3 text-sm font-bold text-navy">{s.visit}</p>
+      <p className="mt-2 text-sm text-muted">{s.note}</p>
     </section>
   )
 }

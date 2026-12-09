@@ -16,18 +16,16 @@ type Bi = { ar: string; en: string }
 export interface StartingPrice {
   /** Service slug. */
   key: string
-  /** Owner's starting labour price in SAR, WITHOUT VAT and without parts. */
+  /** Owner's starting labour price in SAR, VAT INCLUDED (owner 2026-12-09), without parts. */
   labour: number
 }
 
-/** Saudi VAT. Prices shown to customers must include it (Ministry of Commerce / ZATCA). */
-export const VAT_RATE = 0.15
-
-/** Price shown on the site: labour + VAT, rounded UP to 5 SAR so a customer is never quoted less. */
-export const displayPrice = (labour: number) => Math.ceil((labour * (1 + VAT_RATE)) / 5) * 5
-
 /*
- * Owner 2026-12-08 (price forms 1 and 2 in chat): starting labour prices WITHOUT VAT, parts extra. Many
+ * Owner 2026-12-09: these numbers are the final prices the customer pays, VAT already included (VAT is
+ * taken out of them, not added on top), so the site shows them exactly as written. Prices shown to
+ * customers must include VAT (Ministry of Commerce / ZATCA): the note under the list says so.
+ *
+ * Owner 2026-12-08 (price forms 1 and 2 in chat): starting labour prices, parts extra. Many
  * were taken from fanni.sa's public price list (VAT removed, rounded) and then edited by the owner.
  * Services not listed here show no price ("Price on WhatsApp").
  */
@@ -83,7 +81,7 @@ export const STARTING_PRICES: StartingPrice[] = [
 
 export const startingPrice = (slug: string): number | null => {
   const p = STARTING_PRICES.find((x) => x.key === slug)
-  return p ? displayPrice(p.labour) : null
+  return p ? p.labour : null
 }
 
 /** Owner 2026-12-05: a 7-day guarantee on our workmanship. */
@@ -195,6 +193,34 @@ export const LANDING_PAGES: LandingPage[] = [
     },
     prices: ['spotlight-installation-replacement', 'socket-installation', 'ac-heater-switch', 'exhaust-fan-installation', 'light-bulb-change-installation', 'doorbell-replacement'],
     waMessage: { ar: 'السلام عليكم، أحتاج كهربائي.', en: 'Hello, I need an electrician.' }, // review-ar
+  },
+  {
+    // Many people search plumber and electrician together (سباك كهربائي); one page for both.
+    slug: 'plumber-electrician',
+    category: 'plumbing',
+    title: { ar: 'سباك وكهربائي في الرياض', en: 'Plumber & electrician in Riyadh' },
+    intro: {
+      ar: 'سباكين وكهربائيين من فريقنا، والقطع من محلنا في حي غرناطة: خلاطات وشطافات وتسليك انسدادات، وسبوت لايت وأفياش وطبلونات. أرسل صورة على واتساب ونؤكد لك السعر قبل البدء.', // review-ar
+      en: 'Plumbers and electricians from our own team, with parts from our Ghirnatah shop: mixer taps, bidet sprayers and blockages, spotlights, sockets and breaker panels. Send a photo on WhatsApp and we confirm the price before we start.',
+    },
+    includes: {
+      ar: [
+        'تغيير الخلاطات والشطافات والمحابس', // review-ar
+        'تسليك انسداد المغاسل والأحواض والصرف', // review-ar
+        'تركيب وتغيير السخانات', // review-ar
+        'تركيب وتغيير السبوت لايت والأفياش والمفاتيح', // review-ar
+        'مفاتيح الطبلون وفحص الأعطال الكهربائية', // review-ar
+      ],
+      en: [
+        'Mixer taps, bidet sprayers and valves',
+        'Sink, basin and drain blockages',
+        'Water heater installation and replacement',
+        'Spotlights, sockets and switches',
+        'Breaker panels and electrical fault finding',
+      ],
+    },
+    prices: ['mixer-tap-replacement', 'bidet-sprayer-replacement', 'sink-basin-blockage-clearing', 'new-water-heater-installation', 'spotlight-installation-replacement', 'socket-installation', 'ac-heater-switch'],
+    waMessage: { ar: 'السلام عليكم، أحتاج سباك أو كهربائي.', en: 'Hello, I need a plumber or an electrician.' }, // review-ar
   },
   {
     slug: 'cctv-intercom',
